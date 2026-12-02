@@ -89,7 +89,7 @@ const TRACKS = [
     courses: ['pandas 데이터 처리', '시각화', '공공데이터 탐구', '머신러닝 기초', '인공지능 기초·데이터 과학 내신'],
     road: [['1~4주', '데이터 불러오기', 'CSV·표 다루기'], ['5~8주', '시각화', '그래프로 패턴 찾기'], ['9~12주', '탐구 주제', '공공데이터로 질문하고 답하기'], ['13주~', '모델 만들기', '간단한 예측 모델과 보고서']],
     faq: [['수학을 잘해야 하나요?', '처음에는 평균·비율 정도면 충분합니다. 필요한 수학은 수업에서 함께 짚습니다.'], ['탐구 보고서에 쓸 수 있나요?', '데이터 선택부터 분석, 결론 정리까지 학생이 직접 하도록 돕습니다. 대신 써 주지는 않습니다.']] },
-  { slug: 'adult-portfolio', c: '#f472b6', n: '성인·포트폴리오', sub: '취업·이직·개인 프로젝트', lv: '성인', file: 'deploy.sh', lang: 'py',
+  { slug: 'adult-portfolio', c: '#d4d4d8', fill: '#000', on: '#fff', tile: '#000', n: '성인·포트폴리오', sub: '취업·이직·개인 프로젝트', lv: '성인', file: 'deploy.sh', lang: 'py',
     about: '대학생·직장인·취업 준비생을 위한 1:1 수업입니다. 목표에 맞는 언어를 골라 처음부터 배우거나, 이력서에 넣을 포트폴리오 프로젝트를 기획부터 배포까지 직접 완성합니다.',
     code: '# 포트폴리오 프로젝트 올리기\ngit init my-portfolio\ngit add .\ngit commit -m "첫 기능 완성"\ngit push origin main\n# 깃허브 주소를 이력서에 넣기',
     levels: [['코딩 입문', '비전공자도 파이썬·웹 기초부터 차근차근 시작해 업무 자동화나 작은 프로그램을 만듭니다.'], ['포트폴리오', '취업·이직용 프로젝트를 기획하고 구현해 깃허브와 배포 주소까지 정리합니다.'], ['대학생', '전공 과제, 졸업 작품, 코딩 테스트와 기술 면접 기초를 준비합니다.']],
@@ -97,6 +97,8 @@ const TRACKS = [
     road: [['1~4주', '기초 다지기', '목표 언어 문법과 개발 환경'], ['5~8주', '프로젝트 기획', '주제·기능 정하고 설계하기'], ['9~12주', '구현', '선생님과 코드 리뷰하며 기능 완성'], ['13주~', '배포·정리', '배포, README, 이력서용 설명 정리']],
     faq: [['직장인도 수업 시간을 맞출 수 있나요?', '상담 때 가능한 요일과 시간을 알려 주시면 그 시간에 맞는 선생님을 찾아 드립니다.'], ['포트폴리오를 대신 만들어 주나요?', '아니요. 학생이 직접 만들고, 선생님은 설계와 코드 리뷰, 막힌 부분 해결을 돕습니다. 그래야 면접에서 직접 설명할 수 있습니다.']] }
 ];
+// 색 변수: --c 강조(글자·테두리), --fill 버튼 바탕, --on 버튼 글자, --tile 과목 버튼 바탕 (검은 과목은 바탕만 검정, 강조는 밝은 회색)
+const vars = (t) => `--c:${t.c};--fill:${t.fill || t.c};--on:${t.on || "#0b1222"}${t.tile ? ";--tile:" + t.tile : ""}`;
 const levelOk = (t, lv) => t.lv.includes(lv);
 
 // ───── 학교 (전국 중·고, 개교 예정은 NEIS 코드가 없어 제외) ─────
@@ -113,7 +115,9 @@ const count = (list) => `중 ${list.filter((s) => s.lv === '중').length} · 고
 
 // ───── 공통 조각 ─────
 const tpl = fs.readFileSync('template.html', 'utf8');
-const CFG = JSON.stringify({ api: API, tracks: TRACKS.map((t) => [t.n, t.sub, t.c]), tag: NAME, tel: TEL }).replace(/</g, '\\u003c');
+// CSS·JS 주소에 내용 해시를 붙여 바뀌면 브라우저가 새로 받게 함 (Pages 캐시 10분)
+const V = (await import('node:crypto')).createHash('md5').update(['style.css', 'app.js', 'school.js'].map((f) => fs.readFileSync(f, 'utf8')).join('')).digest('hex').slice(0, 8);
+const CFG = JSON.stringify({ api: API, tracks: TRACKS.map((t) => [t.n, t.sub, vars(t)]), tag: NAME, tel: TEL }).replace(/</g, '\\u003c');
 const areaOptions = [...SIDO, '해외'].map((a) => `<option>${esc(a)}</option>`).join('');
 const pages = [];
 const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a class="tel" href="tel:${TEL_RAW}">${TEL}</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
@@ -129,7 +133,7 @@ const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({
 function page(path, v) {
   const depth = path.split('/').filter(Boolean).length;
   const all = { BASE: depth ? `<base href="${'../'.repeat(depth)}">\n` : '', PRESET: '', SCHOOL: '', EXTRA: '', AREA_OPTIONS: areaOptions, FOOT: foot,
-    URL: SITE + encodeURI(path), JSONLD: orgLd(), NAME, NAME_HTML, TEL, TEL_RAW, CFG, ...v };
+    URL: SITE + encodeURI(path), JSONLD: orgLd(), V, NAME, NAME_HTML, TEL, TEL_RAW, CFG, ...v };
   all.OG_TITLE ??= all.TITLE.split(' | ')[0];
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => { assert.ok(k in all, `빠진 값: ${k} (${path})`); return all[k]; });
   if (path) fs.mkdirSync(path, { recursive: true });
@@ -154,7 +158,17 @@ const sec = (cls, h2, lead, body, id = '') => `<section class="doc ${cls}"${id ?
 const head = (eyebrow, h2, p) => `<div class="sec-head"><span class="eyebrow">${eyebrow}</span><h2>${h2}</h2><p>${p}</p></div>`;
 const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div class="grid-bg"><h2>${t}</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:${TEL_RAW}">${TEL}</a></div></div></section>`;
 const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
-const codeCard = (t) => `<a class="term code-card" style="--c:${t.c}" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file}</span></div><div class="term-body"><pre>${hl(t.code, t.lang)}</pre></div><div class="code-foot"><span><b>${t.n} 과외</b> <small>${t.sub}</small></span></div></a>`;
+const codeCard = (t) => t.slug === "adult-portfolio" ? buildCard(t) : `<a class="term code-card" style="${vars(t)}" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file}</span></div><div class="term-body"><pre>${hl(t.code, t.lang)}</pre></div><div class="code-foot"><span><b>${t.n} 과외</b> <small>${t.sub}</small></span></div></a>`;
+const buildCard = (t) => {
+  const cmd = t.code.split('\n').map((l, i) => `<span class="ln" style="--d:${i}">${hl(l, t.lang)}</span>`).join('');
+  const out = '<span class="ln ok" style="--d:6">✓ build 완료 · 12 files</span><span class="ln ok" style="--d:7">✓ 배포 완료 → https://minji-portfolio.dev</span>';
+  const site = `<div class="browser" aria-hidden="true"><div class="b-bar"><i></i><i></i><i></i><span>minji-portfolio.dev</span></div><div class="b-page">
+<div class="b-nav bp" style="--d:1"><b></b><span></span><span></span><span></span></div>
+<div class="b-hero bp" style="--d:2"><em></em><div><b>안녕하세요, 개발자 김민지입니다</b><span></span><span class="short"></span></div></div>
+<div class="b-cards">${['날씨 앱', '할 일 관리', '쇼핑몰 클론'].map((x, i) => `<div class="bp" style="--d:${3 + i}"><i style="--k:${['#60a5fa', '#4ade80', '#f472b6'][i]}"></i><b>${x}</b><span></span></div>`).join('')}</div>
+<div class="b-live bp" style="--d:7">● LIVE · 배포 완료</div></div></div>`;
+  return `<a class="term code-card wide" style="${vars(t)}" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file} — 포트폴리오를 직접 만들고 배포하기</span></div><div class="wide-body"><div class="term-body"><pre>${cmd}${out}</pre></div>${site}</div><div class="code-foot"><span><b>${t.n} 과외</b> <small>${t.sub}</small></span></div></a>`;
+};
 const trackLinks = (list, pre = '') => `<div class="chips-list links">${list.map((t) => `<a href="${t.slug}/">${pre}${t.n} 과외</a>`).join('')}</div>`;
 const schoolLinks = (list) => KIND_ORDER.map((k) => list.filter((s) => s.kind === k)).filter((g) => g.length).map((g) =>
   `<div class="group"><h3>${g[0].kind} (${g.length})</h3><div class="chips-list links">${g.map((s) => `<a href="school/${s.code}/">${esc(s.short)}</a>`).join('')}</div></div>`).join('');
@@ -278,7 +292,7 @@ for (const s of SCHOOLS) {
     KEYWORDS: [`${s.name} 학사일정`, `${s.short} 학사일정`, `${s.short} 급식`, `${s.name} 급식표`, `${s.short} 코딩 과외`, `${s.short} 정보 내신`].map(esc).join(','),
     JSONLD: orgLd([{ '@type': s.lv === '고' ? 'HighSchool' : 'MiddleSchool', name: s.name, ...(s.year ? { foundingDate: String(s.year) } : {}), ...(s.home ? { sameAs: s.home } : {}),
       address: { '@type': 'PostalAddress', streetAddress: s.addr, addressLocality: s.city, addressRegion: s.region, addressCountry: 'KR' } }]),
-    EXTRA: '<script src="school.js" defer></script>',
+    EXTRA: `<script src="school.js?v=${V}" defer></script>`,
     MAIN: [hero(`${esc(s.name)}<br><span>학사일정 · 급식표</span>`, esc(s.intro), crumb([[NAME, './'], [s.region, `region/${s.region}/`], [s.city, `region/${s.region}/${s.city}/`], [s.short]])),
       `<section class="doc white" data-neis data-code="${s.code}"><div class="wrap">
   <h2>${esc(s.short)} 학사일정</h2><p class="lead">시험·방학·행사 일정 (나이스 실시간 조회)</p>

@@ -1,7 +1,7 @@
 // 상담 팝업·클릭 알림 (MuanTutor template.html 스크립트와 같은 흐름). 과목·연락처 설정은 build.mjs 가 window.SITE_CFG 로 넣음
 (() => {
   const { api: API, tracks: TRACKS, tag: TAG, tel: TEL } = window.SITE_CFG;
-  const tiles = TRACKS.map(([n, sub, c]) => `<button type="button" class="subj" style="--c:${c}" data-subject="${n}"><span>${n}</span><i>${sub}</i></button>`).join('');
+  const tiles = TRACKS.map(([n, sub, v]) => `<button type="button" class="subj" style="${v}" data-subject="${n}"><span>${n}</span><i>${sub}</i></button>`).join('');
   document.querySelectorAll('[data-tiles]').forEach((el) => { el.innerHTML = tiles; });
 
   // 움직임 줄이기 설정이면 SVG(SMIL) 애니메이션 정지 — CSS 로는 못 멈춤
@@ -16,7 +16,7 @@
   let pickId = 0;
   const pick = (s) => {
     subject = s;
-    dlg.style.setProperty('--c', TRACKS.find(([n]) => n === s)?.[2] || '#4ade80'); // 팝업 강조색 = 고른 과목 색
+    dlg.setAttribute('style', TRACKS.find(([n]) => n === s)?.[2] || ''); // 팝업 강조색 = 고른 과목 색
     dlg.querySelectorAll('[data-picked]').forEach((el) => { el.textContent = s + ' 과외'; });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // 상담 신청 단계의 과목 칩은 한 번 타자로 써짐
