@@ -1,4 +1,4 @@
-/* 코드튜터 — 다크 터미널 + 기술 다이어그램 디자인. 레이아웃 뼈대는 MuanTutor template.html 과 같음 */
+/* 코드듀오 — 다크 터미널 + 기술 다이어그램 디자인. 레이아웃 뼈대는 MuanTutor template.html 과 같음 */
 :root{--bg:#070b16;--bg2:#0b1222;--panel:#0f172a;--panel2:#131d35;--line:#1e2a46;--line2:#2a3a60;--ink:#e6ebf7;--sub:#a3b0cf;--mute:#7383a8;
 --grn:#4ade80;--cyan:#38bdf8;--amb:#fbbf24;--pink:#f472b6;--vio:#a78bfa;--err:#f87171;--pri:#38bdf8;--pri-d:#0ea5e9;
 --mono:ui-monospace,"JetBrains Mono","SFMono-Regular",Consolas,"D2Coding",monospace;--r:14px;--sh:0 10px 30px rgba(0,0,0,.35)}

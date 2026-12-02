@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import assert from 'node:assert';
 import { describeSchool, studyGuide } from './school-guide.mjs';
 
-// shortcut: 이름·도메인·전화는 임시값, 확정되면 여기만 바꾸고 다시 빌드
-const NAME = '코드튜터', NAME_HTML = '코드<b>튜터</b>', SITE = 'https://codetutor.example/';
+// 이름·도메인·전화는 여기만 바꾸고 다시 빌드
+const NAME = '코드듀오', NAME_HTML = '코드<b>듀오</b>', SITE = 'https://codeduo.kr/';
 const TEL = '010-2224-4713', TEL_RAW = TEL.replace(/\D/g, '');
 // shortcut: 상담 접수·텔레그램 알림은 퍼스트티쳐 Worker 를 같이 씀 → Worker ALLOWED_ORIGINS 에 새 도메인 추가해야 접수됨
 const API = 'https://firstteacher-api.firstteacher-api.workers.dev';
@@ -131,7 +131,7 @@ function page(path, v) {
 }
 
 const term = (title, body, cls = '') => `<div class="term ${cls}"><div class="term-bar"><i></i><i></i><i></i><span>${title}</span></div><div class="term-body">${body}</div></div>`;
-const picker = `<div class="picker">${term('~/codetutor — match', `<p class="prompt">codetutor match --track <span class="cursor"></span></p><h2>어떤 수업이 필요하세요?</h2><p>과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p><div class="subjects" data-tiles></div>`)}</div>`;
+const picker = `<div class="picker">${term('~/codeduo — match', `<p class="prompt">codeduo match --track <span class="cursor"></span></p><h2>어떤 수업이 필요하세요?</h2><p>과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p><div class="subjects" data-tiles></div>`)}</div>`;
 const hero = (h1, desc, top = '<span class="tag">LIVE · 1:1 화상 코딩 과외</span>') => `<section class="hero" aria-labelledby="heroTitle"><div class="wrap">
   <div>
     ${top}

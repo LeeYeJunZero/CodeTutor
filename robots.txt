@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://codetutor.example/sitemap.xml
+Sitemap: https://codeduo.kr/sitemap.xml
