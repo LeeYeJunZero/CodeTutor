@@ -76,9 +76,9 @@
   dlg.querySelector('[data-back]').addEventListener('click', () => go(1));
 
   document.addEventListener('click', (e) => {
-    const el = e.target.closest('button[data-subject], [data-open], a[href^="tel:"]');
+    const el = e.target.closest('button[data-subject], [data-open], a[href^="tel:"], a[data-kakao]');
     if (!el) return;
-    const label = el.dataset.subject ? el.dataset.subject + ' 과외' : el.hasAttribute('data-open') ? '상담 버튼' : '전화';
+    const label = el.dataset.subject ? el.dataset.subject + ' 과외' : el.hasAttribute('data-open') ? '상담 버튼' : el.hasAttribute('data-kakao') ? '카카오톡' : '전화';
     fetch(API + '/api/event', { method: 'POST', mode: 'cors', keepalive: true, headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ kind: 'click', label: TAG + ' · ' + label, href: el.getAttribute('href') || '' }) }).catch(() => {});
     if (el.dataset.subject) open(el.dataset.subject);

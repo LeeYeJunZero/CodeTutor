@@ -7,6 +7,7 @@ import { describeSchool, studyGuide } from './school-guide.mjs';
 // 이름·도메인·전화는 여기만 바꾸고 다시 빌드
 const NAME = '코드듀오', NAME_HTML = '코드<b>듀오</b>', SITE = 'https://codeduo.kr/';
 const TEL = '010-2224-4713', TEL_RAW = TEL.replace(/\D/g, '');
+const KAKAO = 'https://pf.kakao.com/_muWeX/chat'; // 카카오톡 채널 1:1 채팅
 // shortcut: 상담 접수·텔레그램 알림은 퍼스트티쳐 Worker 를 같이 씀 → Worker ALLOWED_ORIGINS 에 새 도메인 추가해야 접수됨
 const API = 'https://firstteacher-api.firstteacher-api.workers.dev';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -120,7 +121,7 @@ const V = (await import('node:crypto')).createHash('md5').update(['style.css', '
 const CFG = JSON.stringify({ api: API, tracks: TRACKS.map((t) => [t.n, t.sub, vars(t)]), tag: NAME, tel: TEL }).replace(/</g, '\\u003c');
 const areaOptions = [...SIDO, '해외'].map((a) => `<option>${esc(a)}</option>`).join('');
 const pages = [];
-const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a class="tel" href="tel:${TEL_RAW}">${TEL}</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
+const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a class="tel" href="tel:${TEL_RAW}">${TEL}</a><a href="${KAKAO}" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
 <div><h4>// 과목</h4><ul>${TRACKS.map((t) => `<li><a href="${t.slug}/">${t.n} 과외</a></li>`).join('')}</ul></div>
 <div><h4>// 지역별 학교</h4><ul>${SIDO.map((r) => `<li><a href="region/${r}/">${esc(r)}</a></li>`).join('')}</ul></div></div>
 <p class="copy">© ${new Date().getFullYear()} ${NAME} · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털 · 각 학교와 제휴 관계가 없습니다</p>`;
@@ -133,7 +134,7 @@ const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({
 function page(path, v) {
   const depth = path.split('/').filter(Boolean).length;
   const all = { BASE: depth ? `<base href="${'../'.repeat(depth)}">\n` : '', PRESET: '', SCHOOL: '', EXTRA: '', AREA_OPTIONS: areaOptions, FOOT: foot,
-    URL: SITE + encodeURI(path), JSONLD: orgLd(), V, NAME, NAME_HTML, TEL, TEL_RAW, CFG, ...v };
+    URL: SITE + encodeURI(path), JSONLD: orgLd(), V, NAME, NAME_HTML, TEL, TEL_RAW, KAKAO, CFG, ...v };
   all.OG_TITLE ??= all.TITLE.split(' | ')[0];
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => { assert.ok(k in all, `빠진 값: ${k} (${path})`); return all[k]; });
   if (path) fs.mkdirSync(path, { recursive: true });
