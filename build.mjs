@@ -33,62 +33,69 @@ assert.equal(hl('만약 <키> 라면', 'block'), '<span class="k">만약</span> 
 
 // ───── 과목 (트랙). 고교 과목명은 2022 개정 교육과정 기준 ─────
 const TRACKS = [
-  { slug: 'scratch', n: '블록 코딩', sub: '스크래치·엔트리', lv: '초중', file: 'game.sb3', lang: 'block',
+  { slug: 'scratch', c: '#f87171', n: '블록 코딩', sub: '스크래치·엔트리', lv: '초중', file: 'game.sb3', lang: 'block',
     about: '스크래치·엔트리로 순서·반복·조건을 직접 움직여 보며 익힙니다. 선생님과 같은 화면을 보며 작은 게임과 애니메이션을 끝까지 완성합니다.',
     code: '깃발을 클릭했을 때\n  점수 ▾ 을(를) 0 로 정하기\n  무한 반복하기\n    만약 <스페이스 키를 눌렀는가?> 라면\n      10 만큼 움직이기\n      점수 ▾ 을(를) 1 만큼 바꾸기',
     levels: [['초등 저학년', '마우스로 블록을 끌어 순서대로 움직이는 캐릭터를 만들며 코딩에 익숙해집니다.'], ['초등 고학년', '변수·조건·반복을 써서 점수가 있는 게임을 만들고, 학교 정보 수업을 대비합니다.'], ['중1', '블록으로 익힌 개념을 파이썬 문법으로 옮겨 텍스트 코딩으로 넘어갑니다.']],
     courses: ['순차·반복·조건', '변수와 리스트', '이벤트와 신호', '게임·애니메이션 프로젝트', '파이썬 넘어가기'],
     road: [['1~4주', '블록과 친해지기', '움직이기·반복으로 캐릭터 조종'], ['5~8주', '조건과 변수', '점수·생명이 있는 게임'], ['9~12주', '나만의 프로젝트', '기획부터 발표까지 한 작품 완성'], ['다음 단계', '파이썬 입문', '같은 게임을 텍스트 코드로']],
     faq: [['태블릿으로도 되나요?', '엔트리는 태블릿에서도 되지만, 이후 텍스트 코딩까지 생각하면 키보드가 있는 노트북·데스크톱을 권합니다.'], ['몇 살부터 가능한가요?', '한글을 읽고 마우스를 쓸 수 있으면 초등 1~2학년도 시작할 수 있습니다.']] },
-  { slug: 'python', n: '파이썬', sub: 'Python 기초~활용', lv: '초중고', file: 'average.py', lang: 'py',
+  { slug: 'python', c: '#fb923c', n: '파이썬', sub: 'Python 기초~활용', lv: '초중고', file: 'average.py', lang: 'py',
     about: '가장 많이 쓰는 입문 언어인 파이썬을 1:1로 배웁니다. 문법을 외우는 대신, 작은 문제를 직접 코드로 풀며 생각을 코드로 옮기는 힘을 기릅니다.',
     code: '# 성적 평균 구하기\nscores = [88, 92, 75, 100]\navg = sum(scores) / len(scores)\nfor s in scores:\n    if s >= avg:\n        print(f"{s}점: 평균 이상")',
     levels: [['초등 고학년', '변수·입출력·조건문으로 계산기, 퀴즈 프로그램을 만듭니다.'], ['중등', '반복문·리스트·함수로 학교 정보 수업 내용을 앞서 익히고 작은 프로그램을 완성합니다.'], ['고등', '정보 내신과 수행평가, 파일·데이터 처리, 알고리즘 기초까지 이어갑니다.']],
     courses: ['변수·자료형·입출력', '조건문·반복문', '리스트·딕셔너리', '함수와 모듈', '파일·데이터 처리'],
     road: [['1~4주', '기본 문법', '변수·입출력·조건문'], ['5~8주', '반복과 자료구조', '반복문·리스트·딕셔너리'], ['9~12주', '함수로 나누기', '함수·모듈로 프로그램 구조 잡기'], ['13주~', '미니 프로젝트', '게임·자동화·데이터 처리 중 택1']],
     faq: [['코딩을 처음 해도 파이썬부터 할 수 있나요?', '중학생 이상이면 바로 시작해도 됩니다. 초등학생은 블록 코딩을 먼저 하거나 함께 진행합니다.'], ['설치가 어렵지 않나요?', '첫 수업에서 화면 공유로 함께 설치합니다. 설치 없이 브라우저에서 쓰는 환경으로 시작할 수도 있습니다.']] },
-  { slug: 'c-language', n: 'C언어', sub: 'C · 포인터 · 구조체', lv: '중고', file: 'sum.c', lang: 'c',
+  { slug: 'c-language', c: '#facc15', n: 'C언어', sub: 'C · 포인터 · 구조체', lv: '중고', file: 'sum.c', lang: 'c',
     about: '컴퓨터가 실제로 어떻게 동작하는지 이해하는 C언어를 배웁니다. 메모리·포인터처럼 혼자 막히기 쉬운 부분을 그림과 디버거로 하나씩 보여줍니다.',
     code: '#include <stdio.h>\nint main(void) {\n    int n, sum = 0;\n    scanf("%d", &n);\n    for (int i = 1; i <= n; i++) sum += i;\n    printf("%d\\n", sum);\n    return 0;\n}',
     levels: [['중등', '자료형·조건·반복으로 기초 문법을 다지고 정보올림피아드 입문을 준비합니다.'], ['고등', '배열·함수·포인터·구조체로 정보 과목과 전공 기초를 준비합니다.'], ['대학·자격증', '전공 과제, 정보처리 자격증 C언어 문제를 대비합니다.']],
     courses: ['자료형·연산자', '조건문·반복문', '배열과 문자열', '함수·재귀', '포인터·구조체·동적 메모리'],
     road: [['1~4주', '기초 문법', '입출력·조건·반복'], ['5~8주', '배열과 함수', '문자열 처리·재귀'], ['9~12주', '포인터', '메모리 그림으로 이해하기'], ['13주~', '구조체와 응용', '파일 입출력·작은 프로젝트']],
     faq: [['파이썬을 먼저 해야 하나요?', '꼭 그렇진 않습니다. 목표가 정보올림피아드나 전공 준비라면 C언어로 바로 시작해도 됩니다.'], ['포인터가 너무 어려워요.', '메모리 주소를 그림으로 그리고 디버거로 값이 바뀌는 걸 직접 보면 대부분 풀립니다.']] },
-  { slug: 'java', n: '자바', sub: 'Java · 객체지향', lv: '고', file: 'Main.java', lang: 'c',
+  { slug: 'java', c: '#4ade80', n: '자바', sub: 'Java · 객체지향', lv: '고', file: 'Main.java', lang: 'c',
     about: '클래스와 객체로 프로그램을 설계하는 객체지향을 자바로 배웁니다. 작은 예제를 직접 설계하고 고치면서 구조를 잡는 법을 익힙니다.',
     code: 'public class Main {\n    public static void main(String[] args) {\n        Student s = new Student("민준", 2);\n        System.out.println(s.greet());\n    }\n}',
     levels: [['고1', '기본 문법과 클래스·객체 개념을 익힙니다.'], ['고2·고3', '상속·인터페이스·컬렉션으로 프로그램을 설계하고, 진로 탐구 프로젝트로 연결합니다.'], ['대학·취업', '전공 과제와 코딩 테스트, 자격증 자바 문제를 대비합니다.']],
     courses: ['기본 문법', '클래스와 객체', '상속·다형성', '인터페이스·예외 처리', '컬렉션·파일'],
     road: [['1~4주', '문법 익히기', '변수·조건·반복·배열'], ['5~8주', '객체지향', '클래스·생성자·캡슐화'], ['9~12주', '설계', '상속·인터페이스·예외'], ['13주~', '프로젝트', '도서 관리·게임 등 설계해 완성']],
     faq: [['자바와 파이썬 중 뭘 먼저 하나요?', '처음이면 파이썬이 부담이 적습니다. 학교·대학 과제가 자바라면 자바로 바로 시작합니다.'], ['코딩 테스트 준비도 되나요?', '자바로 자료구조·알고리즘 문제를 풀며 준비할 수 있습니다.']] },
-  { slug: 'web', n: '웹 개발', sub: 'HTML·CSS·JS', lv: '중고', file: 'todo.js', lang: 'c',
+  { slug: 'web', c: '#60a5fa', n: '웹 개발', sub: 'HTML·CSS·JS', lv: '중고', file: 'todo.js', lang: 'c',
     about: 'HTML·CSS·자바스크립트로 실제로 열어볼 수 있는 웹페이지를 만듭니다. 내가 만든 결과가 바로 화면에 보여서 동기 부여가 가장 잘 되는 과목입니다.',
     code: '// 버튼을 누르면 할 일 추가\nconst list = document.querySelector("#todo");\nbutton.addEventListener("click", () => {\n  const li = document.createElement("li");\n  li.textContent = input.value;\n  list.append(li);\n});',
     levels: [['중등', 'HTML·CSS로 자기소개 페이지를 만들고 웹의 구조를 이해합니다.'], ['고등', '자바스크립트로 동작하는 페이지를 만들고 포트폴리오·탐구 활동으로 연결합니다.'], ['심화', '데이터를 불러오는 웹앱을 만들고 인터넷에 직접 올려 봅니다.']],
     courses: ['HTML 구조', 'CSS 꾸미기·반응형', '자바스크립트 기초', 'DOM·이벤트', '배포하기'],
     road: [['1~4주', 'HTML·CSS', '자기소개 페이지'], ['5~8주', '자바스크립트', '계산기·할 일 목록'], ['9~12주', '데이터 다루기', 'API로 날씨·정보 불러오기'], ['13주~', '배포', '내 사이트를 인터넷에 공개']],
     faq: [['어떤 프로그램이 필요하나요?', '무료 코드 편집기와 웹 브라우저만 있으면 됩니다. 첫 수업에서 함께 설치합니다.'], ['만든 사이트를 포트폴리오로 쓸 수 있나요?', '네. 직접 배포한 사이트 주소를 탐구 보고서나 포트폴리오에 넣을 수 있습니다.']] },
-  { slug: 'algorithm', n: '알고리즘', sub: '정보올림피아드·코딩테스트', lv: '중고', file: 'dfs.cpp', lang: 'c',
+  { slug: 'algorithm', c: '#818cf8', n: '알고리즘', sub: '정보올림피아드·코딩테스트', lv: '중고', file: 'dfs.cpp', lang: 'c',
     about: '정보올림피아드·코딩 테스트를 목표로 문제 해결력을 기릅니다. 학생이 짠 풀이를 같이 보며 왜 틀렸는지, 더 빠른 방법은 뭔지 그 자리에서 짚어줍니다.',
     code: '// 그래프 깊이 우선 탐색\nvoid dfs(int v) {\n    visited[v] = true;\n    cout << v << \' \';\n    for (int nx : graph[v])\n        if (!visited[nx]) dfs(nx);\n}',
     levels: [['입문', '구현·정렬·완전탐색으로 문제를 코드로 옮기는 연습을 합니다.'], ['중급', '그래프 탐색·DP·이분 탐색 등 자주 나오는 유형을 익힙니다.'], ['대회·테스트', '정보올림피아드 기출과 기업 코딩 테스트 유형을 시간 재고 풉니다.']],
     courses: ['구현·시뮬레이션', '정렬·이분 탐색', '그래프 탐색(DFS·BFS)', '동적 계획법', '그리디·자료구조'],
     road: [['1~4주', '구현', '문제를 그대로 코드로'], ['5~8주', '탐색', '완전탐색·DFS·BFS'], ['9~12주', 'DP·그리디', '점화식 세우기'], ['13주~', '실전', '기출 시간 재고 풀기·오답 정리']],
     faq: [['어떤 언어로 하나요?', 'C++이 대회에서 가장 많이 쓰이고, 파이썬으로도 가능합니다. 학생 목표에 맞춰 정합니다.'], ['온라인 저지 문제를 같이 풀 수 있나요?', '학생이 푼 코드를 화면 공유로 띄워 함께 보며 틀린 이유와 더 나은 풀이를 찾습니다.']] },
-  { slug: 'info', n: '정보 내신', sub: '정보 과목·수행평가', lv: '중고', file: 'search.py', lang: 'py',
+  { slug: 'info', c: '#c084fc', n: '정보 내신', sub: '정보 과목·수행평가', lv: '중고', file: 'search.py', lang: 'py',
     about: '중·고등학교 정보 과목의 지필 시험과 프로그래밍 수행평가를 학교 진도에 맞춰 대비합니다. 학사일정으로 시험 기간을 확인해 미리 준비합니다.',
     code: '# 정보 수행평가: 리스트에서 값 찾기\ndef find(nums, target):\n    for i, x in enumerate(nums):\n        if x == target:\n            return i\n    return -1',
     levels: [['중등', '정보 교과의 자료와 정보·알고리즘·프로그래밍 단원 시험과 수행평가를 준비합니다.'], ['고1·고2', '고교 정보(일반선택) 내신과 파이썬 수행평가를 대비합니다.'], ['진로선택', '인공지능 기초·데이터 과학 과목 내신과 탐구 과제를 함께 준비합니다.']],
     courses: ['정보 (고교 일반선택)', '인공지능 기초 (진로선택)', '데이터 과학 (진로선택)', '중학교 정보', '프로그래밍 수행평가'],
     road: [['시험 6주 전', '범위 확인', '학교 교과서·프린트 범위 정리'], ['4주 전', '개념 정리', '자료·알고리즘·네트워크 개념'], ['2주 전', '프로그래밍', '수행평가 과제·코드 설명 연습'], ['1주 전', '기출·서술형', '예상 문제 풀이와 오답 정리']],
     faq: [['학교마다 정보 시험이 다른데요?', '학교 교과서와 수업 프린트, 수행평가 안내문을 기준으로 수업합니다. 학교 페이지에서 학사일정을 확인할 수 있습니다.'], ['정보 시간이 늘었나요?', '2022 개정 교육과정으로 초등 정보 교육은 34시간, 중학교 정보 수업은 68시간으로 늘었습니다.']] },
-  { slug: 'ai-data', n: 'AI·데이터', sub: '데이터 분석·머신러닝', lv: '고', file: 'weather.py', lang: 'py',
+  { slug: 'ai-data', c: '#f1f5f9', n: 'AI·데이터', sub: '데이터 분석·머신러닝', lv: '고', file: 'weather.py', lang: 'py',
     about: '파이썬으로 실제 데이터를 불러와 분석하고 그래프로 보여주는 법, 간단한 머신러닝 모델을 만들어 보는 법을 배웁니다. 탐구 보고서 주제로도 이어집니다.',
     code: 'import pandas as pd\ndf = pd.read_csv("weather.csv")\nhot = df[df["temp"] >= 30]\nprint(hot.groupby("month").size())',
     levels: [['고1', '파이썬 기초와 표 데이터 다루기, 그래프 그리기를 익힙니다.'], ['고2·고3', '공공데이터로 탐구 주제를 정해 분석하고 보고서로 정리합니다.'], ['심화', '분류·회귀 같은 기본 머신러닝 모델을 직접 학습시켜 봅니다.']],
     courses: ['pandas 데이터 처리', '시각화', '공공데이터 탐구', '머신러닝 기초', '인공지능 기초·데이터 과학 내신'],
     road: [['1~4주', '데이터 불러오기', 'CSV·표 다루기'], ['5~8주', '시각화', '그래프로 패턴 찾기'], ['9~12주', '탐구 주제', '공공데이터로 질문하고 답하기'], ['13주~', '모델 만들기', '간단한 예측 모델과 보고서']],
-    faq: [['수학을 잘해야 하나요?', '처음에는 평균·비율 정도면 충분합니다. 필요한 수학은 수업에서 함께 짚습니다.'], ['탐구 보고서에 쓸 수 있나요?', '데이터 선택부터 분석, 결론 정리까지 학생이 직접 하도록 돕습니다. 대신 써 주지는 않습니다.']] }
+    faq: [['수학을 잘해야 하나요?', '처음에는 평균·비율 정도면 충분합니다. 필요한 수학은 수업에서 함께 짚습니다.'], ['탐구 보고서에 쓸 수 있나요?', '데이터 선택부터 분석, 결론 정리까지 학생이 직접 하도록 돕습니다. 대신 써 주지는 않습니다.']] },
+  { slug: 'adult-portfolio', c: '#f472b6', n: '성인·포트폴리오', sub: '취업·이직·개인 프로젝트', lv: '성인', file: 'deploy.sh', lang: 'py',
+    about: '대학생·직장인·취업 준비생을 위한 1:1 수업입니다. 목표에 맞는 언어를 골라 처음부터 배우거나, 이력서에 넣을 포트폴리오 프로젝트를 기획부터 배포까지 직접 완성합니다.',
+    code: '# 포트폴리오 프로젝트 올리기\ngit init my-portfolio\ngit add .\ngit commit -m "첫 기능 완성"\ngit push origin main\n# 깃허브 주소를 이력서에 넣기',
+    levels: [['코딩 입문', '비전공자도 파이썬·웹 기초부터 차근차근 시작해 업무 자동화나 작은 프로그램을 만듭니다.'], ['포트폴리오', '취업·이직용 프로젝트를 기획하고 구현해 깃허브와 배포 주소까지 정리합니다.'], ['대학생', '전공 과제, 졸업 작품, 코딩 테스트와 기술 면접 기초를 준비합니다.']],
+    courses: ['목표에 맞는 언어 고르기', 'Git·GitHub 사용법', '프로젝트 기획·구현', '배포·README 정리', '코딩 테스트·기술 면접 기초'],
+    road: [['1~4주', '기초 다지기', '목표 언어 문법과 개발 환경'], ['5~8주', '프로젝트 기획', '주제·기능 정하고 설계하기'], ['9~12주', '구현', '선생님과 코드 리뷰하며 기능 완성'], ['13주~', '배포·정리', '배포, README, 이력서용 설명 정리']],
+    faq: [['직장인도 수업 시간을 맞출 수 있나요?', '상담 때 가능한 요일과 시간을 알려 주시면 그 시간에 맞는 선생님을 찾아 드립니다.'], ['포트폴리오를 대신 만들어 주나요?', '아니요. 학생이 직접 만들고, 선생님은 설계와 코드 리뷰, 막힌 부분 해결을 돕습니다. 그래야 면접에서 직접 설명할 수 있습니다.']] }
 ];
 const levelOk = (t, lv) => t.lv.includes(lv);
 
@@ -106,7 +113,7 @@ const count = (list) => `중 ${list.filter((s) => s.lv === '중').length} · 고
 
 // ───── 공통 조각 ─────
 const tpl = fs.readFileSync('template.html', 'utf8');
-const CFG = JSON.stringify({ api: API, tracks: TRACKS.map((t) => [t.n, t.sub]), tag: NAME, tel: TEL }).replace(/</g, '\\u003c');
+const CFG = JSON.stringify({ api: API, tracks: TRACKS.map((t) => [t.n, t.sub, t.c]), tag: NAME, tel: TEL }).replace(/</g, '\\u003c');
 const areaOptions = [...SIDO, '해외'].map((a) => `<option>${esc(a)}</option>`).join('');
 const pages = [];
 const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a class="tel" href="tel:${TEL_RAW}">${TEL}</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
@@ -147,7 +154,7 @@ const sec = (cls, h2, lead, body, id = '') => `<section class="doc ${cls}"${id ?
 const head = (eyebrow, h2, p) => `<div class="sec-head"><span class="eyebrow">${eyebrow}</span><h2>${h2}</h2><p>${p}</p></div>`;
 const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div class="grid-bg"><h2>${t}</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:${TEL_RAW}">${TEL}</a></div></div></section>`;
 const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
-const codeCard = (t) => `<a class="term code-card" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file}</span></div><div class="term-body"><pre>${hl(t.code, t.lang)}</pre></div><div class="code-foot"><span><b>${t.n} 과외</b> <small>${t.sub}</small></span></div></a>`;
+const codeCard = (t) => `<a class="term code-card" style="--c:${t.c}" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file}</span></div><div class="term-body"><pre>${hl(t.code, t.lang)}</pre></div><div class="code-foot"><span><b>${t.n} 과외</b> <small>${t.sub}</small></span></div></a>`;
 const trackLinks = (list, pre = '') => `<div class="chips-list links">${list.map((t) => `<a href="${t.slug}/">${pre}${t.n} 과외</a>`).join('')}</div>`;
 const schoolLinks = (list) => KIND_ORDER.map((k) => list.filter((s) => s.kind === k)).filter((g) => g.length).map((g) =>
   `<div class="group"><h3>${g[0].kind} (${g.length})</h3><div class="chips-list links">${g.map((s) => `<a href="school/${s.code}/">${esc(s.short)}</a>`).join('')}</div></div>`).join('');

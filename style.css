@@ -247,10 +247,17 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--grn);box-sh
 .dash{stroke-dasharray:6 8;animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-14}}
 /* 과목 버튼 색: 빨주노초파남보흰 (어두운 배경 대비를 위해 밝은 톤, 바탕은 옅게만) */
-.subjects .subj:nth-child(1){--c:#f87171}.subjects .subj:nth-child(2){--c:#fb923c}.subjects .subj:nth-child(3){--c:#facc15}.subjects .subj:nth-child(4){--c:#4ade80}
-.subjects .subj:nth-child(5){--c:#60a5fa}.subjects .subj:nth-child(6){--c:#818cf8}.subjects .subj:nth-child(7){--c:#c084fc}.subjects .subj:nth-child(8){--c:#f1f5f9}
 .subjects .subj{border-color:color-mix(in srgb,var(--c,var(--grn)) 35%,var(--line));background:color-mix(in srgb,var(--c,var(--grn)) 7%,var(--bg2));box-shadow:inset 3px 0 0 var(--c,var(--grn))}
 .subjects .subj::before{color:var(--c,var(--grn))}
 .subjects .subj span{color:color-mix(in srgb,var(--c,var(--grn)) 55%,#fff)}
 .subjects .subj:hover{border-color:var(--c,var(--grn));background:color-mix(in srgb,var(--c,var(--grn)) 14%,var(--bg2));box-shadow:inset 3px 0 0 var(--c,var(--grn)),0 6px 18px color-mix(in srgb,var(--c,var(--grn)) 18%,transparent)}
 .subjects .subj i{color:#8e9cc0}
+/* 상담 팝업: 고른 과목 색으로 칩·진행 막대·입력칸·신청 버튼 맞춤 (과목 전엔 기본 초록) */
+.dlg .picked{color:var(--c,var(--grn));border-color:color-mix(in srgb,var(--c,var(--grn)) 45%,transparent);background:color-mix(in srgb,var(--c,var(--grn)) 8%,transparent)}
+.dlg[data-at="1"] .prog span:nth-child(1),.dlg[data-at="2"] .prog span:nth-child(-n+2),.dlg[data-at="3"] .prog span{background:var(--c,var(--grn))}
+.dlg input:focus,.dlg select:focus,.dlg textarea:focus{border-color:var(--c,var(--grn));box-shadow:0 0 0 3px color-mix(in srgb,var(--c,var(--grn)) 18%,transparent)}
+.dlg .agree input{accent-color:var(--c,var(--grn))}
+.dlg .btn-pri{background:var(--c,var(--grn));color:#0b1222;box-shadow:0 8px 24px color-mix(in srgb,var(--c,var(--grn)) 22%,transparent)}
+.dlg .btn-pri:hover{background:color-mix(in srgb,var(--c,var(--grn)) 80%,#fff)}
+.dlg .done .big{color:var(--c,var(--grn))}
+.code-card .code-foot::after{color:var(--c,var(--grn))}.code-card:hover{border-color:var(--c,var(--grn))}
