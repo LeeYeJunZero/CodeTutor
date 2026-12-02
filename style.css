@@ -391,3 +391,25 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .kf-msg b{color:#FEE500}
 .kf-typing i{background:var(--line2)}
 @keyframes kfBounce{0%,60%,100%{transform:translateY(0);background:var(--line2)}30%{transform:translateY(-5px);background:#FEE500}}
+/* 상단 메뉴 카톡 버튼 (플로팅 버튼 축소판) */
+.nav-kakao{position:relative;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 6px;border-radius:999px;border:1px solid rgba(254,229,0,.45);background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--ink);font-weight:800;font-size:15px;text-decoration:none;overflow:hidden;white-space:nowrap;transition:border-color .2s,box-shadow .2s,transform .2s}
+.nav-kakao i{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#FEE500;color:#191919;flex:none;animation:kfWiggle 5s ease-in-out 3s infinite;transform-origin:50% 80%}
+.nav-kakao i svg{width:20px;height:20px}
+.nav-kakao i::after{content:"";position:absolute;top:0;right:-1px;width:9px;height:9px;border-radius:50%;background:var(--grn);border:2px solid var(--panel)}
+.nav-kakao::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(254,229,0,.18) 50%,transparent 65%);transform:translateX(-120%);animation:kfShine 5s ease-in-out 1.5s infinite;pointer-events:none}
+.nav-kakao:hover{border-color:#FEE500;box-shadow:0 0 0 4px rgba(254,229,0,.12);transform:translateY(-1px)}
+@media (max-width:560px){.nav-kakao{padding:0 5px;height:44px}.nav-kakao span{display:none}}
+/* 뉴스: git log 스타일 */
+.news-term .term-body{padding:22px 24px}
+.news-list{display:grid;margin-top:14px;border-left:2px solid var(--line2);padding-left:22px}
+.news-item{position:relative;padding:4px 0 26px;font-family:"Pretendard Variable",sans-serif}
+.news-item::before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--grn)}
+.news-item:first-child::before{background:var(--grn);box-shadow:0 0 0 4px rgba(74,222,128,.2)}
+.news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+.news-meta code{color:var(--amb)}
+.news-tag{border:1px solid var(--line2);border-radius:5px;padding:0 8px;color:var(--cyan)}
+.news-tag[data-tag="오픈"]{color:var(--grn);border-color:rgba(74,222,128,.4)}.news-tag[data-tag="공지"]{color:#FEE500;border-color:rgba(254,229,0,.4)}.news-tag[data-tag="교육"]{color:var(--vio);border-color:rgba(167,139,250,.4)}
+.news-item h3{margin:6px 0 6px;font-size:19px;color:var(--ink)}
+.news-item p{margin:0 0 8px;color:var(--sub);font-size:15px;line-height:1.7}
+.news-item a{font-family:var(--mono);font-size:13px;color:var(--grn);text-decoration:none}.news-item a:hover{text-decoration:underline}
+@media (min-width:1001px) and (max-width:1200px){.head-cta .btn-ghost{display:none}.gnb a{padding:8px 9px}}

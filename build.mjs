@@ -278,6 +278,22 @@ for (const t of TRACKS) {
   });
 }
 
+// ───── 뉴스 (data/news.json 에 한 줄씩 추가, 최신이 위) ─────
+const NEWS = JSON.parse(fs.readFileSync('data/news.json', 'utf8')).sort((a, b) => b.date.localeCompare(a.date));
+const newsItem = (n, i) => {
+  const href = n.link === 'kakao' ? KAKAO : n.link, ext = n.link === 'kakao';
+  const id = (NEWS.length - i).toString(16).padStart(3, '0') + n.date.replace(/-/g, '').slice(2);
+  return `<article class="news-item"><div class="news-meta"><code>commit ${id}</code><time datetime="${n.date}">${n.date.replace(/-/g, '.')}</time><span class="news-tag" data-tag="${esc(n.tag)}">${esc(n.tag)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${href ? `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener" data-kakao' : ''}>자세히 보기 →</a>` : ''}</article>`;
+};
+page('news/', {
+  TITLE: `뉴스 · 공지 | ${NAME} 1:1 화상 코딩 과외`,
+  DESC: `${NAME} 소식과 코딩·정보 교육 뉴스. ${NEWS[0].title}`,
+  KEYWORDS: '코딩 교육 뉴스,정보 교과,코딩 과외 공지,코드듀오',
+  MAIN: [hero('코드듀오<br><span>뉴스 · 공지</span>', '코드듀오 소식과 코딩·정보 교육 관련 안내를 모았습니다.', crumb([[NAME, './'], ['뉴스']])),
+    `<section class="doc"><div class="wrap">${term('~/codeduo — git log --news', `<p class="prompt">git log --news --oneline <span class="cursor"></span></p><div class="news-list">${NEWS.map(newsItem).join('')}</div>`, 'news-term')}</div></section>`,
+    final()].join('\n')
+});
+
 // ───── 지역 ─────
 page('schools/', {
   TITLE: `전국 중·고 학교 정보 · 학사일정 · 급식표 | ${NAME}`,
