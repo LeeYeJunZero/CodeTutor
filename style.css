@@ -246,3 +246,11 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--grn);box-sh
 .diagram{overflow-x:auto}.diagram svg{min-width:640px}
 .dash{stroke-dasharray:6 8;animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-14}}
+/* 과목 버튼 색: 빨주노초파남보흰 (어두운 배경 대비를 위해 밝은 톤, 바탕은 옅게만) */
+.subjects .subj:nth-child(1){--c:#f87171}.subjects .subj:nth-child(2){--c:#fb923c}.subjects .subj:nth-child(3){--c:#facc15}.subjects .subj:nth-child(4){--c:#4ade80}
+.subjects .subj:nth-child(5){--c:#60a5fa}.subjects .subj:nth-child(6){--c:#818cf8}.subjects .subj:nth-child(7){--c:#c084fc}.subjects .subj:nth-child(8){--c:#f1f5f9}
+.subjects .subj{border-color:color-mix(in srgb,var(--c,var(--grn)) 35%,var(--line));background:color-mix(in srgb,var(--c,var(--grn)) 7%,var(--bg2));box-shadow:inset 3px 0 0 var(--c,var(--grn))}
+.subjects .subj::before{color:var(--c,var(--grn))}
+.subjects .subj span{color:color-mix(in srgb,var(--c,var(--grn)) 55%,#fff)}
+.subjects .subj:hover{border-color:var(--c,var(--grn));background:color-mix(in srgb,var(--c,var(--grn)) 14%,var(--bg2));box-shadow:inset 3px 0 0 var(--c,var(--grn)),0 6px 18px color-mix(in srgb,var(--c,var(--grn)) 18%,transparent)}
+.subjects .subj i{color:#8e9cc0}
