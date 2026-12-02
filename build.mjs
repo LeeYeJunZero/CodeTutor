@@ -176,22 +176,37 @@ const sidoCards = `<div class="areas-grid">${SIDO.map((r) => `<a class="area-car
 
 // 1:1 실시간 수업 연결도 — 학생 ⇄ 세션(화상·화면공유·공동 에디터) ⇄ 선생님, 아래로 수업 기록
 const CH = [['video', '화상·음성', '#38bdf8', 160], ['screen', '화면 공유 판서', '#4ade80', 205], ['code', '공동 코드 에디터', '#a78bfa', 250]];
-const node = (x, who, label, code) => `<g transform="translate(${x} 110)"><rect width="230" height="170" rx="14" fill="#0b1222" stroke="#2a3a60"/><text x="16" y="28" fill="#7383a8" font-size="12">${who}</text>
-<rect x="16" y="40" width="198" height="96" rx="6" fill="#070b16" stroke="#1e2a46"/>${code}<text x="16" y="158" fill="#e6ebf7" font-size="14" font-weight="700">${label}</text></g>`;
-const lines = (rows) => rows.map(([y, w, c], i) => `<rect x="${28 + (i % 3 === 2 ? 14 : 0)}" y="${y}" width="${w}" height="6" rx="3" fill="${c}" opacity=".85"/>`).join('');
-const packet = (id, c, dur, rev, begin) => `<circle r="5" fill="${c}"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite"${rev ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ''}><mpath href="#${id}"/></animateMotion></circle>`;
+const node = (x, who, label, code, extra = '') => `<g transform="translate(${x} 110)"><rect width="230" height="170" rx="14" fill="#0b1222" stroke="#2a3a60"/><text x="16" y="28" fill="#7383a8" font-size="12">${who}</text>
+<rect x="16" y="40" width="198" height="96" rx="6" fill="#070b16" stroke="#1e2a46"/>${code}<text x="16" y="158" fill="#e6ebf7" font-size="14" font-weight="700">${label}</text>${extra}</g>`;
+// 코드 줄이 한 줄씩 타이핑되고 사이클 끝에 지워짐 (모두 같은 dur 안에서 keyTimes 로 순서를 줘서 어긋나지 않음)
+const lines = (rows, dur) => rows.map(([y, w, c], i) => {
+  const s = (i * 0.13).toFixed(2), e = (i * 0.13 + 0.1).toFixed(2);
+  return `<rect x="${28 + (i % 3 === 2 ? 14 : 0)}" y="${y}" width="${w}" height="6" rx="3" fill="${c}" opacity=".85"><animate attributeName="width" values="0;0;${w};${w};0" keyTimes="0;${s};${e};.92;1" dur="${dur}s" repeatCount="indefinite"/></rect>`;
+}).join('');
+const blink = (cx, cy, c, label) => `<circle cx="${cx}" cy="${cy}" r="4" fill="${c}"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="${cx + 9}" y="${cy + 4}" fill="${c}" font-size="10">${label}</text>`;
+// 학생: 카메라 켜짐 + 입력 중 점 세 개
+const studentExtra = blink(166, 24, '#4ade80', 'CAM') + [0, 1, 2].map((i) => `<circle cx="${190 + i * 10}" cy="154" r="3" fill="#a3b0cf"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" begin="${i * 0.2}s" repeatCount="indefinite"/></circle>`).join('');
+// 선생님: 마이크 + 음성 파형 + 줄을 짚는 빨간 포인터
+const tutorExtra = blink(166, 24, '#f87171', 'MIC') + [[6, 14], [10, 4], [4, 12], [12, 6]].map(([a, b], i) => `<rect x="${182 + i * 7}" width="4" rx="2" fill="#38bdf8"><animate attributeName="height" values="${a};${b};${a}" dur="${0.6 + i * 0.15}s" repeatCount="indefinite"/><animate attributeName="y" values="${160 - a};${160 - b};${160 - a}" dur="${0.6 + i * 0.15}s" repeatCount="indefinite"/></rect>`).join('')
+  + `<circle r="9" fill="#f87171" opacity=".2"><animateMotion dur="6s" repeatCount="indefinite" path="M40 58 L150 58 L60 72 L140 86 L80 100 L120 114 L40 58"/></circle><circle r="4" fill="#f87171"><animateMotion dur="6s" repeatCount="indefinite" path="M40 58 L150 58 L60 72 L140 86 L80 100 L120 114 L40 58"/></circle>`;
+// LOG: REC 깜빡임 + 기록 문구가 진행 막대와 함께 3초씩 돌아감
+const LOGS = ['✓ 수업 녹화본 저장됨 · 다시보기 가능', '✓ 오답(에러)노트 +1 · for문 범위 오류', '✓ Q&amp;A 답변 완료 · 질문 3건'];
+const logBox = `<g transform="translate(300 348)"><rect width="360" height="56" rx="12" fill="#0b1222" stroke="#fbbf24" stroke-opacity=".6"/>${blink(20, 20, '#f87171', 'REC')}<text x="180" y="24" fill="#fbbf24" font-size="12" text-anchor="middle">LOG</text>
+${LOGS.map((t, i) => { const a = (i / 3).toFixed(3), b = (i / 3 + 0.03).toFixed(3), c = ((i + 1) / 3 - 0.03).toFixed(3), d = ((i + 1) / 3).toFixed(3); return `<text x="180" y="43" fill="#e6ebf7" font-size="13" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${a};${b};${c};${d};1" dur="9s" repeatCount="indefinite"/>${t}</text>`; }).join('')}
+<rect x="16" y="50" height="2" rx="1" fill="#fbbf24" opacity=".7"><animate attributeName="width" values="0;328" dur="3s" repeatCount="indefinite"/></rect></g>`;
+const packet = (id, c, dur, rev, begin) => `<circle r="5" fill="${c}"><animateMotion dur="${dur}s" begin="-${begin}s" repeatCount="indefinite"${rev ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ''}><mpath href="#${id}"/></animateMotion></circle>`;
 const diagram = `<div class="diagram"><svg viewBox="0 0 960 420" role="img" aria-labelledby="dgT dgD"><title id="dgT">1:1 실시간 화상 코딩 수업 연결도</title><desc id="dgD">학생과 선생님이 화상, 화면 공유, 공동 코드 에디터 세 채널로 실시간 연결되고, 수업 녹화본과 오답노트가 남습니다.</desc>
 ${CH.map(([id, , c, y]) => `<path id="ch-${id}" d="M260 ${y} H700" stroke="${c}" stroke-width="2" fill="none" class="dash"/>`).join('')}
 ${packet('ch-video', '#38bdf8', 2.6, false, 0)}${packet('ch-video', '#38bdf8', 2.6, true, 1.3)}${packet('ch-screen', '#4ade80', 2.2, true, .4)}${packet('ch-code', '#a78bfa', 2.8, false, .2)}${packet('ch-code', '#a78bfa', 2.8, true, 1.6)}
-${node(30, 'STUDENT@home', '학생 · 집에서 노트북', lines([[54, 80, '#f472b6'], [68, 120, '#38bdf8'], [82, 96, '#fbbf24'], [96, 60, '#f472b6'], [110, 130, '#a3b0cf']]))}
-${node(700, 'TUTOR@live', '선생님 · 실시간 설명', lines([[54, 110, '#4ade80'], [68, 70, '#38bdf8'], [82, 120, '#fbbf24'], [96, 90, '#a78bfa'], [110, 50, '#4ade80']]))}
+${node(30, 'STUDENT@home', '학생 · 집에서 노트북', lines([[54, 80, '#f472b6'], [68, 120, '#38bdf8'], [82, 96, '#fbbf24'], [96, 60, '#f472b6'], [110, 130, '#a3b0cf']], 6), studentExtra)}
+${node(700, 'TUTOR@live', '선생님 · 실시간 설명', lines([[54, 110, '#4ade80'], [68, 70, '#38bdf8'], [82, 120, '#fbbf24'], [96, 90, '#a78bfa'], [110, 50, '#4ade80']], 7), tutorExtra)}
 <g transform="translate(370 90)"><rect width="220" height="210" rx="16" fill="#0f172a" stroke="#4ade80" stroke-opacity=".5"/>
 <circle cx="24" cy="30" r="5" fill="#4ade80"><animate attributeName="r" values="5;8;5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
 <text x="38" y="35" fill="#4ade80" font-size="13" font-weight="700">LIVE SESSION</text>
 ${CH.map(([id, label, c, y]) => `<g transform="translate(14 ${y - 90 - 16})"><rect width="192" height="32" rx="8" fill="#070b16" stroke="${c}" stroke-opacity=".6"/><text x="12" y="21" fill="${c}" font-size="12">${id}</text><text x="70" y="21" fill="#e6ebf7" font-size="12">${label}</text></g>`).join('')}
 </g>
 <path d="M480 300 V346" stroke="#fbbf24" stroke-width="2" class="dash"/>
-<g transform="translate(300 348)"><rect width="360" height="56" rx="12" fill="#0b1222" stroke="#fbbf24" stroke-opacity=".6"/><text x="180" y="24" fill="#fbbf24" font-size="12" text-anchor="middle">LOG</text><text x="180" y="44" fill="#e6ebf7" font-size="13" text-anchor="middle">수업 녹화본 · 오답(에러)노트 · Q&amp;A</text></g>
+${logBox}
 </svg></div><ul class="dg-legend">${CH.map(([id, label, c]) => `<li style="--c:${c}"><b>${id}</b> ${label}</li>`).join('')}<li style="--c:#fbbf24"><b>log</b> 수업 후 기록 공유</li></ul>`;
 
 const stats = `<div class="stats"><div class="wrap"><a href="#how"><b>1<em>:</em>1</b><span>실시간 화상 수업</span></a><a href="#tracks"><b>${TRACKS.length}<em>개</em></b><span>코딩 과목</span></a><a href="schools/"><b>${SCHOOLS.length.toLocaleString()}<em>곳</em></b><span>전국 중·고 학사일정</span></a><button type="button" data-open><b>30<em>분</em></b><span>무료 체험 수업</span></button></div></div>`;

@@ -5,7 +5,7 @@
   document.querySelectorAll('[data-tiles]').forEach((el) => { el.innerHTML = tiles; });
 
   // 움직임 줄이기 설정이면 SVG(SMIL) 애니메이션 정지 — CSS 로는 못 멈춤
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach((s) => s.pauseAnimations?.());
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach((s) => { s.setCurrentTime?.(4.5); s.pauseAnimations?.(); }); // 4.5초 = 코드 줄·LOG 문구가 다 보이는 시점
 
   const dlg = document.getElementById('lead');
   const form = document.getElementById('form');
