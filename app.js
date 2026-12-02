@@ -13,15 +13,63 @@
   const preset = document.body.dataset.preset;
   let subject = '';
   const go = (step) => { dlg.dataset.at = step; };
-  const pick = (s) => { subject = s; dlg.querySelectorAll('[data-picked]').forEach((el) => { el.textContent = s + ' 과외'; }); };
+  let pickId = 0;
+  const pick = (s) => {
+    subject = s;
+    dlg.querySelectorAll('[data-picked]').forEach((el) => { el.textContent = s + ' 과외'; });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // 상담 신청 단계의 과목 칩은 한 번 타자로 써짐
+    const el = dlg.querySelector('.picked [data-picked]'), f = frames(s + ' 과외'), id = ++pickId;
+    f.forEach((x, i) => setTimeout(() => { if (id === pickId) el.textContent = x; }, i * 70));
+  };
   const open = (s) => {
     if (dlg.dataset.at === '3') { form.reset(); msg.textContent = ''; }
     if (s) pick(s);
     go(s ? 2 : 1);
-    if (!dlg.open) { dlg.showModal(); document.body.classList.add('lock'); }
+    if (!dlg.open) { dlg.showModal(); document.body.classList.add('lock'); startTyping(); }
     if (s) setTimeout(() => form.elements.name.focus(), 50);
   };
-  dlg.addEventListener('close', () => document.body.classList.remove('lock'));
+  // 입력칸 안내 문구 타자 애니메이션: '홍길동' → ㅎ,호,홍,홍ㄱ,홍기,홍길,홍길ㄷ,홍길도,홍길동 으로 써졌다 지워짐
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const frames = (text) => {
+    const out = [];
+    let done = '';
+    for (const ch of text) {
+      const c = ch.charCodeAt(0) - 0xac00;
+      if (c >= 0 && c < 11172) {
+        const base = String.fromCharCode(0xac00 + c - (c % 28)); // 받침 뺀 글자
+        out.push(done + CHO[Math.floor(c / 588)], done + base);
+        if (c % 28) out.push(done + ch);
+      } else out.push(done + ch);
+      done += ch;
+    }
+    return out;
+  };
+  let typing = 0; // 팝업을 다시 열면 이전 루프는 멈춤
+  const typeLoop = (el, texts, id) => {
+    let t = 0, f = [], i = 0, dir = 1;
+    const tick = () => {
+      if (id !== typing) return;
+      if (!f.length) { f = frames(texts()[t % texts().length]); i = 0; dir = 1; }
+      el.placeholder = (f[i - 1] || '') + '|';
+      let wait = dir > 0 ? 120 : 45;
+      if (dir > 0 && i === f.length) { dir = -1; wait = 1400; }
+      else if (dir < 0 && i === 0) { f = []; t++; wait = 500; }
+      else i += dir;
+      setTimeout(tick, wait);
+    };
+    tick();
+  };
+  const startTyping = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = ++typing, f = form.elements;
+    const order = () => { const names = TRACKS.map(([n]) => n), k = Math.max(0, names.indexOf(subject)); return [...names.slice(k), ...names.slice(0, k)].map((n) => `${n} 과외 받고 싶어요 · 주 2회 저녁`); };
+    typeLoop(f.name, () => ['홍길동'], id);
+    typeLoop(f.phone, () => ['010-1234-5678'], id);
+    typeLoop(f.message, order, id);
+  };
+  const stopTyping = () => { typing++; const f = form.elements; f.name.placeholder = '학생 또는 학부모'; f.phone.placeholder = '010-0000-0000'; f.message.placeholder = '학교, 코딩 경험, 목표(내신·대회·프로젝트), 원하는 요일·시간'; };
+  dlg.addEventListener('close', () => { document.body.classList.remove('lock'); stopTyping(); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
   dlg.querySelector('[data-back]').addEventListener('click', () => go(1));
