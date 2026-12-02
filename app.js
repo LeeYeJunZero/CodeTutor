@@ -7,6 +7,15 @@
   // 움직임 줄이기 설정이면 SVG(SMIL) 애니메이션 정지 — CSS 로는 못 멈춤
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach((s) => { s.setCurrentTime?.(4.5); s.pauseAnimations?.(); }); // 4.5초 = 코드 줄·LOG 문구가 다 보이는 시점
 
+  // 뉴스 탭: 전체·IT 뉴스·블로그·공지 (주소 #it·#blog·#notice 로 바로 열기)
+  const tabs = document.querySelectorAll('[data-filter]');
+  const showTab = (k) => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.filter === k)));
+    document.querySelectorAll('[data-group]').forEach((g) => { g.hidden = k !== 'all' && g.dataset.group !== k; });
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.filter); history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : '#' + b.dataset.filter); }));
+  if (tabs.length && /^#(it|blog|notice)$/.test(location.hash)) showTab(location.hash.slice(1));
+
   const dlg = document.getElementById('lead');
   const form = document.getElementById('form');
   const msg = form.querySelector('.msg');

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert';
 import { describeSchool, studyGuide } from './school-guide.mjs';
+import { md, frontMatter } from './md.mjs';
 
 // 이름·도메인·전화는 여기만 바꾸고 다시 빌드
 const NAME = '코드듀오', NAME_HTML = '코드<b>듀오</b>', SITE = 'https://codeduo.kr/';
@@ -285,12 +286,44 @@ const newsItem = (n, i) => {
   const id = (NEWS.length - i).toString(16).padStart(3, '0') + n.date.replace(/-/g, '').slice(2);
   return `<article class="news-item"><div class="news-meta"><code>commit ${id}</code><time datetime="${n.date}">${n.date.replace(/-/g, '.')}</time><span class="news-tag" data-tag="${esc(n.tag)}">${esc(n.tag)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${href ? `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener" data-kakao' : ''}>자세히 보기 →</a>` : ''}</article>`;
 };
+// IT 뉴스: fetch-news.mjs 가 모은 data/it-news.json (없으면 빈 목록)
+const IT = fs.existsSync('data/it-news.json') ? JSON.parse(fs.readFileSync('data/it-news.json', 'utf8')) : { updated: '', items: [] };
+const kst = (iso, opt) => (iso ? new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', ...opt }) : '');
+const itItem = (x) => `<li class="it-item"><span class="it-src">${esc(x.source)}</span><a href="${esc(x.link)}" target="_blank" rel="nofollow noopener">${esc(x.title)}</a><time datetime="${x.date}">${kst(x.date, { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })}</time></li>`;
+
+// 블로그: posts/글주소.md (앞에 _ 붙은 파일은 초안·템플릿이라 건너뜀). 머리말 title·date·summary·tags
+const codeBlock = (c, lang) => term(lang || 'code', `<pre>${hl(c, /^(py|python)$/.test(lang) ? 'py' : 'c')}</pre>`, 'post-code');
+const POSTS = (fs.existsSync('posts') ? fs.readdirSync('posts') : []).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
+  const { meta, body } = frontMatter(fs.readFileSync('posts/' + f, 'utf8'));
+  const slug = f.slice(0, -3);
+  assert.ok(meta.title && /^\d{4}-\d{2}-\d{2}$/.test(meta.date || ''), `posts/${f}: title·date(YYYY-MM-DD) 필요`);
+  assert.ok(/^[a-z0-9-]+$/.test(slug), `posts/${f}: 파일 이름은 영문 소문자·숫자·- 만`);
+  return { ...meta, slug, tags: (meta.tags || '').split(',').map((t) => t.trim()).filter(Boolean), html: md(body, codeBlock) };
+}).sort((a, b) => b.date.localeCompare(a.date));
+const postCard = (p) => `<a class="post-card" href="blog/${p.slug}/"><div class="news-meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time>${p.tags.map((t) => `<span class="news-tag">#${esc(t)}</span>`).join('')}</div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}<span class="more">읽기 →</span></a>`;
+for (const p of POSTS) {
+  page(`blog/${p.slug}/`, {
+    TITLE: `${p.title} | ${NAME} 블로그`,
+    DESC: p.summary || p.title,
+    KEYWORDS: [...p.tags, '코딩 블로그', NAME].map(esc).join(','),
+    OG_TITLE: esc(p.title),
+    JSONLD: orgLd([{ '@type': 'BlogPosting', headline: p.title, datePublished: p.date, description: p.summary || '', author: { '@type': 'Organization', name: NAME } }]),
+    MAIN: [`<section class="doc post-head grid-bg"><div class="wrap">${crumb([[NAME, './'], ['뉴스', 'news/'], ['블로그']])}<h1>${esc(p.title)}</h1><div class="news-meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time>${p.tags.map((t) => `<span class="news-tag">#${esc(t)}</span>`).join('')}</div></div></section>`,
+      `<section class="doc"><div class="wrap"><article class="post">${p.html}</article><p class="post-back"><a href="news/#blog">← 블로그 목록</a></p></div></section>`, final()].join('\n')
+  });
+}
+
+const tabBtn = (k, label, n) => `<button type="button" role="tab" data-filter="${k}"${k === 'all' ? ' aria-selected="true"' : ''}>${label}${n != null ? ` <em>${n}</em>` : ''}</button>`;
 page('news/', {
-  TITLE: `뉴스 · 공지 | ${NAME} 1:1 화상 코딩 과외`,
-  DESC: `${NAME} 소식과 코딩·정보 교육 뉴스. ${NEWS[0].title}`,
-  KEYWORDS: '코딩 교육 뉴스,정보 교과,코딩 과외 공지,코드듀오',
-  MAIN: [hero('코드듀오<br><span>뉴스 · 공지</span>', '코드듀오 소식과 코딩·정보 교육 관련 안내를 모았습니다.', crumb([[NAME, './'], ['뉴스']])),
-    `<section class="doc"><div class="wrap">${term('~/codeduo — git log --news', `<p class="prompt">git log --news --oneline <span class="cursor"></span></p><div class="news-list">${NEWS.map(newsItem).join('')}</div>`, 'news-term')}</div></section>`,
+  TITLE: `IT 뉴스 · 블로그 · 공지 | ${NAME}`,
+  DESC: `최신 IT 업계 뉴스와 ${NAME} 블로그, 공지를 한곳에서. ${IT.items[0]?.title || NEWS[0].title}`,
+  KEYWORDS: 'IT 뉴스,개발 뉴스,AI 뉴스,코딩 블로그,코딩 교육,코드듀오',
+  MAIN: [hero('코드듀오<br><span>IT 뉴스 · 블로그</span>', '최신 IT 업계 뉴스와 코드듀오 블로그 글, 공지를 모았습니다. IT 뉴스는 3시간마다 자동으로 갱신됩니다.', crumb([[NAME, './'], ['뉴스']])),
+    `<section class="doc"><div class="wrap"><div class="news-tabs" role="tablist" aria-label="뉴스 분류">${tabBtn('all', '전체')}${tabBtn('it', 'IT 뉴스', IT.items.length)}${tabBtn('blog', '블로그', POSTS.length)}${tabBtn('notice', '공지', NEWS.length)}</div>
+<div class="news-group" data-group="it" id="it">${term('~/codeduo — curl it-news --latest', `<p class="prompt">curl it-news --latest${IT.updated ? ` <span class="out"># 업데이트 ${kst(IT.updated, { dateStyle: 'medium', timeStyle: 'short' })}</span>` : ''}</p>${IT.items.length ? `<ul class="it-list">${IT.items.map(itItem).join('')}</ul><p class="it-note">기사 제목과 링크만 모았습니다. 내용과 저작권은 각 언론사에 있습니다. 출처: AI타임스 · ZDNet Korea · IT조선</p>` : '<p class="out">뉴스를 불러오는 중입니다. 잠시 후 다시 확인해 주세요.</p>'}`, 'news-term')}</div>
+<div class="news-group" data-group="blog" id="blog">${term('~/codeduo/blog — ls -t', `<p class="prompt">ls -t blog/</p>${POSTS.length ? `<div class="post-grid">${POSTS.map(postCard).join('')}</div>` : '<p class="out">// 첫 글을 준비하고 있습니다.</p>'}`, 'news-term')}</div>
+<div class="news-group" data-group="notice" id="notice">${term('~/codeduo — git log --news', `<p class="prompt">git log --news --oneline</p><div class="news-list">${NEWS.map(newsItem).join('')}</div>`, 'news-term')}</div>
+</div></section>`,
     final()].join('\n')
 });
 
