@@ -9,8 +9,7 @@ const FEEDS = [
   ['Quanta Magazine', 'https://www.quantamagazine.org/feed/'],
   ['New Scientist', 'https://www.newscientist.com/subject/technology/feed/'],
   ['MIT Technology Review', 'https://www.technologyreview.com/feed/'],
-  ['ScienceDaily', 'https://www.sciencedaily.com/rss/computers_math.xml'],
-  ['대덕넷', 'https://www.hellodd.com/rss/allArticle.xml']
+  ['ScienceDaily', 'https://www.sciencedaily.com/rss/computers_math.xml']
 ];
 const KEEP = 75, PER_FEED = 15, OUT = 'data/it-news.json'; // it-news.json 은 언론사 설명문이 들어 있어 저장소에 올리지 않음(.gitignore), 요약 재료로만 씀
 

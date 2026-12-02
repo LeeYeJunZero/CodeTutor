@@ -465,3 +465,29 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .it-point b{display:inline-block;margin-right:8px;font-family:var(--mono);font-size:12px;color:var(--grn)}
 .it-credit{margin:0!important;font-size:12px!important;color:var(--mute)!important}
 .news-tag[data-tag="AI"]{color:var(--vio);border-color:rgba(167,139,250,.4)}.news-tag[data-tag="반도체"],.news-tag[data-tag="통신"]{color:var(--amb);border-color:rgba(251,191,36,.4)}.news-tag[data-tag="보안"]{color:var(--err);border-color:rgba(248,113,113,.4)}
+/* 매체별 색(--oc) · 마우스 반응 */
+.outlet-tabs{gap:8px;margin:16px 0 10px}
+.outlet-tabs button{--oc:var(--grn);display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;transition:transform .25s cubic-bezier(.2,1.4,.4,1),border-color .2s,box-shadow .2s,background .2s,color .2s}
+.ob{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none;font-style:normal;font-family:var(--mono);font-size:11px;font-weight:800;color:#0b1222;background:var(--oc,var(--grn));transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.outlet-tabs button:hover{transform:translateY(-3px);color:var(--ink);border-color:var(--oc);box-shadow:0 8px 22px color-mix(in srgb,var(--oc) 25%,transparent),0 0 0 3px color-mix(in srgb,var(--oc) 12%,transparent)}
+.outlet-tabs button:hover .ob{transform:rotate(360deg) scale(1.1)}
+.outlet-tabs button[aria-selected="true"]{color:var(--oc);border-color:var(--oc);background:color-mix(in srgb,var(--oc) 12%,var(--bg2))}
+/* 매체 제목 카드: 흐르는 색 띠 */
+.outlet-h{position:relative;display:flex;align-items:center;gap:14px;margin:30px 0 14px;padding:14px 18px;border-radius:14px;border:1px solid color-mix(in srgb,var(--oc) 35%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--oc) 12%,var(--panel)),var(--panel) 60%);overflow:hidden;font-family:"Pretendard Variable",sans-serif;color:var(--ink);transition:border-color .2s,transform .25s}
+.outlet-h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--oc),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:obar 3.5s linear infinite}
+@keyframes obar{from{background-position:-50% 0}to{background-position:150% 0}}
+.outlet-h .ob{width:42px;height:42px;font-size:14px;box-shadow:0 0 0 4px color-mix(in srgb,var(--oc) 18%,transparent)}
+.outlet-h b{display:block;font-size:18px}.outlet-h small{display:block;font-size:13px;color:var(--sub)}
+.outlet-h em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:13px;color:var(--oc)}
+.outlet-h:hover{border-color:var(--oc);transform:translateY(-2px)}.outlet-h:hover .ob{transform:scale(1.12) rotate(-8deg)}
+/* 기사 카드: 밀림·빛남·빛 스침·타임라인 점 파동 */
+.outlet .news-list{border-left-color:color-mix(in srgb,var(--oc) 35%,var(--line2))}
+.it-card{margin:0 0 12px;padding:16px 18px 14px;border:1px solid transparent;border-radius:14px;background:linear-gradient(110deg,transparent 40%,color-mix(in srgb,var(--oc) 16%,transparent) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0;transition:transform .25s cubic-bezier(.2,1.2,.4,1),border-color .2s,background-color .2s,box-shadow .2s,background-position .9s ease}
+.it-card::before{left:-30px;top:20px;border-color:var(--oc)!important;transition:transform .25s,background .2s}
+.outlet .news-item:first-child::before{background:var(--oc);box-shadow:0 0 0 4px color-mix(in srgb,var(--oc) 25%,transparent)}
+.it-card:hover{transform:translateX(6px);border-color:color-mix(in srgb,var(--oc) 55%,transparent);background-color:color-mix(in srgb,var(--oc) 6%,var(--panel));background-position:-50% 0;box-shadow:0 10px 30px rgba(0,0,0,.35),-4px 0 0 var(--oc)}
+.it-card:hover::before{transform:scale(1.35);background:var(--oc);animation:dotPing 1s ease-out infinite}
+@keyframes dotPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--oc) 60%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.it-card h3{transition:color .2s}.it-card:hover h3{color:var(--oc)}
+.it-card .news-meta code{color:var(--oc)}
+.it-card:hover .it-point{border-color:color-mix(in srgb,var(--oc) 45%,transparent)}

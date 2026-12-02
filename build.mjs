@@ -294,18 +294,28 @@ const SUM = fs.existsSync('data/it-summaries.json') ? JSON.parse(fs.readFileSync
 // 요약 전 기사는 AI 필터가 없으니 제목 단어로 비즈니스·행사성 기사를 먼저 숨김 (shortcut: 단어 규칙, 요약이 붙으면 AI 판단 it 로 대체)
 const JUNK = /브리핑|인사|선임|취임|실적|매출|주가|코스피|투자 유치|협약|MOU|기부|수주|입찰|채용|공모|시상|개최|간담회|부고/;
 const IT_ITEMS = IT.items.map((x) => ({ ...x, s: SUM[x.id] })).filter((x) => (x.s ? x.s.it : !JUNK.test(x.title)));
-const OUTLETS = [...new Set(IT_ITEMS.map((x) => x.source))];
 const PER_OUTLET = 10;
+// 매체별 색·이니셜 배지·소개 (로고는 상표라 쓰지 않음)
+const OUTLET_STYLE = {
+  'Quanta Magazine': ['#a78bfa', 'QM', '수학·물리·컴퓨터과학 난제'],
+  'New Scientist': ['#f87171', 'NS', '과학·기술 새 발견'],
+  'MIT Technology Review': ['#fb923c', 'TR', '기술 발전 심층 분석'],
+  ScienceDaily: ['#38bdf8', 'SD', '컴퓨터·수학 연구 결과']
+};
+const oc = (o) => OUTLET_STYLE[o] || ['#4ade80', o.slice(0, 2).toUpperCase(), ''];
+const rank = (o) => { const i = Object.keys(OUTLET_STYLE).indexOf(o); return i < 0 ? 99 : i; };
+const OUTLETS = [...new Set(IT_ITEMS.map((x) => x.source))].sort((p, q) => rank(p) - rank(q)); // OUTLET_STYLE 순서(Quanta 먼저)
+const badge = (o) => `<i class="ob" aria-hidden="true">${oc(o)[1]}</i>`;
 const itCard = (x) => {
   const t = kst(x.date, { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
-  return `<article class="news-item"><div class="news-meta"><code>${esc(x.source)}</code><time datetime="${x.date}">${t}</time>${x.s ? `<span class="news-tag" data-tag="${esc(x.s.tag)}">${esc(x.s.tag)}</span>` : ''}</div>
+  return `<article class="news-item it-card"><div class="news-meta"><code>${esc(x.source)}</code><time datetime="${x.date}">${t}</time>${x.s ? `<span class="news-tag" data-tag="${esc(x.s.tag)}">${esc(x.s.tag)}</span>` : ''}</div>
 <h3>${esc(x.s?.title || x.title)}</h3>${x.s ? `<ul class="it-sum">${x.s.summary.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>${x.s.point ? `<p class="it-point"><b>학생 포인트</b>${esc(x.s.point)}</p>` : ''}` : '<p class="out">// 요약 준비 중</p>'}
 <p class="it-credit">출처: ${esc(x.source)} · 원제 「${esc(x.title)}」</p></article>`;
 };
-const outletBtn = (k, label, n) => `<button type="button" data-outlet-filter="${esc(k)}"${k === 'all' ? ' aria-selected="true"' : ''}>${esc(label)}${n != null ? ` <em>${n}</em>` : ''}</button>`;
+const outletBtn = (k, label, n) => `<button type="button" data-outlet-filter="${esc(k)}"${k === 'all' ? ' aria-selected="true"' : ` style="--oc:${oc(k)[0]}"`}>${k === 'all' ? '<i class="ob" aria-hidden="true">*</i>' : badge(k)}<span>${esc(label)}</span>${n != null ? `<em>${n}</em>` : ''}</button>`;
 const itBody = IT_ITEMS.length
-  ? `<div class="outlet-tabs">${outletBtn('all', '전체 언론사')}${OUTLETS.map((o) => outletBtn(o, o, Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length))).join('')}</div>
-${OUTLETS.map((o) => `<div class="outlet" data-outlet="${esc(o)}"><h3 class="outlet-h"><span>${esc(o)}</span></h3><div class="news-list">${IT_ITEMS.filter((x) => x.source === o).slice(0, PER_OUTLET).map(itCard).join('')}</div></div>`).join('')}
+  ? `<div class="outlet-tabs">${outletBtn('all', '전체 매체')}${OUTLETS.map((o) => outletBtn(o, o, Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length))).join('')}</div>
+${OUTLETS.map((o) => { const list = IT_ITEMS.filter((x) => x.source === o).slice(0, PER_OUTLET); return `<div class="outlet" data-outlet="${esc(o)}" style="--oc:${oc(o)[0]}"><div class="outlet-h">${badge(o)}<div><b>${esc(o)}</b><small>${esc(oc(o)[2])}</small></div><em>${list.length}건</em></div><div class="news-list">${list.map(itCard).join('')}</div></div>`; }).join('')}
 <p class="it-note">과학·기술 소식을 코드듀오가 AI로 다시 정리한 요약입니다. 회사 실적·인사·홍보 기사는 뺍니다. 기사 원문의 저작권은 각 매체에 있습니다.</p>`
   : '<p class="out">뉴스를 불러오는 중입니다. 잠시 후 다시 확인해 주세요.</p>';
 
