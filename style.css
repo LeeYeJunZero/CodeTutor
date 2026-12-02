@@ -450,3 +450,18 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .post .post-code{margin:0 0 20px}
 .post-back a{font-family:var(--mono);color:var(--grn);text-decoration:none}
 .post-head+.doc{padding-top:12px}
+/* IT 뉴스: 언론사별 · 공지와 같은 타임라인 카드 */
+.outlet-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.outlet-tabs button{font:inherit;font-family:var(--mono);font-size:13px;color:var(--sub);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+.outlet-tabs button em{font-style:normal;color:var(--mute);margin-left:4px}
+.outlet-tabs button[aria-selected="true"]{color:var(--cyan);border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.08)}
+.outlet[hidden]{display:none}
+.outlet-h{margin:26px 0 10px;font-family:var(--mono);font-size:14px;color:var(--cyan)}
+.outlet-h span::before{content:"## ";color:var(--mute)}
+.it-sum{margin:2px 0 10px;padding:0;list-style:none;display:grid;gap:4px}
+.it-sum li{position:relative;padding-left:16px;color:var(--ink);font-size:15px;line-height:1.65}
+.it-sum li::before{content:"›";position:absolute;left:2px;color:var(--grn);font-family:var(--mono)}
+.it-point{margin:0 0 8px!important;padding:9px 12px;border-radius:8px;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.25);color:var(--ink)!important;font-size:14px!important}
+.it-point b{display:inline-block;margin-right:8px;font-family:var(--mono);font-size:12px;color:var(--grn)}
+.it-credit{margin:0!important;font-size:12px!important;color:var(--mute)!important}
+.news-tag[data-tag="AI"]{color:var(--vio);border-color:rgba(167,139,250,.4)}.news-tag[data-tag="반도체"],.news-tag[data-tag="통신"]{color:var(--amb);border-color:rgba(251,191,36,.4)}.news-tag[data-tag="보안"]{color:var(--err);border-color:rgba(248,113,113,.4)}

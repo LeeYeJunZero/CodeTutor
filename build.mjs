@@ -289,7 +289,23 @@ const newsItem = (n, i) => {
 // IT 뉴스: fetch-news.mjs 가 모은 data/it-news.json (없으면 빈 목록)
 const IT = fs.existsSync('data/it-news.json') ? JSON.parse(fs.readFileSync('data/it-news.json', 'utf8')) : { updated: '', items: [] };
 const kst = (iso, opt) => (iso ? new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', ...opt }) : '');
-const itItem = (x) => `<li class="it-item"><span class="it-src">${esc(x.source)}</span><a href="${esc(x.link)}" target="_blank" rel="nofollow noopener">${esc(x.title)}</a><time datetime="${x.date}">${kst(x.date, { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })}</time></li>`;
+// summarize.mjs 가 만든 재가공 요약(data/it-summaries.json). 비IT(it:false)는 숨기고, 요약 전 기사는 제목만 '요약 준비 중'으로
+const SUM = fs.existsSync('data/it-summaries.json') ? JSON.parse(fs.readFileSync('data/it-summaries.json', 'utf8')) : {};
+const IT_ITEMS = IT.items.map((x) => ({ ...x, s: SUM[x.id] })).filter((x) => !x.s || x.s.it);
+const OUTLETS = [...new Set(IT_ITEMS.map((x) => x.source))];
+const PER_OUTLET = 10;
+const itCard = (x) => {
+  const t = kst(x.date, { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+  return `<article class="news-item"><div class="news-meta"><code>${esc(x.source)}</code><time datetime="${x.date}">${t}</time>${x.s ? `<span class="news-tag" data-tag="${esc(x.s.tag)}">${esc(x.s.tag)}</span>` : ''}</div>
+<h3>${esc(x.s?.title || x.title)}</h3>${x.s ? `<ul class="it-sum">${x.s.summary.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>${x.s.point ? `<p class="it-point"><b>학생 포인트</b>${esc(x.s.point)}</p>` : ''}` : '<p class="out">// 요약 준비 중</p>'}
+<p class="it-credit">출처: ${esc(x.source)} · 원제 「${esc(x.title)}」</p></article>`;
+};
+const outletBtn = (k, label, n) => `<button type="button" data-outlet-filter="${esc(k)}"${k === 'all' ? ' aria-selected="true"' : ''}>${esc(label)}${n != null ? ` <em>${n}</em>` : ''}</button>`;
+const itBody = IT_ITEMS.length
+  ? `<div class="outlet-tabs">${outletBtn('all', '전체 언론사')}${OUTLETS.map((o) => outletBtn(o, o, Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length))).join('')}</div>
+${OUTLETS.map((o) => `<div class="outlet" data-outlet="${esc(o)}"><h3 class="outlet-h"><span>${esc(o)}</span></h3><div class="news-list">${IT_ITEMS.filter((x) => x.source === o).slice(0, PER_OUTLET).map(itCard).join('')}</div></div>`).join('')}
+<p class="it-note">IT 업계 소식을 코드듀오가 AI로 다시 정리한 요약입니다. 기사 원문의 저작권은 각 언론사에 있습니다.</p>`
+  : '<p class="out">뉴스를 불러오는 중입니다. 잠시 후 다시 확인해 주세요.</p>';
 
 // 블로그: posts/글주소.md (앞에 _ 붙은 파일은 초안·템플릿이라 건너뜀). 머리말 title·date·summary·tags
 const codeBlock = (c, lang) => term(lang || 'code', `<pre>${hl(c, /^(py|python)$/.test(lang) ? 'py' : 'c')}</pre>`, 'post-code');
@@ -318,9 +334,9 @@ page('news/', {
   TITLE: `IT 뉴스 · 블로그 · 공지 | ${NAME}`,
   DESC: `최신 IT 업계 뉴스와 ${NAME} 블로그, 공지를 한곳에서. ${IT.items[0]?.title || NEWS[0].title}`,
   KEYWORDS: 'IT 뉴스,개발 뉴스,AI 뉴스,코딩 블로그,코딩 교육,코드듀오',
-  MAIN: [hero('코드듀오<br><span>IT 뉴스 · 블로그</span>', '최신 IT 업계 뉴스와 코드듀오 블로그 글, 공지를 모았습니다. IT 뉴스는 3시간마다 자동으로 갱신됩니다.', crumb([[NAME, './'], ['뉴스']])),
-    `<section class="doc"><div class="wrap"><div class="news-tabs" role="tablist" aria-label="뉴스 분류">${tabBtn('all', '전체')}${tabBtn('it', 'IT 뉴스', IT.items.length)}${tabBtn('blog', '블로그', POSTS.length)}${tabBtn('notice', '공지', NEWS.length)}</div>
-<div class="news-group" data-group="it" id="it">${term('~/codeduo — curl it-news --latest', `<p class="prompt">curl it-news --latest${IT.updated ? ` <span class="out"># 업데이트 ${kst(IT.updated, { dateStyle: 'medium', timeStyle: 'short' })}</span>` : ''}</p>${IT.items.length ? `<ul class="it-list">${IT.items.map(itItem).join('')}</ul><p class="it-note">기사 제목과 링크만 모았습니다. 내용과 저작권은 각 언론사에 있습니다. 출처: AI타임스 · ZDNet Korea · IT조선</p>` : '<p class="out">뉴스를 불러오는 중입니다. 잠시 후 다시 확인해 주세요.</p>'}`, 'news-term')}</div>
+  MAIN: [hero('코드듀오<br><span>IT 뉴스 · 블로그</span>', '최신 IT 업계 뉴스와 코드듀오 블로그 글, 공지를 모았습니다. IT 뉴스는 3시간마다 언론사별로 모아 요약합니다.', crumb([[NAME, './'], ['뉴스']])),
+    `<section class="doc"><div class="wrap"><div class="news-tabs" role="tablist" aria-label="뉴스 분류">${tabBtn('all', '전체')}${tabBtn('it', 'IT 뉴스', OUTLETS.reduce((n, o) => n + Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length), 0))}${tabBtn('blog', '블로그', POSTS.length)}${tabBtn('notice', '공지', NEWS.length)}</div>
+<div class="news-group" data-group="it" id="it">${term('~/codeduo — news --by-outlet', `<p class="prompt">codeduo news --summarize${IT.updated ? ` <span class="out"># 업데이트 ${kst(IT.updated, { dateStyle: 'medium', timeStyle: 'short' })}</span>` : ''}</p>${itBody}`, 'news-term')}</div>
 <div class="news-group" data-group="blog" id="blog">${term('~/codeduo/blog — ls -t', `<p class="prompt">ls -t blog/</p>${POSTS.length ? `<div class="post-grid">${POSTS.map(postCard).join('')}</div>` : '<p class="out">// 첫 글을 준비하고 있습니다.</p>'}`, 'news-term')}</div>
 <div class="news-group" data-group="notice" id="notice">${term('~/codeduo — git log --news', `<p class="prompt">git log --news --oneline</p><div class="news-list">${NEWS.map(newsItem).join('')}</div>`, 'news-term')}</div>
 </div></section>`,

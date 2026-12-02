@@ -1,0 +1,12 @@
+{
+  "name": "codeduo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "news": "node fetch-news.mjs && node summarize.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}

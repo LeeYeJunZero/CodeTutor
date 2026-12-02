@@ -16,6 +16,14 @@
   tabs.forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.filter); history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : '#' + b.dataset.filter); }));
   if (tabs.length && /^#(it|blog|notice)$/.test(location.hash)) showTab(location.hash.slice(1));
 
+  // IT 뉴스 언론사 하위 탭
+  const ob = document.querySelectorAll('[data-outlet-filter]');
+  ob.forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.outletFilter;
+    ob.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    document.querySelectorAll('[data-outlet]').forEach((g) => { g.hidden = k !== 'all' && g.dataset.outlet !== k; });
+  }));
+
   const dlg = document.getElementById('lead');
   const form = document.getElementById('form');
   const msg = form.querySelector('.msg');

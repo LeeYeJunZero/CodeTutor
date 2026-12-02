@@ -1,4 +1,5 @@
-# 푸시할 때와 3시간마다: IT 뉴스 RSS 수집 → 전체 빌드 → GitHub Pages 배포
+# 푸시할 때와 3시간마다: IT 뉴스 RSS 수집 → 새 기사만 Claude 로 재가공 요약 → 전체 빌드 → GitHub Pages 배포
+# 요약(data/it-summaries.json)은 저장소에 다시 커밋해 같은 기사를 두 번 요약하지 않음. API 키는 저장소 Secret ANTHROPIC_API_KEY
 name: build-and-deploy
 on:
   push:
@@ -7,7 +8,7 @@ on:
     - cron: '7 */3 * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -21,8 +22,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
       - run: node fetch-news.mjs
+      - run: node summarize.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - run: node build.mjs
+      - name: 요약 저장 (다음 실행 때 재사용)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/it-summaries.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "IT 뉴스 요약 갱신 [skip ci]"
+            git pull --rebase && git push
+          fi
+      # 공개 사이트에 올리지 않을 것: 패키지, 언론사 설명문(요약 재료)
+      - run: rm -rf node_modules data/it-news.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

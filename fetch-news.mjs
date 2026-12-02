@@ -2,13 +2,14 @@
 // GitHub Actions 가 3시간마다 실행 후 build.mjs 로 뉴스 페이지를 다시 만듦. 피드 하나가 실패해도 나머지로 진행
 import fs from 'node:fs';
 import assert from 'node:assert';
+import { createHash } from 'node:crypto';
 
 const FEEDS = [
   ['AI타임스', 'https://www.aitimes.com/rss/allArticle.xml'], // 블로터는 전체 기사 피드뿐이라 건설·인사 기사가 섞여 제외
   ['ZDNet Korea', 'https://feeds.feedburner.com/zdkorea'],
   ['IT조선', 'https://it.chosun.com/rss/allArticle.xml']
 ];
-const KEEP = 40, PER_FEED = 20, OUT = 'data/it-news.json';
+const KEEP = 60, PER_FEED = 20, OUT = 'data/it-news.json'; // it-news.json 은 언론사 설명문이 들어 있어 저장소에 올리지 않음(.gitignore), 요약 재료로만 씀
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const text = (s) => String(s ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '')
@@ -17,11 +18,12 @@ const tag = (xml, name) => (xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${
 export function parse(xml, source) {
   return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].map(([it]) => {
     const d = new Date(text(tag(it, 'pubDate') || tag(it, 'dc:date')));
-    return { source, title: text(tag(it, 'title')), link: text(tag(it, 'link')), date: isNaN(d) ? '' : d.toISOString() };
+    const link = text(tag(it, 'link'));
+    return { id: createHash('md5').update(link).digest('hex').slice(0, 10), source, title: text(tag(it, 'title')), link, date: isNaN(d) ? '' : d.toISOString(), desc: text(tag(it, 'description')).replace(/^[[^]]+]s*/, '').slice(0, 600) };
   }).filter((x) => x.title && /^https?:\/\//.test(x.link));
 }
 assert.deepEqual(parse('<item><title><![CDATA[AI &amp; 코딩]]></title><link>https://a.kr/1</link><pubDate>Wed, 02 Dec 2026 05:00:00 GMT</pubDate></item><item><title>링크없음</title></item>', 'X'),
-  [{ source: 'X', title: 'AI & 코딩', link: 'https://a.kr/1', date: '2026-12-02T05:00:00.000Z' }]);
+  [{ id: createHash('md5').update('https://a.kr/1').digest('hex').slice(0, 10), source: 'X', title: 'AI & 코딩', link: 'https://a.kr/1', date: '2026-12-02T05:00:00.000Z', desc: '' }]);
 
 if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop())) {
   const all = [];
