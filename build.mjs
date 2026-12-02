@@ -158,7 +158,22 @@ const sec = (cls, h2, lead, body, id = '') => `<section class="doc ${cls}"${id ?
 const head = (eyebrow, h2, p) => `<div class="sec-head"><span class="eyebrow">${eyebrow}</span><h2>${h2}</h2><p>${p}</p></div>`;
 const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div class="grid-bg"><h2>${t}</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:${TEL_RAW}">${TEL}</a></div></div></section>`;
 const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
-const codeCard = (t) => t.slug === "adult-portfolio" ? buildCard(t) : `<a class="term code-card" style="${vars(t)}" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file}</span></div><div class="term-body"><pre>${hl(t.code, t.lang)}</pre></div><div class="code-foot"><span><b>${t.n} 과외</b> <small>${t.sub}</small></span></div></a>`;
+// 과목 카드 아래 '실행 결과' 애니메이션. --d 는 등장 순번(코드 줄 다음 번호부터), 9초 반복
+const D = (d, cls = '') => `class="${cls}" style="--d:${d}"`;
+const bars = (rows, labelOf) => `<div class="bars">${rows.map(([v, h, up, sub], i) => `<div class="bx grow${up ? ' up' : ''}" style="--d:${7 + i};--h:${h}%"><b>${labelOf(v)}</b>${sub ? `<s>${sub}</s>` : ''}</div>`).join('')}`;
+const DEMOS = {
+  scratch: `<div class="stage"><div class="sprite"><i></i><i></i></div></div><div class="o">점수 ${[8, 10.5, 13].map((d) => `<span ${D(d, 'bp hi')}>★</span>`).join('')}</div>`,
+  python: `${bars([[88, 70], [92, 80, 1], [75, 38], [100, 100, 1]], (v) => v)}<i class="avg" style="--h:72%"><em>평균 88.75</em></i></div><div ${D(12, 'o ln')}>92점: 평균 이상</div><div ${D(13, 'o ln')}>100점: 평균 이상</div>`,
+  'c-language': `<div class="o">$ ./sum <span class="hi">10</span></div><div class="cells">${Array.from({ length: 10 }, (_, i) => `<span ${D(8 + i * 0.5, 'bp')}>${i + 1}</span>`).join('')}</div><div ${D(14, 'o ln')}>sum = <b class="hi">55</b></div>`,
+  java: `<div class="uml"><div ${D(6, 'cls bp')}><b>Student</b><span>- name: String</span><span>- grade: int</span><span>+ greet(): String</span></div><span ${D(7, 'arrow bp')}>new →</span><div ${D(8, 'cls obj bp')}><b>s : Student</b><span>name = "민준"</span><span>grade = 2</span></div></div><div ${D(10, 'o ln')}>&gt; 안녕하세요, 2학년 민준입니다</div>`,
+  web: `<div class="browser mini"><div class="b-bar"><i></i><i></i><i></i><span>todo.html</span></div><div class="todo"><div class="t-in"><span>독서</span><b>추가</b></div><ul>${['수학 숙제', '코딩 과제', '독서'].map((x, i) => `<li ${D(8 + i * 1.5, 'bp')}>☐ ${x}</li>`).join('')}</ul></div></div>`,
+  algorithm: `<svg class="graph" viewBox="0 0 260 104" aria-hidden="true">${[[1, 2], [1, 3], [2, 4], [3, 5]].map(([a, b]) => { const P = { 1: [130, 16], 2: [75, 52], 3: [185, 52], 4: [45, 88], 5: [215, 88] }; return `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`; }).join('')}${[[1, 130, 16, 8], [2, 75, 52, 9], [4, 45, 88, 10], [3, 185, 52, 11], [5, 215, 88, 12]].map(([n, x, y, d]) => `<circle class="gn" style="--d:${d}" cx="${x}" cy="${y}" r="12"/><text class="gt" style="--d:${d}" x="${x}" y="${y + 4}" text-anchor="middle">${n}</text>`).join('')}</svg><div ${D(13, 'o ln')}>방문: 1 → 2 → 4 → 3 → 5</div>`,
+  info: `<div class="arr">${[5, 3, 8, 1, 9].map((v, i) => `<span>${v}${i <= 2 ? `<em ${D(8 + i * 1.2, i === 2 ? 'bp ok' : 'bp')}>${i === 2 ? '✓' : '✗'}</em>` : ''}<small>${i}</small></span>`).join('')}</div><div ${D(12, 'o ln')}>find(nums, 8) → <b class="hi">2</b></div>`,
+  'ai-data': `${bars([[2, 17, 0, '6월'], [9, 75, 0, '7월'], [12, 100, 1, '8월'], [3, 25, 0, '9월']], (v) => v + '일')}</div><div ${D(11, 'o ln')}>▲ 30℃ 이상인 날이 가장 많은 달: <b class="hi">8월</b></div>`
+};
+assert.ok(TRACKS.every((t) => t.slug === 'adult-portfolio' || DEMOS[t.slug]), '과목 결과 애니메이션 누락');
+const codeLines = (t) => t.code.split('\n').map((l, i) => `<span class="ln" style="--d:${i}">${hl(l, t.lang)}</span>`).join('');
+const codeCard = (t) => t.slug === "adult-portfolio" ? buildCard(t) : `<a class="term code-card" style="${vars(t)}" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file}</span></div><div class="term-body"><pre>${codeLines(t)}</pre></div><div class="demo" aria-hidden="true">${DEMOS[t.slug]}</div><div class="code-foot"><span><b>${t.n} 과외</b> <small>${t.sub}</small></span></div></a>`;
 const buildCard = (t) => {
   const cmd = t.code.split('\n').map((l, i) => `<span class="ln" style="--d:${i}">${hl(l, t.lang)}</span>`).join('');
   const out = '<span class="ln ok" style="--d:6">✓ build 완료 · 12 files</span><span class="ln ok" style="--d:7">✓ 배포 완료 → https://minji-portfolio.dev</span>';

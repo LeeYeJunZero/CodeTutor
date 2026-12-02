@@ -275,7 +275,9 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--grn);box-sh
 .code-card.wide .term-bar{background:var(--panel2)}
 .wide-body{display:grid;grid-template-columns:1fr 1.15fr;gap:0;flex:1}
 .wide-body .term-body{border-right:1px solid var(--line);min-height:320px}
-.wide-body pre .ln{display:block;animation:ln 9s infinite both;animation-delay:calc(var(--d)*.7s)}
+/* 모든 코드 카드 공통: --d 순번 × --u 간격으로 등장 (와이드 카드는 느리게) */
+.code-card{--u:.5s}.code-card.wide{--u:.7s}
+.code-card .ln{display:block;animation:ln 9s infinite both;animation-delay:calc(var(--d)*var(--u))}
 .wide-body pre .ok{color:var(--grn)}
 @keyframes ln{0%{opacity:0;transform:translateX(-6px)}4%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
 .browser{margin:18px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--bg2);align-self:center}
@@ -283,7 +285,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--grn);box-sh
 .b-bar i{width:9px;height:9px;border-radius:50%;background:var(--line2)}
 .b-bar span{margin-left:8px;flex:1;font-size:11px;color:var(--sub);background:var(--bg);border-radius:6px;padding:3px 10px}
 .b-page{padding:14px;display:grid;gap:12px;font-family:"Pretendard Variable",sans-serif}
-.bp{animation:bp 9s infinite both;animation-delay:calc(var(--d)*.7s)}
+.bp{animation:bp 9s infinite both;animation-delay:calc(var(--d)*var(--u,.7s))}
 @keyframes bp{0%{opacity:0;transform:translateY(8px) scale(.98)}4%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
 .b-nav{display:flex;gap:8px;align-items:center}.b-nav b{width:56px;height:8px;border-radius:4px;background:var(--ink)}.b-nav span{width:28px;height:6px;border-radius:3px;background:var(--line2)}.b-nav b{margin-right:auto}
 .b-hero{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:8px}
@@ -297,3 +299,42 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--grn);box-sh
 .b-live{justify-self:end;font-family:var(--mono);font-size:12px;color:var(--grn);border:1px solid rgba(74,222,128,.4);border-radius:6px;padding:3px 10px}
 .code-card.wide .code-foot{border-top-color:var(--line)}
 @media (max-width:900px){.wide-body{grid-template-columns:1fr}.wide-body .term-body{border-right:0;border-bottom:1px solid var(--line);min-height:0}}
+/* 과목 카드 '실행 결과' 영역 */
+.demo{border-top:1px solid var(--line);background:var(--bg2);padding:16px 18px;min-height:168px;display:grid;gap:10px;align-content:center;font-family:var(--mono);font-size:13px;color:var(--sub)}
+.demo .o{color:var(--ink)}.demo .hi{color:var(--c);font-weight:700}
+.grow{transform-origin:bottom;animation:grow 9s infinite both;animation-delay:calc(var(--d)*var(--u,.5s))}
+@keyframes grow{0%{transform:scaleY(0)}5%,88%{transform:none}96%,100%{transform:scaleY(0)}}
+/* 블록 코딩: 무대 위 캐릭터가 걷고 점프 */
+.stage{position:relative;height:84px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:linear-gradient(transparent 72%,color-mix(in srgb,var(--c) 14%,transparent) 72%)}
+.sprite{position:absolute;left:6%;bottom:28%;width:30px;height:30px;border-radius:9px;background:var(--c);animation:walk 9s infinite}
+.sprite i{position:absolute;top:9px;width:5px;height:5px;border-radius:50%;background:#0b1222}.sprite i:first-child{left:7px}.sprite i+i{left:18px}
+@keyframes walk{0%,30%{left:6%;bottom:28%}40%{left:26%;bottom:28%}45%{left:32%;bottom:58%}50%{left:38%;bottom:28%}62%{left:56%;bottom:58%}68%{left:62%;bottom:28%}78%{left:72%;bottom:58%}84%,92%{left:80%;bottom:28%}100%{left:6%;bottom:28%}}
+/* 막대 그래프 (파이썬·AI) */
+.bars{position:relative;display:flex;align-items:flex-end;gap:12px;height:92px;margin:16px 0 4px;border-bottom:1px solid var(--line2)}
+.bx{position:relative;flex:1;height:var(--h);background:var(--line2);border-radius:4px 4px 0 0}.bx.up{background:var(--c)}
+.bx b{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11px;font-weight:500;color:var(--sub)}
+.bx s{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:11px;text-decoration:none;color:var(--mute)}
+.bars:has(s){margin-bottom:20px}
+.avg{position:absolute;left:0;right:0;bottom:var(--h);border-top:1px dashed var(--c)}.avg em{position:absolute;right:0;top:-9px;font-size:10px;font-style:normal;color:var(--c);background:var(--bg2);border:1px solid var(--c);border-radius:4px;padding:0 5px;line-height:16px}
+/* C언어: 1~10 칸 */
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.cells span{text-align:center;padding:6px 0;border-radius:5px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+/* 자바: 클래스 → 객체 */
+.uml{display:flex;align-items:center;gap:10px}
+.cls{flex:1;border:1px solid var(--line2);border-radius:6px;font-size:12px;padding-bottom:4px}.cls b{display:block;padding:5px 8px;margin-bottom:3px;border-bottom:1px solid var(--line2);color:var(--c)}.cls span{display:block;padding:1px 8px;color:var(--ink)}
+.cls.obj{border-color:var(--c)}.arrow{flex:none;color:var(--c);font-size:12px}
+/* 웹: 할 일 목록 */
+.browser.mini{margin:0;align-self:stretch}
+.todo{padding:10px;display:grid;gap:8px}.t-in{display:flex;gap:6px}.t-in span{flex:1;border:1px solid var(--line2);border-radius:5px;padding:2px 8px;color:var(--ink)}.t-in b{background:var(--c);color:#0b1222;border-radius:5px;padding:2px 10px}
+.todo ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}.todo li{padding:2px 8px;border-left:2px solid var(--c);background:color-mix(in srgb,var(--c) 8%,transparent);color:var(--ink)}
+/* 알고리즘: 그래프 방문 */
+.graph{width:100%;height:104px}.graph line{stroke:var(--line2);stroke-width:2}
+.gn{fill:var(--panel2);stroke:var(--c);stroke-width:1.5;animation:visit 9s infinite both;animation-delay:calc(var(--d)*var(--u,.5s))}
+.gt{fill:var(--ink);font-size:11px;font-family:var(--mono);animation:visitT 9s infinite both;animation-delay:calc(var(--d)*var(--u,.5s))}
+@keyframes visit{0%{fill:var(--panel2)}4%,88%{fill:var(--c)}96%,100%{fill:var(--panel2)}}
+@keyframes visitT{0%{fill:var(--ink)}4%,88%{fill:#0b1222}96%,100%{fill:var(--ink)}}
+/* 정보: 배열 순차 탐색 */
+.arr{display:flex;gap:8px;margin-top:8px}
+.arr span{position:relative;flex:1;text-align:center;padding:8px 0 4px;border:1px solid var(--line2);border-radius:6px;color:var(--ink);font-size:15px}
+.arr small{display:block;font-size:10px;color:var(--mute)}
+.arr em{position:absolute;top:-9px;right:-6px;width:18px;height:18px;border-radius:50%;font-style:normal;font-size:11px;line-height:16px;background:var(--panel2);color:var(--err);border:1px solid currentColor}.arr em.ok{color:var(--grn)}
