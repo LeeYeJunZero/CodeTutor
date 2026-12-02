@@ -5,15 +5,19 @@ import assert from 'node:assert';
 import { createHash } from 'node:crypto';
 
 const FEEDS = [
-  ['AI타임스', 'https://www.aitimes.com/rss/allArticle.xml'], // 블로터는 전체 기사 피드뿐이라 건설·인사 기사가 섞여 제외
-  ['ZDNet Korea', 'https://feeds.feedburner.com/zdkorea'],
-  ['IT조선', 'https://it.chosun.com/rss/allArticle.xml']
+  // 수학 난제·과학 발견·기술 발전 위주 매체 (국내 IT 매체는 실적·인사·홍보 기사가 대부분이라 제외)
+  ['Quanta Magazine', 'https://www.quantamagazine.org/feed/'],
+  ['New Scientist', 'https://www.newscientist.com/subject/technology/feed/'],
+  ['MIT Technology Review', 'https://www.technologyreview.com/feed/'],
+  ['ScienceDaily', 'https://www.sciencedaily.com/rss/computers_math.xml'],
+  ['대덕넷', 'https://www.hellodd.com/rss/allArticle.xml']
 ];
-const KEEP = 60, PER_FEED = 20, OUT = 'data/it-news.json'; // it-news.json 은 언론사 설명문이 들어 있어 저장소에 올리지 않음(.gitignore), 요약 재료로만 씀
+const KEEP = 75, PER_FEED = 15, OUT = 'data/it-news.json'; // it-news.json 은 언론사 설명문이 들어 있어 저장소에 올리지 않음(.gitignore), 요약 재료로만 씀
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const text = (s) => String(s ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '')
-  .replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e] ?? m)).replace(/\s+/g, ' ').trim();
+  .replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e] ?? m))
+  .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); // 인코딩된 태그(&lt;br&gt;)는 풀린 뒤에 한 번 더 지움
 const tag = (xml, name) => (xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`, 'i')) || [])[1];
 export function parse(xml, source) {
   return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].map(([it]) => {

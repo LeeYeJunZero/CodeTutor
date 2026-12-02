@@ -291,7 +291,9 @@ const IT = fs.existsSync('data/it-news.json') ? JSON.parse(fs.readFileSync('data
 const kst = (iso, opt) => (iso ? new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', ...opt }) : '');
 // summarize.mjs 가 만든 재가공 요약(data/it-summaries.json). 비IT(it:false)는 숨기고, 요약 전 기사는 제목만 '요약 준비 중'으로
 const SUM = fs.existsSync('data/it-summaries.json') ? JSON.parse(fs.readFileSync('data/it-summaries.json', 'utf8')) : {};
-const IT_ITEMS = IT.items.map((x) => ({ ...x, s: SUM[x.id] })).filter((x) => !x.s || x.s.it);
+// 요약 전 기사는 AI 필터가 없으니 제목 단어로 비즈니스·행사성 기사를 먼저 숨김 (shortcut: 단어 규칙, 요약이 붙으면 AI 판단 it 로 대체)
+const JUNK = /브리핑|인사|선임|취임|실적|매출|주가|코스피|투자 유치|협약|MOU|기부|수주|입찰|채용|공모|시상|개최|간담회|부고/;
+const IT_ITEMS = IT.items.map((x) => ({ ...x, s: SUM[x.id] })).filter((x) => (x.s ? x.s.it : !JUNK.test(x.title)));
 const OUTLETS = [...new Set(IT_ITEMS.map((x) => x.source))];
 const PER_OUTLET = 10;
 const itCard = (x) => {
@@ -304,7 +306,7 @@ const outletBtn = (k, label, n) => `<button type="button" data-outlet-filter="${
 const itBody = IT_ITEMS.length
   ? `<div class="outlet-tabs">${outletBtn('all', '전체 언론사')}${OUTLETS.map((o) => outletBtn(o, o, Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length))).join('')}</div>
 ${OUTLETS.map((o) => `<div class="outlet" data-outlet="${esc(o)}"><h3 class="outlet-h"><span>${esc(o)}</span></h3><div class="news-list">${IT_ITEMS.filter((x) => x.source === o).slice(0, PER_OUTLET).map(itCard).join('')}</div></div>`).join('')}
-<p class="it-note">IT 업계 소식을 코드듀오가 AI로 다시 정리한 요약입니다. 기사 원문의 저작권은 각 언론사에 있습니다.</p>`
+<p class="it-note">과학·기술 소식을 코드듀오가 AI로 다시 정리한 요약입니다. 회사 실적·인사·홍보 기사는 뺍니다. 기사 원문의 저작권은 각 매체에 있습니다.</p>`
   : '<p class="out">뉴스를 불러오는 중입니다. 잠시 후 다시 확인해 주세요.</p>';
 
 // 블로그: posts/글주소.md (앞에 _ 붙은 파일은 초안·템플릿이라 건너뜀). 머리말 title·date·summary·tags
@@ -331,11 +333,11 @@ for (const p of POSTS) {
 
 const tabBtn = (k, label, n) => `<button type="button" role="tab" data-filter="${k}"${k === 'all' ? ' aria-selected="true"' : ''}>${label}${n != null ? ` <em>${n}</em>` : ''}</button>`;
 page('news/', {
-  TITLE: `IT 뉴스 · 블로그 · 공지 | ${NAME}`,
-  DESC: `최신 IT 업계 뉴스와 ${NAME} 블로그, 공지를 한곳에서. ${IT.items[0]?.title || NEWS[0].title}`,
-  KEYWORDS: 'IT 뉴스,개발 뉴스,AI 뉴스,코딩 블로그,코딩 교육,코드듀오',
-  MAIN: [hero('코드듀오<br><span>IT 뉴스 · 블로그</span>', '최신 IT 업계 뉴스와 코드듀오 블로그 글, 공지를 모았습니다. IT 뉴스는 3시간마다 언론사별로 모아 요약합니다.', crumb([[NAME, './'], ['뉴스']])),
-    `<section class="doc"><div class="wrap"><div class="news-tabs" role="tablist" aria-label="뉴스 분류">${tabBtn('all', '전체')}${tabBtn('it', 'IT 뉴스', OUTLETS.reduce((n, o) => n + Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length), 0))}${tabBtn('blog', '블로그', POSTS.length)}${tabBtn('notice', '공지', NEWS.length)}</div>
+  TITLE: `과학·기술 뉴스 · 블로그 · 공지 | ${NAME}`,
+  DESC: `수학 난제·과학 발견·기술 발전 뉴스 요약과 ${NAME} 블로그, 공지를 한곳에서. ${IT.items[0]?.title || NEWS[0].title}`,
+  KEYWORDS: '과학 뉴스,기술 뉴스,수학 난제,AI 연구,IT 뉴스,코딩 블로그,코딩 교육,코드듀오',
+  MAIN: [hero('코드듀오<br><span>과학·기술 뉴스</span>', '수학 난제 해결, 과학 발견, 기술의 발전 소식을 매체별로 모아 쉬운 말로 요약합니다. 3시간마다 갱신되고, 블로그 글과 공지도 함께 볼 수 있습니다.', crumb([[NAME, './'], ['뉴스']])),
+    `<section class="doc"><div class="wrap"><div class="news-tabs" role="tablist" aria-label="뉴스 분류">${tabBtn('all', '전체')}${tabBtn('it', '과학·기술', OUTLETS.reduce((n, o) => n + Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length), 0))}${tabBtn('blog', '블로그', POSTS.length)}${tabBtn('notice', '공지', NEWS.length)}</div>
 <div class="news-group" data-group="it" id="it">${term('~/codeduo — news --by-outlet', `<p class="prompt">codeduo news --summarize${IT.updated ? ` <span class="out"># 업데이트 ${kst(IT.updated, { dateStyle: 'medium', timeStyle: 'short' })}</span>` : ''}</p>${itBody}`, 'news-term')}</div>
 <div class="news-group" data-group="blog" id="blog">${term('~/codeduo/blog — ls -t', `<p class="prompt">ls -t blog/</p>${POSTS.length ? `<div class="post-grid">${POSTS.map(postCard).join('')}</div>` : '<p class="out">// 첫 글을 준비하고 있습니다.</p>'}`, 'news-term')}</div>
 <div class="news-group" data-group="notice" id="notice">${term('~/codeduo — git log --news', `<p class="prompt">git log --news --oneline</p><div class="news-list">${NEWS.map(newsItem).join('')}</div>`, 'news-term')}</div>
