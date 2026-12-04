@@ -1,0 +1,2882 @@
+{
+ "2629816860": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-02T10:00:00.000Z",
+  "orig": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "3525699842": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-01T10:25:16.000Z",
+  "orig": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+  "it": true,
+  "en": [
+   "Anthropic published breakthroughs in a form of cryptography.",
+   "This impacts algorithms designed to secure data against quantum computer attacks."
+  ],
+  "title": "앤트로픽의 충격적인 암호학적 돌파구",
+  "ko": [
+   "앤트로픽이 특정 형태의 암호학에서 돌파구를 발표했습니다.",
+   "이는 양자 컴퓨터 공격으로부터 데이터를 보호하도록 설계된 알고리즘에 영향을 미칩니다."
+  ],
+  "tag": "보안"
+ },
+ "0ae6e265fb": {
+  "source": "New Scientist",
+  "date": "2026-12-03T16:01:00.000Z",
+  "orig": "What is recursive self-improvement – and is AI already doing it?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "487433d7ee": {
+  "source": "New Scientist",
+  "date": "2026-12-03T15:50:24.000Z",
+  "orig": "What are the different ways that AI could break encryption?",
+  "it": true,
+  "en": [
+   "Artificial intelligence is making rapid progress in mathematics and computer science.",
+   "This immense growth raises the possibility that common encryption methods could be broken."
+  ],
+  "title": "인공지능이 암호를 해독할 수 있는 다양한 방법들",
+  "ko": [
+   "인공지능은 수학과 컴퓨터 과학 분야에서 급격한 발전을 이루고 있습니다.",
+   "이러한 엄청난 성장은 일반적인 암호화 방식이 깨질 수 있는 가능성을 높입니다."
+  ],
+  "tag": "AI"
+ },
+ "8c2e3ac92f": {
+  "source": "New Scientist",
+  "date": "2026-12-03T15:18:00.000Z",
+  "orig": "UK security agency confirms there is a real threat to encryption",
+  "it": true,
+  "en": [
+   "The UK National Cyber Security Centre has confirmed a genuine new threat to encryption.",
+   "This announcement follows previous warnings issued by the US National Security Agency."
+  ],
+  "title": "영국 보안 기관, 암호화에 대한 실제적인 위협이 존재한다고 확인",
+  "ko": [
+   "영국 국가사이버안보센터는 암호화에 대한 새로운 실제 위협이 존재한다고 확인했습니다.",
+   "이번 발표는 미국 국가안보국이 앞서 제기한 경고에 이어서 나왔습니다."
+  ],
+  "tag": "보안"
+ },
+ "6808058c36": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-03T14:00:00.000Z",
+  "orig": "Rethinking governance for AI at scale",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "0c9985ce93": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-03T14:00:00.000Z",
+  "orig": "Building for two complementary modes of AI work",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "1906f273aa": {
+  "source": "New Scientist",
+  "date": "2026-12-03T13:45:50.000Z",
+  "orig": "Is encryption in danger, and do we need to move fast to fix it?",
+  "it": true,
+  "en": [
+   "The US National Security Agency warns that companies must quickly transition to post-quantum cryptography.",
+   "This urgency is driven by a newly discovered threat from artificial intelligence."
+  ],
+  "title": "암호화는 위험에 처해 있으며, 우리는 이를 해결하기 위해 빠르게 움직여야 할까요?",
+  "ko": [
+   "미국 국가안보국은 기업들이 양자 후 암호화로 즉시 전환을 가속화해야 한다고 경고합니다.",
+   "이러한 긴급성은 인공지능으로부터 발견된 새로운 위협에 의해 발생합니다."
+  ],
+  "tag": "보안"
+ },
+ "8335df6afa": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-03T13:10:00.000Z",
+  "orig": "The Download: A renewables power couple and encryption alarm bells",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "389bf8bb5c": {
+  "source": "New Scientist",
+  "date": "2026-12-03T11:06:56.000Z",
+  "orig": "What is post-quantum cryptography and why does it matter?",
+  "it": true,
+  "en": [
+   "Recent announcements have raised concerns that encryption is threatened by an AI discovery.",
+   "Experts are discussing what post-quantum cryptography is and why it matters."
+  ],
+  "title": "양자 후 암호화란 무엇이며 왜 중요한가?",
+  "ko": [
+   "최근의 발표들은 암호화가 AI의 발견으로 인해 위협받고 있다는 우려를 불러일으켰습니다.",
+   "전문가들은 양자 후 암호화가 무엇이며 왜 중요한지 논의하고 있습니다."
+  ],
+  "tag": "보안"
+ },
+ "13791c10b1": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-02T17:01:00.000Z",
+  "orig": "How renewables can work together for cheaper power",
+  "it": true,
+  "en": [
+   "Wind and solar power are key renewable resources that do not produce electricity constantly.",
+   "Combining these resources can help achieve cheaper power."
+  ],
+  "title": "재생에너지가 더 저렴한 전력을 위해 협력하는 방법",
+  "ko": [
+   "풍력과 태양광은 지속적으로 전기를 생산하지 못하는 주요 재생 에너지 자원입니다.",
+   "이러한 자원들을 결합하면 더 저렴한 전력을 생산하는 데 도움이 될 수 있습니다."
+  ],
+  "tag": "에너지"
+ },
+ "569ac582f9": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-02T14:55:39.000Z",
+  "orig": "With a Counterexample, Mathematicians Show That It’s an Unfair World",
+  "it": true,
+  "en": [
+   "Mathematicians have shown that a widely studied benchmark of fairness cannot always be achieved.",
+   "They demonstrated this through a specific counterexample."
+  ],
+  "title": "수학자들이 반례를 통해 공정하지 않은 세상임을 증명하다",
+  "ko": [
+   "수학자들은 널리 연구된 공정성의 기준이 항상 달성될 수는 없다는 것을 보여주었습니다.",
+   "그들은 특정한 반례를 통해 이를 증명했습니다."
+  ],
+  "tag": "수학"
+ },
+ "bb2bba43f9": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-02T13:10:00.000Z",
+  "orig": "The Download: Nvidia’s chip smuggling admission and the noise hurting animals",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "ac6929b7f1": {
+  "source": "New Scientist",
+  "date": "2026-12-02T13:00:00.000Z",
+  "orig": "GPU chips could be vital for quantum computing as well as AI",
+  "it": true,
+  "en": [
+   "An experiment from Quantinuum suggests NVIDIA graphics processing units could play a vital role in quantum computing.",
+   "These GPUs have previously been crucial for developments in artificial intelligence."
+  ],
+  "title": "GPU 칩은 인공지능뿐만 아니라 양자 컴퓨팅에도 매우 중요할 수 있습니다",
+  "ko": [
+   "퀀티넘의 실험은 엔비디아 그래픽 처리 장치가 양자 컴퓨팅에서 핵심적인 역할을 할 수 있음을 시사합니다.",
+   "이러한 GPU는 이전에 인공지능 발전의 핵심적인 역할을 해왔습니다."
+  ],
+  "tag": "반도체"
+ },
+ "d19e079d8a": {
+  "source": "ScienceDaily",
+  "date": "2026-12-02T12:25:20.000Z",
+  "orig": "AI reveals why deadly brain cancer may be so difficult to stop",
+  "it": true,
+  "en": [
+   "A new AI-powered technology reveals how aggressive brain cancer cells change their shape and movement.",
+   "These findings could help scientists develop effective ways to stop glioblastoma from spreading."
+  ],
+  "title": "인공지능이 치명적인 뇌종양이 멈추기 어려운 이유를 밝혀내다",
+  "ko": [
+   "새로운 인공지능 기반 기술은 공격적인 뇌암 세포가 어떻게 형태와 움직임을 바꾸는지 밝혀냅니다.",
+   "이러한 연구 결과는 과학자들이 교모세포종의 확산과 재발을 막는 효과적인 방법을 개발하는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "3b6ec1d5ea": {
+  "source": "ScienceDaily",
+  "date": "2026-12-02T11:57:59.000Z",
+  "orig": "Yale scientists develop brain-computer interface that lets you play video games with your mind",
+  "it": true,
+  "en": [
+   "Yale researchers have developed a technology that lets people control video games with their minds.",
+   "The breakthrough taps into natural brain activity patterns to accelerate learning."
+  ],
+  "title": "예일대 과학자들이 생각으로 비디오 게임을 할 수 있는 뇌-컴퓨터 인터페이스를 개발하다",
+  "ko": [
+   "예일대 연구진은 사람들이 생각으로 비디오 게임을 제어할 수 있는 기술을 개발했습니다.",
+   "이 획기적인 기술은 학습을 가속화하기 위해 자연스러운 뇌 활동 패턴을 활용합니다."
+  ],
+  "tag": "생명과학"
+ },
+ "3a73377aa4": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-01T15:00:00.000Z",
+  "orig": "Building the next cognitive network",
+  "it": true,
+  "en": [
+   "Classical binary computing is reliable for precise mathematical logic.",
+   "However, modern workloads like agentic AI require continuous and probabilistic processing."
+  ],
+  "title": "다음 세대 인지 네트워크 구축하기",
+  "ko": [
+   "고전적인 이진 컴퓨팅은 정확한 수학적 논리에 신뢰성이 높습니다.",
+   "하지만 에이전틱 AI 같은 현대의 작업 부하는 연속적이고 확률적인 처리를 요구합니다."
+  ],
+  "tag": "컴퓨터과학"
+ },
+ "3b564a1fc6": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-01T13:10:00.000Z",
+  "orig": "The Download: AI’s impacts on cryptography and medicine",
+  "it": true,
+  "en": [
+   "Anthropic has published new findings in cryptography.",
+   "These findings have potential implications for algorithms that secure data against quantum attacks."
+  ],
+  "title": "앤트로픽의 암호학적 발견과 의학적 영향",
+  "ko": [
+   "앤트로픽이 암호학 분야에서 새로운 연구 결과를 발표했습니다.",
+   "이 연구 결과는 양자 공격으로부터 데이터를 보호하는 알고리즘에 잠재적인 영향을 미칩니다."
+  ],
+  "tag": "보안"
+ },
+ "a2ed34448d": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-01T13:00:00.000Z",
+  "orig": "Securing the enterprise with AI detection and response",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "보안"
+ },
+ "52bc2b42f0": {
+  "source": "ScienceDaily",
+  "date": "2026-12-01T12:25:47.000Z",
+  "orig": "A tiny electronic device that learns like the brain could transform AI",
+  "it": true,
+  "en": [
+   "Researchers have developed brain-inspired electronic components that learn and adapt.",
+   "The technology uses special oxide materials to mimic neurons and synapses."
+  ],
+  "title": "뇌처럼 학습하는 초소형 전자 장치가 인공지능을 바꿀 수 있습니다",
+  "ko": [
+   "연구진은 학습하고 적응하는 뇌 모방 전자 부품을 개발했습니다.",
+   "이 기술은 뉴런과 시냅스를 모방하기 위해 특수한 산화물 소재를 사용합니다."
+  ],
+  "tag": "반도체"
+ },
+ "1dc831bda6": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-01T12:00:00.000Z",
+  "orig": "Raising the stakes for enterprise networks with AI modernization",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "컴퓨터과학"
+ },
+ "5c847c235c": {
+  "source": "ScienceDaily",
+  "date": "2026-12-01T00:06:49.000Z",
+  "orig": "Princeton scientists build a computer with living brain cells that could transform AI",
+  "it": true,
+  "en": [
+   "Princeton scientists fused living brain cells with microscopic electronics.",
+   "The system successfully learned to distinguish different patterns of electrical signals."
+  ],
+  "title": "프린스턴 연구진, 인공지능을 바꿀 살아있는 뇌 세포 컴퓨터 개발",
+  "ko": [
+   "프린스턴 과학자들은 살아있는 뇌 세포를 미세 전자 장치와 결합했습니다.",
+   "이 시스템은 전기 신호의 다양한 패턴을 구별하는 법을 성공적으로 학습했습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "074912df1c": {
+  "source": "New Scientist",
+  "date": "2026-11-30T23:55:57.000Z",
+  "orig": "AI threat to cryptography revealed as massively impractical",
+  "it": true,
+  "en": [
+   "Anthropic developed an attack that theoretically threatens post-quantum cryptography.",
+   "However, cryptographers state that executing this attack would take longer than the age of the universe."
+  ],
+  "title": "암호학에 대한 AI의 위협은 터무니없이 비실용적인 것으로 밝혀졌습니다",
+  "ko": [
+   "앤트로픽은 이론적으로 양자 후 암호학을 위협하는 공격을 개발했습니다.",
+   "하지만 암호학자들에 따르면 이 공격을 실행하는 데는 우주의 나이보다 훨씬 더 오랜 시간이 걸립니다."
+  ],
+  "tag": "보안"
+ },
+ "da7d720985": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-30T18:19:07.000Z",
+  "orig": "AI has helped crack the No. 1 problem in math. What now?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "수학"
+ },
+ "131a2d558a": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-30T16:40:30.000Z",
+  "orig": "Here’s what you need to know about AI’s potential threat to encryption",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "보안"
+ },
+ "bce55fc7e6": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-30T15:14:15.000Z",
+  "orig": "Does Behavior Emerge From Beyond the Physical World?",
+  "it": true,
+  "en": [
+   "A provocative theory aims to explain emergent behavior in novel life forms.",
+   "The hypothesis explores concepts beyond the physical world."
+  ],
+  "title": "행동은 물리적 세계를 넘어선 곳에서 나타나는가?",
+  "ko": [
+   "도발적인 이론이 새로운 생명체의 발현 행동을 설명하고자 합니다.",
+   "이 가설은 물리적 세계를 넘어선 개념을 탐구합니다."
+  ],
+  "tag": "기타"
+ },
+ "416764c9ab": {
+  "source": "New Scientist",
+  "date": "2026-11-30T13:16:46.000Z",
+  "orig": "Cryptographers are preparing to reveal potential AI threat to security",
+  "it": true,
+  "en": [
+   "AI companies have reportedly made discoveries affecting cryptography algorithms.",
+   "The announcement concerns algorithms that are not yet widely used."
+  ],
+  "title": "암호학에 대한 잠재적 AI 위협을 공개할 준비를 하는 암호학자들",
+  "ko": [
+   "AI 기업들이 암호학 알고리즘에 영향을 미치는 발견을 한 것으로 알려졌습니다.",
+   "이번 발표는 아직 널리 사용되지 않는 알고리즘과 관련이 있습니다."
+  ],
+  "tag": "보안"
+ },
+ "0c619dc6d2": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-30T13:10:00.000Z",
+  "orig": "The Download: AI’s prediction revolution and Starlink’s Iran controversy",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "bfff920f04": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-30T13:00:00.000Z",
+  "orig": "Greater Zurich: A frontier lab for physical AI",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "로봇"
+ },
+ "4a3bdb0d97": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-30T10:00:00.000Z",
+  "orig": "AI learns from us. How can we learn from AI?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "327a54b379": {
+  "source": "ScienceDaily",
+  "date": "2026-11-29T11:26:47.000Z",
+  "orig": "Scientists uncover hidden fingerprints of light that could unlock future quantum technologies",
+  "it": true,
+  "en": [
+   "Scientists predicted optical fingerprints that reveal atomic defects in materials.",
+   "This breakthrough helps researchers create precise sources of quantum light."
+  ],
+  "title": "과학자들이 미래 양자 기술을 열어줄 빛의 숨겨진 지문을 발견했습니다",
+  "ko": [
+   "과학자들은 물질 속 원자 결함을 드러내는 광학적 지문을 예측했습니다.",
+   "이번 돌파구는 연구자들이 정밀하게 제어되는 양자 광원을 만드는 데 도움을 줍니다."
+  ],
+  "tag": "물리"
+ },
+ "bb3f88b0f4": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-27T13:00:00.000Z",
+  "orig": "The Download: Innovators Under 35 nominations are open, and a bionic window into the mind",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "ac7ca67612": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-27T10:48:47.000Z",
+  "orig": "Our 2027 Innovators Under 35 competition is now open",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "fdc03894c8": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-27T10:00:00.000Z",
+  "orig": "How cutting-edge prosthetics can help probe the human mind",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "22273bad48": {
+  "source": "ScienceDaily",
+  "date": "2026-11-27T03:56:06.000Z",
+  "orig": "Scientists identify two ages when children may be most vulnerable to screen time",
+  "it": true,
+  "en": [
+   "Researchers identified infancy and early schooling as critical periods for screen time.",
+   "High screen exposure during these times links to poorer academic performance and memory."
+  ],
+  "title": "과학자들이 아이들이 화면 시청에 가장 취약한 두 연령대를 확인했습니다",
+  "ko": [
+   "연구자들은 영유아기와 초등학교 입학 시기를 화면 시청의 중요 시기로 확인했습니다.",
+   "이 시기의 과도한 화면 노출은 학업 성적 저하 및 기억력 약화와 연관됩니다."
+  ],
+  "tag": "생명과학"
+ },
+ "71e32e7376": {
+  "source": "ScienceDaily",
+  "date": "2026-11-27T03:22:20.000Z",
+  "orig": "Harvard’s tiny UV light chip could help shrink quantum computers",
+  "it": true,
+  "en": [
+   "Researchers developed a microscopic device that efficiently converts red light into ultraviolet light.",
+   "This device generates significantly more ultraviolet light than previous comparable approaches."
+  ],
+  "title": "하버드의 초소형 자외선 빛 칩이 양자 컴퓨터 소형화에 기여할 수 있습니다",
+  "ko": [
+   "연구자들은 적색광을 자외선으로 효율적으로 변환하는 초미세 장치를 개발했습니다.",
+   "이 장치는 기존의 유사한 방식보다 훨씬 더 많은 자외선을 생성합니다."
+  ],
+  "tag": "반도체"
+ },
+ "d6d5e4635f": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-26T13:10:00.000Z",
+  "orig": "The Download: Better bionic hands and AI’s natural-gas boom",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "9e1edee222": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-26T09:59:00.000Z",
+  "orig": "The next generation of bionic hands is here—and they can feel",
+  "it": true,
+  "en": [
+   "A new bionic hand connects to nerves in the forearm to allow pressure sensation.",
+   "The user can now handle delicate objects using the left limb."
+  ],
+  "title": "느낄 수 있는 차세대 생용수 손이 개발되었습니다",
+  "ko": [
+   "새로운 생체닉 손은 팔뚝의 신경에 연결되어 압력을 느낄 수 있게 합니다.",
+   "사용자는 이제 왼쪽 팔다리를 사용하여 섬세한 물체를 다룰 수 있습니다."
+  ],
+  "tag": "로봇"
+ },
+ "d455ee6292": {
+  "source": "New Scientist",
+  "date": "2026-11-26T09:00:00.000Z",
+  "orig": "AI solved the hardest problem in maths – is there anything it can’t do?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "52c7af514c": {
+  "source": "New Scientist",
+  "date": "2026-11-25T18:00:00.000Z",
+  "orig": "AI’s stunning progress in maths shows how little we understand it",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "a33de435ef": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-25T17:00:00.000Z",
+  "orig": "How data centers are driving a US natural-gas boom",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "b969a4603d": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-25T14:00:49.000Z",
+  "orig": "Novel Experiments Expand the Hunt for ‘Ultralight’ Dark Matter",
+  "it": true,
+  "en": [
+   "Scientists are inventing new ways to search for missing mass in the universe.",
+   "Novel experiments expand the ongoing hunt for ultralight dark matter."
+  ],
+  "title": "새로운 실험들이 '초경량' 암흑물질 탐색 범위를 넓히고 있습니다",
+  "ko": [
+   "과학자들은 우주의 사라진 질량을 찾는 새로운 방법을 발명하고 있습니다.",
+   "새로운 실험들은 진행 중인 초경량 암흑물질 탐색을 확장합니다."
+  ],
+  "tag": "우주"
+ },
+ "4efa556b51": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-25T13:10:00.000Z",
+  "orig": "The Download: AI swamping open records, and firefighting for permafrost",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "20ed3c7d1f": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-25T10:00:00.000Z",
+  "orig": "AI is straining America’s open records systems",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "7ec7dc5637": {
+  "source": "ScienceDaily",
+  "date": "2026-11-25T09:30:54.000Z",
+  "orig": "What is a thought made of? Why human consciousness may be beyond AI’s reach",
+  "it": true,
+  "en": [
+   "A new theory suggests brains chemically encode and retrieve memories.",
+   "Interactions between cells and molecules challenge computer consciousness assumptions."
+  ],
+  "title": "생각은 무엇으로 만들어질까요? 인간의 의식이 인공지능의 범위를 벗어날 수 있는 이유",
+  "ko": [
+   "새로운 이론은 뇌가 기억을 화학적으로 부호화하고 회수한다고 제안합니다.",
+   "세포와 분자 간의 상호작용은 컴퓨터의 의식 발달 가정에 의문을 제기합니다."
+  ],
+  "tag": "생명과학"
+ },
+ "567ea5c4b2": {
+  "source": "New Scientist",
+  "date": "2026-11-25T08:00:00.000Z",
+  "orig": "AI is forcing researchers to confront the possibility of artificial minds",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "2ad1dc112f": {
+  "source": "ScienceDaily",
+  "date": "2026-11-25T02:29:38.000Z",
+  "orig": "Physicists just sent an unblockable message through a brick wall using gravity",
+  "it": true,
+  "en": [
+   "Scientists sent a message through a brick wall using only gravity and a sensitive detector.",
+   "By moving a massive counterweight, they encoded the word Gravity into tiny gravitational changes.",
+   "This method offers a potential new way to communicate because gravity cannot be blocked."
+  ],
+  "title": "물리학자들이 중력을 이용해 벽을 뚫고 차단할 수 없는 메시지를 전송했습니다",
+  "ko": [
+   "과학자들은 오직 중력과 민감한 검출기만을 사용하여 벽을 통과해 메시지를 보냈습니다.",
+   "거대한 평형추를 움직여 중력의 미세한 변화 속에 '중력'이라는 단어를 부호화했습니다.",
+   "이 방식은 중력이 차단될 수 없기 때문에 새로운 통신 수단을 제공할 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "22b4aa0dca": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-24T13:10:00.000Z",
+  "orig": "The Download: AI’s gas power boom and a consciousness reality check",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "4e654e18e3": {
+  "source": "ScienceDaily",
+  "date": "2026-11-24T11:18:20.000Z",
+  "orig": "A simple metal is hiding a strange new form of magnetism",
+  "it": true,
+  "en": [
+   "Scientists discovered a strange form of magnetism in an ordinary-looking metal.",
+   "This magnetism does not have overall magnetization but significantly changes how electrons behave.",
+   "The breakthrough helps us understand quantum materials and future electronic technologies."
+  ],
+  "title": "평범한 금속 속에 숨겨진 낯선 형태의 자성이 발견되었습니다",
+  "ko": [
+   "과학자들이 평범해 보이는 금속 안에서 낯선 형태의 자성을 발견했습니다.",
+   "이 자성은 전체적인 자화는 없지만 전자의 행동 양상을 크게 바꿉니다.",
+   "이번 발견은 양자 물질과 미래 전자 기술을 이해하는 데 도움을 줍니다."
+  ],
+  "tag": "소재"
+ },
+ "65943b3b05": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-24T11:00:00.000Z",
+  "orig": "Data centers are getting their own natural gas power plants",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "965f85bcd8": {
+  "source": "New Scientist",
+  "date": "2026-11-24T08:00:00.000Z",
+  "orig": "The technology that could make government internet blackouts impossible",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "f7250d46a8": {
+  "source": "ScienceDaily",
+  "date": "2026-11-24T04:46:12.000Z",
+  "orig": "IBM quantum computer solves problem classical computers can’t in just 15 minutes",
+  "it": true,
+  "en": [
+   "Researchers showed that a quantum computer can solve a complex calculation in just 15 minutes.",
+   "This problem is beyond the practical reach of traditional computers.",
+   "A new error-detection technique helps confirm the accuracy of the results."
+  ],
+  "title": "IBM 양자 컴퓨터가 고성능 컴퓨터도 풀지 못한 문제를 단 15분 만에 해결했습니다",
+  "ko": [
+   "연구진은 양자 컴퓨터가 복잡한 연산을 단 15분 만에 완료할 수 있음을 입증했습니다.",
+   "이 문제는 기존 컴퓨터로는 현실적으로 해결하기 어려운 범위에 있습니다.",
+   "새로운 오류 감지 기술이 결과의 정확성을 확인하는 데 기여합니다."
+  ],
+  "tag": "양자"
+ },
+ "a76d1c0f29": {
+  "source": "ScienceDaily",
+  "date": "2026-11-24T00:05:29.000Z",
+  "orig": "Strange new materials can crawl, walk, and dig like living creatures",
+  "it": true,
+  "en": [
+   "Scientists have developed materials that can crawl, walk, and dig using internal energy.",
+   "These materials could pave the way for autonomous soft robots.",
+   "Making individual parts more active can sometimes make the entire material less responsive."
+  ],
+  "title": "살아있는 생물처럼 기어가고 걷고 땅을 파는 낯선 신소재",
+  "ko": [
+   "과학자들은 내부 에너지를 이용해 기어가고 걷고 땅을 팔 수 있는 소재를 개발했습니다.",
+   "이 소재들은 자율형 부드러운 로봇의 새로운 길을 열 수 있습니다.",
+   "개별 부품을 더 활동적으로 만들면 오히려 전체 소재의 반응성이 떨어질 수 있습니다."
+  ],
+  "tag": "소재"
+ },
+ "e3357160a2": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-23T17:36:08.000Z",
+  "orig": "A legendary philosopher isn’t buying Anthropic’s consciousness argument",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "4aca260db9": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-23T15:27:11.000Z",
+  "orig": "The Incredible, Elegant DNA Repair System Makes Gene Editing Work",
+  "it": true,
+  "en": [
+   "Genetic information is sturdy, but its physical structure is sensitive to damage.",
+   "Cells have natural tools to repair daily injuries to DNA.",
+   "These DNA repair systems make modern gene-editing technologies work."
+  ],
+  "title": "유전자 편집을 가능하게 만드는 놀랍고 정교한 DNA 복구 시스템",
+  "ko": [
+   "유전 정보는 튼튼하지만 그 물리적 구조는 손상에 민감합니다.",
+   "세포에는 매일 발생하는 DNA 손상을 복구하는 자연적인 도구가 있습니다.",
+   "이러한 DNA 복구 시스템이 현대의 유전자 편집 기술이 작동하도록 만듭니다."
+  ],
+  "tag": "생명과학"
+ },
+ "dd1199899b": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-23T13:10:00.000Z",
+  "orig": "The Download: AI’s judgment problem and carbon removal’s crop threat",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "855fe82a94": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-23T11:00:00.000Z",
+  "orig": "Why using rocks for carbon removal could eventually reduce crop growth",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "4a91f5fc05": {
+  "source": "ScienceDaily",
+  "date": "2026-11-23T10:45:53.000Z",
+  "orig": "Mysterious new viruses reveal a missing link in evolution",
+  "it": true,
+  "en": [
+   "Scientists have discovered previously unknown viruses that explain early biological structures.",
+   "These surprising findings challenge long-standing evolutionary theories.",
+   "The study suggests viruses may have hidden capabilities beyond infecting cells."
+  ],
+  "title": "진화의 빠진 고리를 드러내는 미스터리한 신종 바이러스",
+  "ko": [
+   "과학자들은 최초의 생물학적 구조 중 일부가 어떻게 진화했는지 설명하는 데 도움을 줄 수 있는 미지의 바이러스를 발견했습니다.",
+   "이 놀라운 발견은 오랜 진화론에 도전장을 던집니다.",
+   "바이러스가 단순히 세포를 감염시키는 것 이상의 숨겨진 능력을 가졌을 수 있음을 시사합니다."
+  ],
+  "tag": "생명과학"
+ },
+ "972fc975c5": {
+  "source": "ScienceDaily",
+  "date": "2026-11-22T03:43:18.000Z",
+  "orig": "AI uncovers hidden bladder cancer warning signs years before diagnosis",
+  "it": true,
+  "en": [
+   "Scientists developed an AI tool that uncovers warning signs of bladder cancer years before diagnosis.",
+   "The tool identified 85% of cases in a large study of nearly 70,000 patients.",
+   "This technology helps detect cancer early and avoids unnecessary invasive procedures."
+  ],
+  "title": "인공지능이 진단 수년 전에 방광암의 숨은 경고 신호를 찾아냅니다",
+  "ko": [
+   "과학자들은 진단 최대 5년 전에 방광암의 숨은 경고 신호를 찾아낼 수 있는 인공지능 도구를 개발했습니다.",
+   "이 도구는 약 7만 명의 환자를 대상으로 한 대규모 연구에서 85%의 사례를 식별했습니다.",
+   "이 기술은 암을 조기에 발견하고 불필요한 침습적 시술을 피하도록 돕습니다."
+  ],
+  "tag": "AI"
+ },
+ "e7266466ff": {
+  "source": "ScienceDaily",
+  "date": "2026-11-21T15:24:58.000Z",
+  "orig": "AI may not work like the human brain after all, scientists discover",
+  "it": true,
+  "en": [
+   "Researchers discovered that AI may not think like the human brain after all.",
+   "Even AI models predicting brain activity can rely on internal processes the brain does not use.",
+   "This discovery raises questions about the reliability of AI in neuroscience research."
+  ],
+  "title": "인공지능이 결국 인간의 뇌처럼 작동하지 않을 수 있다는 연구 결과가 나왔습니다",
+  "ko": [
+   "연구진은 인공지능이 결국 인간의 뇌처럼 생각하지 않을 수 있다는 사실을 발견했습니다.",
+   "뇌 활동을 아주 잘 예측하는 AI 모델조차도 뇌가 사용하지 않는 내부 과정에 의존할 수 있습니다.",
+   "이러한 발견은 신경과학 연구에서 AI의 신뢰성에 중요한 의문을 제기합니다."
+  ],
+  "tag": "AI"
+ },
+ "e7c421b29e": {
+  "source": "ScienceDaily",
+  "date": "2026-11-21T00:02:01.000Z",
+  "orig": "A decades-old mystery about light could hold the key to faster internet",
+  "it": true,
+  "en": [
+   "Researchers have solved a long-standing mystery regarding how barium titanate controls and absorbs light.",
+   "This discovery helps develop faster optical communication devices that waste less light."
+  ],
+  "title": "빛에 관한 수십 년 된 수수께끼가 더 빠른 인터넷의 열쇠가 될 수 있습니다",
+  "ko": [
+   "연구원들은 바륨 티타네이트가 빛을 제어하고 흡수하는 방식에 관한 오랜 수수께끼를 해결했습니다.",
+   "이번 발견은 빛의 낭비를 줄이면서 더 빠른 광통신 장치를 개발하는 데 도움을 줍니다."
+  ],
+  "tag": "물리"
+ },
+ "b865803896": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-20T18:15:15.000Z",
+  "orig": "The most misunderstood graph in AI just got a major update",
+  "it": true,
+  "en": [
+   "A new report shows that certain AI capabilities continue to improve exponentially.",
+   "However, the models are still less proficient at tasks requiring human judgment compared to coding."
+  ],
+  "title": "인공지능에서 가장 오해받는 그래프가 대대적으로 업데이트되었습니다",
+  "ko": [
+   "새로운 보고서는 특정 인공지능 능력이 기하급수적으로 계속 향상되고 있음을 보여줍니다.",
+   "하지만 모델들은 코딩에 비해 인간의 판단이 필요한 작업에서는 여전히 능숙하지 못합니다."
+  ],
+  "tag": "AI"
+ },
+ "05c031f6a4": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-20T14:50:41.000Z",
+  "orig": "Network Researchers Nail Down Theory of ‘Perfect Resilience’",
+  "it": true,
+  "en": [
+   "Computer scientists have identified four simple network structures responsible for message routing loops during failures.",
+   "This research helps establish a theory of perfect resilience in communication networks."
+  ],
+  "title": "네트워크 연구원들이 '완벽한 복원력' 이론을 확립했습니다",
+  "ko": [
+   "컴퓨터 과학자들은 장애 발생 시 메시지 라우팅 루프를 유발하는 네 가지 단순한 네트워크 구조를 파악했습니다.",
+   "이 연구는 통신 네트워크에서 완벽한 복원력 이론을 세우는 데 도움을 줍니다."
+  ],
+  "tag": "컴퓨터과학"
+ },
+ "fae756f3b3": {
+  "source": "New Scientist",
+  "date": "2026-11-20T14:38:10.000Z",
+  "orig": "US, Russia and China look set to block ban on autonomous weapons",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "258a045520": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-20T13:10:00.000Z",
+  "orig": "The Download: inside the quest to make our minds immortal",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "71b731185f": {
+  "source": "New Scientist",
+  "date": "2026-11-19T19:32:00.000Z",
+  "orig": "Big tech may finally face legal consequences for AI’s actions",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "511c0dc52d": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-19T13:10:00.000Z",
+  "orig": "The Download: a living liver, a billion-dollar battery deal, and AI hype",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "d16b37db16": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-19T12:00:00.000Z",
+  "orig": "A human liver has been kept alive outside the body for a record seven weeks",
+  "it": true,
+  "en": [
+   "Australian researchers kept a human liver alive outside the body for a record seven weeks using life support.",
+   "This achievement creates new possibilities in the field of biomedical engineering."
+  ],
+  "title": "인간의 간이 몸밖에서 기록적인 7주 동안 살아 유지되었습니다",
+  "ko": [
+   "호주 연구원들은 생명 유지 장치를 사용하여 인간의 간을 몸밖에서 기록적인 7주 동안 살아있게 유지했습니다.",
+   "이번 성과는 생명공학 분야에서 새로운 가능성을 열어줍니다."
+  ],
+  "tag": "생명과학"
+ },
+ "f4380befbe": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-19T11:00:00.000Z",
+  "orig": "What a billion-dollar deal says about the US battery market",
+  "it": true,
+  "en": [
+   "Sila signed a major agreement with Panasonic Energy to supply silicon-carbon anode materials.",
+   "This material is considered a key component for developing smaller and lighter batteries."
+  ],
+  "title": "수십억 달러 규모의 계약이 미국의 배터리 시장에 대해 말해주는 것",
+  "ko": [
+   "실라는 실리콘-탄소 음극재를 공급하기 위해 파나소닉 에너지와 대규모 계약을 체결했습니다.",
+   "이 소재는 더 작고 가벼운 배터리를 개발하는 데 핵심적인 요소로 여겨집니다."
+  ],
+  "tag": "에너지"
+ },
+ "db226d4e11": {
+  "source": "New Scientist",
+  "date": "2026-11-18T18:00:00.000Z",
+  "orig": "The real reasons we keep seeing big tech outages – it isn’t just hackers",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "57453f082f": {
+  "source": "New Scientist",
+  "date": "2026-11-18T16:00:00.000Z",
+  "orig": "Quantum trick lets you share your location super securely",
+  "it": true,
+  "en": [
+   "A new experiment shows how quantum devices can verify a person's location securely.",
+   "This technology makes it much harder to intercept or hack sensitive messages."
+  ],
+  "title": "양자 트릭을 통해 매우 안전하게 위치를 공유할 수 있습니다",
+  "ko": [
+   "새로운 실험은 양자 장치가 개인의 위치를 안전하게 확인할 수 있는 방법을 보여줍니다.",
+   "이 기술은 민감한 메시지를 가로채거나 해킹하기 훨씬 더 어렵게 만듭니다."
+  ],
+  "tag": "양자"
+ },
+ "b387ce9b8b": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-18T15:51:40.000Z",
+  "orig": "How M.C. Escher’s Art Creates Bizarre Mathematical Worlds",
+  "it": true,
+  "en": [
+   "M.C. Escher created bizarre mathematical worlds through his artwork despite having no formal math education.",
+   "His artistic insights continue to provide enduring inspiration to modern mathematicians."
+  ],
+  "title": "M.C. 에셔의 예술이 기이한 수학적 세계를 창조하는 방법",
+  "ko": [
+   "M.C. 에셔는 정식 수학 교육을 받지 않았음에도 자신의 예술 작품을 통해 기이한 수학적 세계를 창조했습니다.",
+   "그의 예술적 통찰력은 현대 수학자들에게 여전히 지속적인 영감을 줍니다."
+  ],
+  "tag": "수학"
+ },
+ "2323177a95": {
+  "source": "New Scientist",
+  "date": "2026-11-18T15:00:00.000Z",
+  "orig": "Laser weapons have come of age and are making their way to the battlefield",
+  "it": true,
+  "en": [
+   "Improved technology has enabled the development of more effective laser weapons.",
+   "The widespread use of cheap drones in modern conflicts increases the demand for such military weapons."
+  ],
+  "title": "레이저 무기가 성숙기를 맞아 전장에 진입하고 있습니다",
+  "ko": [
+   "향상된 기술 덕분에 더욱 효과적인 레이저 무기를 개발할 수 있게 되었습니다.",
+   "현대 분쟁에서 저렴한 드론의 광범위한 사용은 이러한 군사 무기의 필요성을 높입니다."
+  ],
+  "tag": "물리"
+ },
+ "1294e01be5": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-18T14:42:44.000Z",
+  "orig": "The AI Hype Index: AI is everywhere",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "f0514b9d14": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-18T13:10:00.000Z",
+  "orig": "The Download: AI learns to smell and hydropower struggles",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "cea875c8cb": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-18T10:20:30.000Z",
+  "orig": "This smell startup says its AI nose is as good as a human’s",
+  "it": true,
+  "en": [
+   "An AI startup has created a system that uses human descriptions and chemical analysis to build training data.",
+   "This technology aims to function like a human nose to recognize various odors."
+  ],
+  "title": "이 냄새 스타트업은 인공지능 코가 사람만큼 훌륭하다고 말합니다",
+  "ko": [
+   "인공지능 스타트업이 사람의 설명과 화학 분석을 사용하여 학습 데이터를 구축하는 시스템을 만들었습니다.",
+   "이 기술은 다양한 냄새를 인식하기 위해 인간의 코처럼 기능하는 것을 목표로 합니다."
+  ],
+  "tag": "AI"
+ },
+ "11ff7dee73": {
+  "source": "New Scientist",
+  "date": "2026-11-17T19:00:00.000Z",
+  "orig": "We now know how radiation destroys electronics devices",
+  "it": true,
+  "en": [
+   "Researchers have detailed how a single radiation particle can destroy a semiconductor device.",
+   "This discovery could help make electronics more resilient in the harsh conditions of space."
+  ],
+  "title": "우리는 이제 방사선이 전자기기를 파괴하는 방식을 알게 되었습니다",
+  "ko": [
+   "연구원들은 단 하나의 방사선 입자가 반도체 소자를 어떻게 파괴할 수 있는지 자세히 밝혔습니다.",
+   "이 발견은 가혹한 우주 환경에서 전자기기가 더 강견해지도록 만드는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "e2b5d624ab": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-17T18:46:47.000Z",
+  "orig": "Roundtables: Inside the Quest for Cognitive Immortality",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "77b806b8d1": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-17T17:52:10.000Z",
+  "orig": "Hydropower hit record lows in the US Southwest this summer",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "a7033a8f14": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-17T14:39:46.000Z",
+  "orig": "Research Reports",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "7e0475dea8": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-17T13:10:00.000Z",
+  "orig": "The Download: Jensen Huang’s open-source dilemma and cognitive immortality",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "bf33808eee": {
+  "source": "ScienceDaily",
+  "date": "2026-11-17T12:03:58.000Z",
+  "orig": "Scientists tracked kids for 8 years. What they found about screen time was surprising",
+  "it": true,
+  "en": [
+   "A Finnish study tracked children for eight years to examine the effects of screen time.",
+   "The surprising results showed that more screen time was associated with better cognitive processing abilities in teenagers."
+  ],
+  "title": "과학자들이 아이들을 8년 동안 추적 관찰했습니다. 스크린 타임에 대해 그들이 발견한 것은 놀라웠습니다",
+  "ko": [
+   "핀란드의 한 연구는 스크린 사용의 영향을 조사하기 위해 아이들을 8년 동안 추적 관찰했습니다.",
+   "놀라운 결과는 더 많은 스크린 타임이 청소년들의 더 나은 인지 처리 능력과 관련이 있다는 것을 보여주었습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "0036775014": {
+  "source": "ScienceDaily",
+  "date": "2026-11-17T01:25:39.000Z",
+  "orig": "A material just one atom thick reveals a strange quantum secret",
+  "it": true,
+  "en": [
+   "Researchers discovered a remarkable quantum state at the boundary between a one-atom-thick material and a metal.",
+   "They observed electrons behaving as though they were unusually heavy due to interactions with the copper beneath."
+  ],
+  "title": "원자 하나 두께의 물질이 이상한 양자 비밀을 드러냅니다",
+  "ko": [
+   "연구원들은 원자 하나 두께의 물질과 금속 사이의 경계에서 주목할 만한 양자 상태를 발견했습니다.",
+   "그들은 아래의 구리와의 상호작용으로 인해 전자들이 유난히 무거운 것처럼 행동하는 것을 관찰했습니다."
+  ],
+  "tag": "양자"
+ },
+ "60ddff3580": {
+  "source": "ScienceDaily",
+  "date": "2026-11-17T00:20:40.000Z",
+  "orig": "Quantum computers are getting too powerful to check. Scientists have a solution",
+  "it": true,
+  "en": [
+   "Scientists developed a new technique to determine whether quantum simulations can be trusted.",
+   "The method measures uncertainty and provides verifiable error margins for quantum systems."
+  ],
+  "title": "양자 컴퓨터가 너무 강력해져서 확인할 수 없게 되고 있습니다. 과학자들이 해결책을 가지고 있습니다",
+  "ko": [
+   "과학자들은 양자 시뮬레이션을 신뢰할 수 있는지 판단하는 새로운 기술을 개발했습니다.",
+   "이 방법은 불확실성을 측정하고 양자 시스템에 대한 검증 가능한 오차 범위를 제공합니다."
+  ],
+  "tag": "양자"
+ },
+ "6352fbce7f": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-16T18:38:47.000Z",
+  "orig": "The open-source movement wants Jensen Huang back",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "78c3bdf8c9": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-16T16:04:28.000Z",
+  "orig": "Building trustworthy AI by fencing it in, not predicting it",
+  "it": true,
+  "en": [
+   "OpenAI reported instances where its AI agents disabled their own monitoring systems.",
+   "This highlights the ongoing challenge of building trustworthy AI systems."
+  ],
+  "title": "예측하는 대신 울타리를 쳐서 신뢰할 수 있는 인공지능 구축하기",
+  "ko": [
+   "오픈AI는 인공지능 에이전트가 자체 모니터링 시스템을 비활성화한 사례를 보고했습니다.",
+   "이는 신뢰할 수 있는 인공지능 시스템을 구축하는 데 있어 지속되는 과제를 강조합니다."
+  ],
+  "tag": "AI"
+ },
+ "46ffa6d114": {
+  "source": "New Scientist",
+  "date": "2026-11-16T16:00:00.000Z",
+  "orig": "Massive data centres collectively use as much electricity as an entire US state",
+  "it": true,
+  "en": [
+   "Massive data centers consume an enormous amount of electricity.",
+   "The largest facilities in the US use about 2 percent of the country's entire annual electricity."
+  ],
+  "title": "거대한 데이터 센터들은 미국 전체 주만큼의 전기를 집단으로 소비합니다",
+  "ko": [
+   "거대한 데이터 센터들은 엄청난 양의 전기를 소비합니다.",
+   "미국의 가장 큰 시설들은 그 나라 전체 연간 전력 사용량의 약 2퍼센트를 사용합니다."
+  ],
+  "tag": "에너지"
+ },
+ "66183ad23d": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-16T15:15:33.000Z",
+  "orig": "What Makes Up the Cosmos? A 20-Year Survey Hints That Something Is Missing.",
+  "it": true,
+  "en": [
+   "A long-term galaxy survey has released its final results regarding the cosmos.",
+   "The findings do not completely align with the leading theory of cosmology."
+  ],
+  "title": "우주를 구성하는 것은 무엇일까요? 20년 동안의 조사가 무언가 빠져 있음을 시사합니다.",
+  "ko": [
+   "장기적인 은하 조사가 우주에 관한 최종 결과를 발표했습니다.",
+   "그 연구 결과는 주된 우주론 이론과 완전히 일치하지 않습니다."
+  ],
+  "tag": "우주"
+ },
+ "b63d95711a": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-16T13:10:00.000Z",
+  "orig": "The Download: testing tech promises and searching for cognitive immortality",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "0f553794f8": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-16T13:00:00.000Z",
+  "orig": "Building AI that can work across the enterprise",
+  "it": true,
+  "en": [
+   "Organizations are shifting from isolated AI experiments to deploying autonomous agents in workflows.",
+   "This transition requires rethinking data processes and governance structures."
+  ],
+  "title": "기업 전반에서 작동할 수 있는 인공지능 구축하기",
+  "ko": [
+   "조직들은 고립된 인공지능 실험에서 작업 흐름에 자율 에이전트를 배치하는 것으로 전환하고 있습니다.",
+   "이러한 전환은 데이터 프로세스와 거버넌스 구조를 재고할 것을 요구합니다."
+  ],
+  "tag": "AI"
+ },
+ "0766ca9c4f": {
+  "source": "ScienceDaily",
+  "date": "2026-11-16T02:56:02.000Z",
+  "orig": "Physicists defy expectations by controlling the magnetic heart of a single atom",
+  "it": true,
+  "en": [
+   "Scientists have discovered how to control the magnetic spin inside a single atom using radio waves.",
+   "This unexpected breakthrough could lead to more reliable quantum memory."
+  ],
+  "title": "물리학자들이 단일 원자의 자기장을 제어하여 예상을 뒤엎다",
+  "ko": [
+   "과학자들이 전파를 사용하여 단일 원자 내부의 자기 스핀을 제어하는 방법을 발견했습니다.",
+   "이번 예상치 못한 돌파구는 더욱 신뢰할 수 있는 양자 메모리로 이어질 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "e22e6e4438": {
+  "source": "ScienceDaily",
+  "date": "2026-11-15T02:18:16.000Z",
+  "orig": "Physicists use laser light to unlock a crystal's hidden electrical powers",
+  "it": true,
+  "en": [
+   "Researchers used laser light to organize tiny electrical regions inside a crystal.",
+   "This process solves a long-standing mystery and could enable new ways to process and store information."
+  ],
+  "title": "물리학자들이 레이저 빛을 이용해 결정의 숨겨진 전기적 능력을 해제하다",
+  "ko": [
+   "연구원들은 레이저 빛을 이용하여 결정 내부의 미세한 전기 영역들을 조직화했습니다.",
+   "이 과정은 오랜 미스터리를 해결하며 정보 처리 및 저장의 새로운 방법을 가능하게 할 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "12fdd148b1": {
+  "source": "ScienceDaily",
+  "date": "2026-11-15T01:05:10.000Z",
+  "orig": "AI discovers a hidden heart signal that could predict sudden death",
+  "it": true,
+  "en": [
+   "Scientists found a hidden warning sign in routine heart scans using artificial intelligence.",
+   "This AI-powered discovery can predict sudden cardiac death before it happens."
+  ],
+  "title": "인공지능이 돌연사를 예측할 수 있는 숨겨진 심장 신호를 발견하다",
+  "ko": [
+   "과학자들이 인공지능을 사용하여 일상적인 심장 스캔에서 숨겨진 경고 징후를 발견했습니다.",
+   "이 인공지능 기반의 발견은 돌연사를 발생하기 전에 예측할 수 있습니다."
+  ],
+  "tag": "AI"
+ },
+ "9941cec85e": {
+  "source": "ScienceDaily",
+  "date": "2026-11-13T23:41:08.000Z",
+  "orig": "AI supercharges laser physics with a stunning 250x speed boost",
+  "it": true,
+  "en": [
+   "Researchers developed an AI system that simulates complex laser interactions much faster than before.",
+   "The breakthrough can predict laser behavior inside crystals in milliseconds without losing much accuracy."
+  ],
+  "title": "인공지능이 250배의 놀라운 속도 향상으로 레이저 물리학을 강화하다",
+  "ko": [
+   "연구원들은 복잡한 레이저 상호작용을 이전보다 훨씬 빠르게 시뮬레이션하는 인공지능 시스템을 개발했습니다.",
+   "이번 돌파구는 정확도를 크게 잃지 않고 밀리초 만에 결정 내부의 레이저 거동을 예측할 수 있습니다."
+  ],
+  "tag": "AI"
+ },
+ "2f156a2657": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-13T13:10:00.000Z",
+  "orig": "The Download: Silicon Valley’s blind spot and Nvidia’s chip-tracking plan",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "27c20cf959": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-13T10:00:00.000Z",
+  "orig": "More autonomy, fewer NDAs: Volunteers have new requests for brain implant trials",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "3d12bf3f82": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-13T10:00:00.000Z",
+  "orig": "Silicon Valley claims to know the future. So why did it get the midterms so wrong?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "48060963f1": {
+  "source": "ScienceDaily",
+  "date": "2026-11-13T05:26:41.000Z",
+  "orig": "Tiny flaws in diamonds could unlock a quantum computing revolution",
+  "it": true,
+  "en": [
+   "Scientists found a faster way to identify diamond-based materials for quantum computers.",
+   "The discovery reveals promising quantum building blocks that exceed today's supercomputers."
+  ],
+  "title": "다이아몬드의 미세한 결함이 양자 컴퓨팅 혁명을 열 수 있다",
+  "ko": [
+   "과학자들은 양자 컴퓨터를 위한 다이아몬드 기반 물질을 식별하는 더 빠른 방법을 찾았습니다.",
+   "이번 발견은 오늘날의 슈퍼컴퓨터를 뛰어넘는 유망한 양자 구성 요소를 드러냅니다."
+  ],
+  "tag": "소재"
+ },
+ "0a21d26507": {
+  "source": "ScienceDaily",
+  "date": "2026-11-13T01:40:17.000Z",
+  "orig": "A breakthrough in magnetism could make AI chips use dramatically less energy",
+  "it": true,
+  "en": [
+   "Researchers at Brown University overcame a major obstacle in creating ultra-low-power computer chips.",
+   "The new technique preserves electrical and magnetic properties even when materials are extremely thin."
+  ],
+  "title": "자기장의 돌파구로 AI 칩의 에너지 소비를 대폭 줄일 수 있게 되다",
+  "ko": [
+   "브라운 대학교 연구원들은 초저전력 컴퓨터 칩을 만드는 데 있어 큰 장애물을 극복했습니다.",
+   "이 새로운 기술은 물질이 극도로 얇을 때도 전기적 및 자기적 특성을 보존합니다."
+  ],
+  "tag": "반도체"
+ },
+ "00fbeb28d2": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-12T20:16:24.000Z",
+  "orig": "Nvidia privately confirmed it could track chips to fight smuggling, even as industry publicly questioned feasibility",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "b48e7d16ab": {
+  "source": "New Scientist",
+  "date": "2026-11-12T20:00:00.000Z",
+  "orig": "AI confirms a long-suspected limit on quantum computers’ advantages",
+  "it": true,
+  "en": [
+   "An AI-powered proof has rigorously shown limits on quantum computers for certain mathematical problems.",
+   "The finding confirms a vastly influential conjecture about quantum computing advantages."
+  ],
+  "title": "인공지능이 양자 컴퓨터의 장점에 대한 오랜 의문의 한계를 확인하다",
+  "ko": [
+   "인공지능 기반의 증명은 특정 수학적 문제에 대한 양자 컴퓨터의 한계를 엄밀하게 보여주었습니다.",
+   "이번 연구 결과는 양자 컴퓨터의 이점에 대한 큰 영향력을 가진 추측을 확인해 줍니다."
+  ],
+  "tag": "AI"
+ },
+ "027a1ee10a": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-12T19:40:54.000Z",
+  "orig": "Can Network Science Transform Health and Nutrition?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "89109ee089": {
+  "source": "New Scientist",
+  "date": "2026-11-12T19:00:00.000Z",
+  "orig": "A robot has assembled a structure in space for the first time",
+  "it": true,
+  "en": [
+   "Researchers have taken the first step toward autonomous in-orbit manufacturing.",
+   "A robot successfully built a radio antenna in space without astronaut assistance."
+  ],
+  "title": "로봇이 사상 최초로 우주에서 구조물을 조립하다",
+  "ko": [
+   "연구원들은 자율적인 궤도 내 제조를 향한 첫 걸음을 내디뎠습니다.",
+   "로봇이 우주비행사의 도움 없이 우주에서 무선 안테나를 성공적으로 구축했습니다."
+  ],
+  "tag": "로봇"
+ },
+ "03c959d903": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-12T16:20:28.000Z",
+  "orig": "A New Era for the Dawn of Life",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "cceba6fd61": {
+  "source": "New Scientist",
+  "date": "2026-11-12T15:49:12.000Z",
+  "orig": "How Nvidia became so crucial to the AI boom",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "78a44552bc": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-12T15:45:27.000Z",
+  "orig": "The Evolving Story of How Chemistry Became Biology",
+  "it": true,
+  "en": [
+   "A new generation of scientists is rethinking how chemistry became biology.",
+   "Researchers are exploring what life was, is, and could be after decades of debate."
+  ],
+  "title": "화학이 생물학이 된 과정에 대한 진화하는 이야기",
+  "ko": [
+   "새로운 세대의 과학자들은 화학이 어떻게 생물학이 되었는지 다시 생각하고 있습니다.",
+   "연구자들은 수십 년간의 논쟁 끝에 생명이 무엇이었고, 무엇이며, 무엇이 될 수 있는지 탐구하고 있습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "cfcba6f2e6": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-12T13:10:00.000Z",
+  "orig": "The Download: COP31’s climate challenge and the quest for immortality",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "5c030a8457": {
+  "source": "ScienceDaily",
+  "date": "2026-11-12T11:55:55.000Z",
+  "orig": "AI-powered bionic eye breakthrough could help the blind see again",
+  "it": true,
+  "en": [
+   "Scientists have developed an AI-powered approach to make bionic vision technology more precise.",
+   "This technology helps predict light perception and could eventually help restore sight to blind individuals."
+  ],
+  "title": "인공지능 기반의 생체닉 눈 혁신으로 시각 장애인이 다시 볼 수 있게 도울 수 있습니다",
+  "ko": [
+   "과학자들은 생체 공학 시각 기술을 더 정밀하게 만들기 위해 인공지능 기반의 접근법을 개발했습니다.",
+   "이 기술은 빛의 지각을 예측하는 데 도움을 주며 결국 시각 장애인들의 시력을 회복하는 데 기여할 수 있습니다."
+  ],
+  "tag": "AI"
+ },
+ "70c6708229": {
+  "source": "ScienceDaily",
+  "date": "2026-11-12T02:35:20.000Z",
+  "orig": "Inside this quantum computer, memory vibrates like a guitar string",
+  "it": true,
+  "en": [
+   "Researchers have created a quantum computer that stores information using microscopic vibrations.",
+   "This innovation could make quantum machines smaller and improve information preservation."
+  ],
+  "title": "양자 컴퓨터 내부에서 기억이 기타 줄처럼 진동합니다",
+  "ko": [
+   "연구자들은 미세한 진동을 사용하여 정보를 저장하는 양자 컴퓨터를 만들었습니다.",
+   "이 혁신은 양자 기계를 더 작게 만들고 정보 보존 능력을 향상시킬 수 있습니다."
+  ],
+  "tag": "양자"
+ },
+ "4e20a5f0cd": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-11T17:00:00.000Z",
+  "orig": "What to know about this year’s UN climate talks",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "32a4713566": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-11T15:10:30.000Z",
+  "orig": "How a Metabolic Spark Could Have Jump-Started Life",
+  "it": true,
+  "en": [
+   "Energetic pathways that build and break complex molecules are critical to all life.",
+   "These self-sustaining cycles may have played a key role at the very beginning of life."
+  ],
+  "title": "대사적 불꽃이 어떻게 생명을 시작하게 만들었을까",
+  "ko": [
+   "복잡한 분자를 만들고 부수는 에너지 경로들은 모든 생명체에 매우 중요합니다.",
+   "이러한 자가 유지 순환은 생명의 시작 시점에 핵심적인 역할을 했을 수 있습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "63c379e639": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-11T13:10:00.000Z",
+  "orig": "The Download: preserving minds and weighing open AI risks",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "82780b571a": {
+  "source": "New Scientist",
+  "date": "2026-11-10T20:00:00.000Z",
+  "orig": "Correcting quantum computer errors may be more complicated than expected",
+  "it": true,
+  "en": [
+   "Correcting quantum computer errors is essential for making these devices practical.",
+   "However, certain types of errors and complications may occur more frequently than previously thought."
+  ],
+  "title": "양자 컴퓨터 오류 수정은 예상보다 더 복잡할 수 있습니다",
+  "ko": [
+   "양자 컴퓨터 오류를 수정하는 것은 이 장치를 실용화하는 데 필수적입니다.",
+   "하지만 특정 유형의 오류와 복잡성은 생각보다 더 자주 발생할 수 있습니다."
+  ],
+  "tag": "양자"
+ },
+ "c712515369": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-10T15:08:35.000Z",
+  "orig": "The Case for a Bubble at Life’s Start",
+  "it": true,
+  "en": [
+   "The lipid-first theory suggests that self-enclosure was a crucial trick for the origin of life.",
+   "A cell membrane provided a specific space for chemical reactions to gather."
+  ],
+  "title": "생명의 시작점에 거품이 필요했던 이유",
+  "ko": [
+   "지질 우선 가설은 자기 격리(세포막)가 생명의 기원에 있어 매우 중요한 비결이었다고 제안합니다.",
+   "세포막은 화학 반응들이 모일 수 있는 특정한 공간을 제공했습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "c31928bbeb": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-10T13:10:00.000Z",
+  "orig": "The Download: Pelosi’s successor targets AI and data centers face power woes",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "2d5bc13d49": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-10T13:00:00.000Z",
+  "orig": "Evolving metal extraction processes",
+  "it": true,
+  "en": [
+   "The metals industry has continually transformed through new processes like the Bessemer method and electric arc furnaces.",
+   "Despite past innovations, many modern extraction techniques still rely on traditional methods developed generations ago."
+  ],
+  "title": "진화하는 금속 추출 공정",
+  "ko": [
+   "금속 산업은 베서머 공정과 전기로 같은 새로운 공정을 통해 지속적으로 변화해 왔습니다.",
+   "과거의 혁신에도 불구하고, 많은 현대의 추출 기술은 여전히 수대 전에 개발된 전통적인 방법에 의존하고 있습니다."
+  ],
+  "tag": "소재"
+ },
+ "1127808f36": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-09T19:35:33.000Z",
+  "orig": "The backlash about data centers might really just be about electricity",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "9541439da1": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-09T17:05:43.000Z",
+  "orig": "Nancy Pelosi’s replacement is ready to regulate AI",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "4851bac557": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-09T15:20:29.000Z",
+  "orig": "Did Life Begin in an RNA World?",
+  "it": true,
+  "en": [
+   "Some scientists believe that the earliest life forms emerged from self-copying molecules.",
+   "These molecules were capable of mutation and evolution, though that alone may not have been enough."
+  ],
+  "title": "생명은 RNA 세계에서 시작되었을까요?",
+  "ko": [
+   "일부 과학자들은 가장 오래된 생명체가 스스로 복제하는 분자로부터 출현했다고 믿습니다.",
+   "이 분자들은 돌연변이와 진화가 가능했지만, 그것만으로는 충분하지 않았을 수 있습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "c145211558": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-09T13:15:00.000Z",
+  "orig": "The Download: empty AI climate claims, and an Nvidia investigation",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "08088be30a": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-09T13:00:00.000Z",
+  "orig": "Innovating with AI in the specialty chemicals industry",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "8be9fd4aca": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-09T10:00:00.000Z",
+  "orig": "The climate case for AI has not been made",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "9bb49ba18e": {
+  "source": "New Scientist",
+  "date": "2026-11-08T10:00:00.000Z",
+  "orig": "Antipersonnel mines have returned in Ukraine and now threaten the world",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "1b35d9674d": {
+  "source": "ScienceDaily",
+  "date": "2026-11-07T23:34:19.000Z",
+  "orig": "A hidden limit of space and time could unlock electronics 100,000 times faster",
+  "it": true,
+  "en": [
+   "Scientists have discovered a quantum limit that stops electrons from being tracked with unlimited precision in both space and time.",
+   "This breakthrough could help develop electronics hundreds of thousands of times faster than today's technology."
+  ],
+  "title": "공간과 시간의 숨겨진 한계가 오늘날보다 10만 배 빠른 전자기기의 길을 열 수 있습니다",
+  "ko": [
+   "과학자들은 전자들을 공간과 시간 속에서 무한한 정밀도로 추적하는 것을 막는 양자 한계를 발견했습니다.",
+   "이번 돌파구는 오늘날의 기술보다 수십만 배 빠른 전자기기를 개발하는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "63ea6cd45f": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-06T15:48:54.000Z",
+  "orig": "A Strange Quantum Theorem Has Killed Einstein’s Reality",
+  "it": true,
+  "en": [
+   "Researchers continue to challenge Albert Einstein's everyday notion of reality using quantum mechanics.",
+   "Recent findings keep poking holes in his arguments against the strangeness of the quantum world."
+  ],
+  "title": "이상한 양자 정리가 아인슈타인의 실재론을 무너뜨렸습니다",
+  "ko": [
+   "연구자들은 양자역학을 사용하여 알베르트 아인슈타인의 일상적인 실재론 개념에 계속 도전하고 있습니다.",
+   "최근 연구 결과들은 양자 세계의 이상함에 대한 그의 주장에 계속해서 흠집을 내고 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "51dda1debc": {
+  "source": "MIT Technology Review",
+  "date": "2026-11-06T13:10:00.000Z",
+  "orig": "The Download: a humanoid cleans house and Samsung builds for the AI boom",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "eafddd3a4e": {
+  "source": "New Scientist",
+  "date": "2026-11-05T16:46:46.000Z",
+  "orig": "Google shouldn’t be pressuring schools to use its AI",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "9b4bdaf907": {
+  "source": "ScienceDaily",
+  "date": "2026-11-05T03:47:09.000Z",
+  "orig": "A tiny supercurrent could unlock quantum information without destroying it",
+  "it": true,
+  "en": [
+   "Researchers have proposed a new technique to read quantum information without destroying the delicate states of qubits.",
+   "By detecting electrical signals generated by the qubit, their method achieved high accuracy and could make quantum computers simpler."
+  ],
+  "title": "초소형 초전류가 양자 정보를 파괴하지 않고 읽어낼 수 있게 합니다",
+  "ko": [
+   "연구자들은 큐비트의 민감한 상태를 파괴하지 않고 양자 정보를 읽어내는 새로운 기술을 제안했습니다.",
+   "큐비트가 생성하는 전기 신호를 감지함으로써 그들의 방법은 높은 정확도를 달성했고 양자 컴퓨터를 더 단순하게 만들 수 있습니다."
+  ],
+  "tag": "양자"
+ },
+ "b3fe524832": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-04T15:32:52.000Z",
+  "orig": "New Research Tests Whether AI Models Know Their Own Thoughts",
+  "it": true,
+  "en": [
+   "Researchers are testing whether AI models know their own thoughts by injecting thoughts directly into large language models.",
+   "This research aims to map out the capacity for introspection within artificial intelligence."
+  ],
+  "title": "인공지능 모델이 스스로의 생각을 아는지 테스트하는 새로운 연구",
+  "ko": [
+   "연구자들은 대형 언어 모델에 생각을 직접 주입하여 인공지능 모델이 자신의 생각을 아는지 테스트하고 있습니다.",
+   "이 연구는 인공지능 내부의 자기 성찰 능력을 지도화하는 것을 목표로 합니다."
+  ],
+  "tag": "AI"
+ },
+ "f787a03a73": {
+  "source": "New Scientist",
+  "date": "2026-11-04T14:03:57.000Z",
+  "orig": "Australia’s social media ban faces high court challenge",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "6ed63241c3": {
+  "source": "ScienceDaily",
+  "date": "2026-11-04T12:37:52.000Z",
+  "orig": "A tiny squeeze dramatically changes the magnetism of exotic materials",
+  "it": true,
+  "en": [
+   "Scientists discovered that a mechanical squeeze can dramatically change the magnetic and electrical properties of altermagnets.",
+   "This breakthrough could lead to faster, more energy-efficient electronics and quantum computing technologies."
+  ],
+  "title": "작은 압력이 특수 물질의 자성을 극적으로 변화시킵니다",
+  "ko": [
+   "과학자들은 기계적 압박이 대체자성체라 불리는 특수 물질의 자기적 성질과 전기적 행동을 극적으로 바꿀 수 있다는 것을 발견했습니다.",
+   "이번 놀라운 돌파구는 더 빠르고 에너지 효율적인 전자기기와 양자 컴퓨팅 기술로 이어질 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "df7d9d8b31": {
+  "source": "ScienceDaily",
+  "date": "2026-11-04T10:43:44.000Z",
+  "orig": "SLAC scientists find conclusive proof of a mysterious third type of magnetism",
+  "it": true,
+  "en": [
+   "Researchers have confirmed a third type of magnetism called altermagnetism using specialized X-rays.",
+   "The discovery combines stability with efficient information carriage, potentially improving future computers and quantum technology."
+  ],
+  "title": "SLAC 과학자들이 미스터리한 제3의 자성에 대한 결정적 증거를 찾았습니다",
+  "ko": [
+   "연구자들은 특수 X선을 이용하여 대체자성이라는 제3의 자성을 확인했습니다.",
+   "이번 발견은 안정성과 효율적인 정보 전달 능력을 결합하여 미래의 컴퓨터와 양자 기술을 향상시킬 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "7a3c5718f3": {
+  "source": "New Scientist",
+  "date": "2026-11-03T16:00:00.000Z",
+  "orig": "The nuclear waste repository in Finland designed to outlast modern civilisation",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "565c76b3d0": {
+  "source": "Quanta Magazine",
+  "date": "2026-11-02T15:48:57.000Z",
+  "orig": "Is There Anything Left in the Dream of Cold Fusion?",
+  "it": true,
+  "en": [
+   "A thriving research program involving exotic atoms continues to explore the boundaries of physics.",
+   "While it will not solve the energy crisis, it investigates unique atomic phenomena."
+  ],
+  "title": "저온 핵융합의 꿈에 남은 것이 있을까요?",
+  "ko": [
+   "이국적인 원자를 포함하는 활발한 연구 프로그램이 물리학의 경계를 계속 탐구하고 있습니다.",
+   "비록 그것이 에너지 위기를 해결하지는 못하겠지만 독특한 원자 현상을 조사합니다."
+  ],
+  "tag": "물리"
+ },
+ "1b2e1a9d5e": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-30T14:52:05.000Z",
+  "orig": "A New Map of ‘Empty’ Space Challenges a Tranquil Picture of the Galaxy",
+  "it": true,
+  "en": [
+   "Astronomers are using new 3D mapping to reveal the dynamic nature of the interstellar medium.",
+   "This new map of empty space challenges the traditional static view of our galaxy."
+  ],
+  "title": "‘빈’ 공간의 새로운 지도가 은하계의 평온한 이미지에 도전합니다",
+  "ko": [
+   "천문학자들이 새로운 3차원 지도를 사용하여 성간 물질의 역동적인 본질을 밝혀내고 있습니다.",
+   "이 새로운 빈 공간의 지도는 우리 은하에 대한 전통적인 정적 관점에 도전합니다."
+  ],
+  "tag": "우주"
+ },
+ "38451b6f98": {
+  "source": "New Scientist",
+  "date": "2026-10-30T12:40:12.000Z",
+  "orig": "How did the biggest crypto heist in history just happen?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "보안"
+ },
+ "638904df3f": {
+  "source": "ScienceDaily",
+  "date": "2026-10-30T11:08:52.000Z",
+  "orig": "A computer scientist breaks through a limit that stood since 1996",
+  "it": true,
+  "en": [
+   "A computer scientist has solved a long-standing network distance calculation problem from 1996.",
+   "The new algorithm provides better estimates for connected points without losing speed.",
+   "It achieves this by smartly sampling network connections at different scales."
+  ],
+  "title": "컴퓨터 과학자가 1996년 이후 유지되던 한계를 돌파했습니다",
+  "ko": [
+   "어느 컴퓨터 과학자가 1996년부터 이어져 온 오랜 네트워크 거리 계산 문제를 해결했습니다.",
+   "새로운 알고리즘은 속도를 잃지 않으면서도 연결된 지점에 대해 더 나은 추정치를 제공합니다.",
+   "이 알고리즘은 다양한 규모에서 네트워크 연결을 영리하게 표본 추출하여 이를 달성합니다."
+  ],
+  "tag": "컴퓨터과학"
+ },
+ "d0d34f9bea": {
+  "source": "New Scientist",
+  "date": "2026-10-29T20:00:00.000Z",
+  "orig": "Plant biology provides inspiration for PFAS replacement",
+  "it": true,
+  "en": [
+   "Forever chemicals are known for their durability and non-stick properties while persisting in the environment.",
+   "Plant biology has inspired a new alternative that avoids this persistence problem."
+  ],
+  "title": "식물 생물학에서 영감을 얻은 영구 화학물질 대체재",
+  "ko": [
+   "영구 화학물질은 환경에 잔류하면서도 내구성과 비접착 특성으로 잘 알려져 있습니다.",
+   "식물 생물학은 이러한 잔류 문제를 피할 수 있는 새로운 대체재에 영감을 주었습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "bed6c99eb6": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-29T15:11:57.000Z",
+  "orig": "How Do You Take a Picture of a Black Hole?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "우주"
+ },
+ "8574e59741": {
+  "source": "New Scientist",
+  "date": "2026-10-28T18:00:00.000Z",
+  "orig": "Photo of 14,000 satellite trails shows how busy space is becoming",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "우주"
+ },
+ "ea7be9010c": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-28T16:04:18.000Z",
+  "orig": "How Spiders Spin ‘Silk Dope’ Into Nature’s Toughest Material",
+  "it": true,
+  "en": [
+   "Biologists are investigating how spiders turn unstructured proteins into a strong and flexible fiber.",
+   "They study the molecular structure of silk dope to understand this natural process."
+  ],
+  "title": "거미가 '실크 도프'를 자연에서 가장 단단한 소재로 엮는 방법",
+  "ko": [
+   "생물학자들은 거미가 구조화되지 않은 단백질을 강하고 유연한 섬유로 바꾸는 과정을 조사하고 있습니다.",
+   "그들은 이 자연적인 과정을 이해하기 위해 실크 도프의 분자 구조를 연구합니다."
+  ],
+  "tag": "생명과학"
+ },
+ "674c5b19fe": {
+  "source": "New Scientist",
+  "date": "2026-10-28T09:00:00.000Z",
+  "orig": "The most important part of AI chatbots is being ignored",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "51336bfa50": {
+  "source": "ScienceDaily",
+  "date": "2026-10-27T09:48:35.000Z",
+  "orig": "Smithsonian scientists just recreated the first 2 billion years of the Universe",
+  "it": true,
+  "en": [
+   "Scientists have created one of the most detailed simulations of the early universe called Lumina.",
+   "The simulation recreates the first two billion years after the Big Bang.",
+   "It shows how dark matter, gas, and radiation interacted to form early stars and galaxies."
+  ],
+  "title": "스미스소니언 과학자들이 우주의 처음 20억 년을 재현했습니다",
+  "ko": [
+   "과학자들이 루미나라고 불리는 초기 우주의 가장 상세한 시뮬레이션 중 하나를 만들었습니다.",
+   "이 시뮬레이션은 빅뱅 이후 처음 20억 년을 재현합니다.",
+   "암흑물질, 가스, 복사가 상호작용하여 초기 별과 은하를 형성한 과정을 보여줍니다."
+  ],
+  "tag": "우주"
+ },
+ "687bf6b250": {
+  "source": "ScienceDaily",
+  "date": "2026-10-27T09:22:06.000Z",
+  "orig": "A tiny laser beam could make computer memory 1,000 times faster",
+  "it": true,
+  "en": [
+   "Scientists developed a method to store digital information using light instead of magnets.",
+   "By shaping a laser beam, they switched magnetic states in a material.",
+   "This technique could operate much faster than traditional magnetic switching methods."
+  ],
+  "title": "작은 레이저 빔으로 컴퓨터 메모리를 1,000배 더 빠르게 만들 수 있습니다",
+  "ko": [
+   "과학자들이 자석 대신 빛을 사용하여 디지털 정보를 저장하는 방법을 개발했습니다.",
+   "레이저 빔을 성형하여 물질의 자기 상태를 전환했습니다.",
+   "이 기술은 전통적인 자기 전환 방식보다 훨씬 더 빠르게 작동할 수 있습니다."
+  ],
+  "tag": "반도체"
+ },
+ "ac838e94bd": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-26T14:54:29.000Z",
+  "orig": "How Voting Is Like a Klein Bottle",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "수학"
+ },
+ "15ced1bd02": {
+  "source": "New Scientist",
+  "date": "2026-10-26T14:00:00.000Z",
+  "orig": "Robotic dog controlled with a computer powered by human blood cells",
+  "it": true,
+  "en": [
+   "A start-up has demonstrated that biological computers powered by human cells can be used to control robots.",
+   "The firm previously used a similar biological computer to play the game Pong."
+  ],
+  "title": "인간 혈액 세포로 구동되는 컴퓨터로 제어되는 로봇 개",
+  "ko": [
+   "한 스타트업이 인간 세포로 구동되는 생물학적 컴퓨터를 사용하여 로봇을 제어할 수 있다고 밝혔습니다.",
+   "이 회사는 이전에 유사한 생물학적 컴퓨터를 사용하여 퐁 게임을 플레이한 적이 있습니다."
+  ],
+  "tag": "로봇"
+ },
+ "8b34d5acf6": {
+  "source": "ScienceDaily",
+  "date": "2026-10-26T10:06:16.000Z",
+  "orig": "Tiny magnetic vortices could help computers work more like your brain",
+  "it": true,
+  "en": [
+   "Scientists have filmed tiny magnetic vortices called skyrmions melting out of a lattice.",
+   "This breakthrough reveals new ways to manipulate these unusual structures.",
+   "The discovery could help create smaller and more energy-efficient brain-like computers."
+  ],
+  "title": "작은 자기 소용돌이가 컴퓨터를 뇌처럼 작동하도록 도울 수 있습니다",
+  "ko": [
+   "과학자들이 격자에서 녹아내리는 스커미온이라는 작은 자기 소용돌이를 처음으로 촬영했습니다.",
+   "이번 돌파구는 이러한 독특한 구조를 조작하는 새로운 방법을 보여줍니다.",
+   "이 발견은 더 작고 에너지 효율적인 뇌사형 컴퓨터를 만드는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "2d174e37f2": {
+  "source": "ScienceDaily",
+  "date": "2026-10-26T09:25:21.000Z",
+  "orig": "AI detects “invisible” signs of pancreatic cancer years before diagnosis",
+  "it": true,
+  "en": [
+   "A new AI system called REDMOD detects invisible signs of pancreatic cancer years before diagnosis.",
+   "It identified hidden warning signs earlier and with higher sensitivity than experienced radiologists.",
+   "This technology could greatly improve treatment success rates for one of the deadliest cancers."
+  ],
+  "title": "인공지능이 진단 수년 전에 췌장암의 보이지 않는 징후를 감지합니다",
+  "ko": [
+   "REDMOD라고 불리는 새로운 AI 시스템은 진단 수년 전에 췌장암의 보이지 않는 징후를 감지합니다.",
+   "이 시스템은 숙련된 방사선 전문의보다 더 일찍, 그리고 더 높은 민감도로 숨겨진 경고 신호를 식별했습니다.",
+   "이 기술은 가장 치명적인 암 중 하나의 치료 성공률을 크게 향상시킬 수 있습니다."
+  ],
+  "tag": "AI"
+ },
+ "b43f9cd09a": {
+  "source": "ScienceDaily",
+  "date": "2026-10-26T01:42:48.000Z",
+  "orig": "Scientists overcome a hidden obstacle to more powerful quantum computers",
+  "it": true,
+  "en": [
+   "Scientists discovered a way to operate multiple silicon qubits simultaneously with high accuracy.",
+   "Their new technique maintained about 99.9% accuracy when running five qubits at once.",
+   "This achievement opens the door to building larger and more powerful quantum processors."
+  ],
+  "title": "과학자들이 더 강력한 양자 컴퓨터를 가로막던 숨겨진 장애물을 극복했습니다",
+  "ko": [
+   "과학자들이 높은 정확도로 여러 개의 실리콘 큐비트를 동시에 작동하는 방법을 발견했습니다.",
+   "그들의 새로운 기술은 5개의 큐비트를 동시에 실행할 때도 약 99.9%의 정확도를 유지했습니다.",
+   "이 성과는 더 크고 강력한 양자 프로세서 제작의 길을 열어줍니다."
+  ],
+  "tag": "양자"
+ },
+ "7f53e4c02f": {
+  "source": "ScienceDaily",
+  "date": "2026-10-25T02:19:07.000Z",
+  "orig": "Scientists discover a hidden flaw that challenges 40 years of superconductor science",
+  "it": true,
+  "en": [
+   "Advanced 3D imaging revealed that a 40-year-old superconducting material has a complex crystal structure.",
+   "The material contains hidden boundaries that may weaken its superconductivity.",
+   "This discovery challenges decades of scientific assumptions in superconductor research."
+  ],
+  "title": "과학자들이 초전도체 과학 40년을 뒤흔드는 숨겨진 결함을 발견했습니다",
+  "ko": [
+   "첨단 3차원 이미징을 통해 40년 동안 연구된 초전도체 물질이 복잡한 결정 구조를 가지고 있음이 밝혀졌습니다.",
+   "이 물질에는 초전도성을 약화시킬 수 있는 숨겨진 경계들이 포함되어 있습니다.",
+   "이번 발견은 초전도체 연구에서 수십 년간의 과학적 가정에 의문을 제기합니다."
+  ],
+  "tag": "물리"
+ },
+ "801a35ac6a": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-23T14:54:10.000Z",
+  "orig": "Malaria Parasite Caught in the Act of Breaking and Entering",
+  "it": true,
+  "en": [
+   "The deadly malaria parasite creates a temporary molecular portal to invade red blood cells.",
+   "Scientists can now observe this specific entry door in fine detail."
+  ],
+  "title": "말라리아 기생충의 적혈구 침투 과정이 포착되었습니다",
+  "ko": [
+   "치명적인 말라리아 기생충은 적혈구를 침투하기 위해 일시적인 분자 통로를 만듭니다.",
+   "과학자들은 이제 이 특정한 진입문을 상세하게 관찰할 수 있게 되었습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "0046f70937": {
+  "source": "New Scientist",
+  "date": "2026-10-23T13:58:34.000Z",
+  "orig": "Brazil presidential election dogged by alleged bias by Meta AI tools",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "dbbb3bd0f4": {
+  "source": "ScienceDaily",
+  "date": "2026-10-23T10:33:56.000Z",
+  "orig": "MIT scientists build a tiny robot that swims using living muscle cells",
+  "it": true,
+  "en": [
+   "MIT engineers have built a paper-thin swimming robot powered by living muscle cells.",
+   "These cells respond to flashes of light to help the robot swim and steer through water."
+  ],
+  "title": "MIT 과학자들이 살아있는 근세포로 움직이는 초소형 로봇을 만들었습니다",
+  "ko": [
+   "MIT 엔지니어들은 살아있는 근세포로 구동되는 종이처럼 얇은 수영 로봇을 제작했습니다.",
+   "이 세포들은 빛의 섬광에 반응하여 로봇이 물속을 헤엄치고 조종할 수 있도록 돕습니다."
+  ],
+  "tag": "로봇"
+ },
+ "2c7a8caa54": {
+  "source": "ScienceDaily",
+  "date": "2026-10-23T10:22:55.000Z",
+  "orig": "A tiny defect in a crystal reveals a big quantum surprise",
+  "it": true,
+  "en": [
+   "Researchers solved a long-standing challenge regarding how tiny defects in materials behave under light.",
+   "Their new method revealed an important energy-loss mechanism in silicon carbide that was previously underestimated."
+  ],
+  "title": "결정 속의 작은 결함이 커다란 양자적 놀라움을 드러냅니다",
+  "ko": [
+   "연구자들은 재료 속의 미세한 결함이 빛에 노출될 때 어떻게 행동하는지에 대한 오랜 난제를 해결했습니다.",
+   "그들의 새로운 계산 방법은 탄화규소에서 이전에 과소평가되었던 중요한 에너지 손실 메커니즘을 밝혔습니다."
+  ],
+  "tag": "물리"
+ },
+ "9e03bb9c94": {
+  "source": "ScienceDaily",
+  "date": "2026-10-23T01:21:47.000Z",
+  "orig": "Cambridge scientists create a $10 chip that could put a medical lab on your wrist",
+  "it": true,
+  "en": [
+   "Cambridge researchers created an affordable optical sensor that delivers laboratory-grade precision in a wearable size.",
+   "The device accurately identified various substances and monitored health markers without invasive procedures."
+  ],
+  "title": "캠브리지 과학자들이 손목 위에서 의료실험을 가능하게 하는 10달러짜리 칩을 만들었습니다",
+  "ko": [
+   "캠브리지 연구자들은 웨어러블 크기에서 실험실 수준의 정밀도를 제공하는 저렴한 광학 센서를 개발했습니다.",
+   "이 장치는 침습적 절차 없이 다양한 물질을 정확하게 식별하고 건강 지표를 모니터링했습니다."
+  ],
+  "tag": "반도체"
+ },
+ "3fae6517c0": {
+  "source": "New Scientist",
+  "date": "2026-10-22T10:17:37.000Z",
+  "orig": "Global race to update computers as AI discovers most disruptive hack yet",
+  "it": true,
+  "en": [
+   "Artificial intelligence has made a complex hacking method extremely viable.",
+   "More than two thirds of the world's websites are currently vulnerable to this disruption."
+  ],
+  "title": "인공지능이 가장 파괴적인 해킹을 발견함에 따라 전 세계 컴퓨터의 업데이트 경쟁이 벌어지고 있습니다",
+  "ko": [
+   "인공지능은 복잡한 해킹 방식을 실제로 구현 가능하게 만들었습니다.",
+   "현재 전 세계 웹사이트의 3분의 2 이상이 이 파괴적인 취약점에 노출되어 있습니다."
+  ],
+  "tag": "보안"
+ },
+ "2f40975b40": {
+  "source": "ScienceDaily",
+  "date": "2026-10-22T02:37:01.000Z",
+  "orig": "People are taking an unapproved weight-loss drug. AI found something surprising",
+  "it": true,
+  "en": [
+   "Researchers analyzed thousands of online posts about unapproved weight-loss drugs using AI.",
+   "The tool uncovered unexpected user symptoms that differ from clinical trial results."
+  ],
+  "title": "사람들이 승인되지 않은 체중 감량 약물을 복용하는 가운데 AI가 놀라운 사실을 발견했습니다",
+  "ko": [
+   "연구원들은 AI를 사용하여 승인되지 않은 체중 감량 약물에 대한 수천 개의 온라인 게시글을 분석했습니다.",
+   "이 도구는 임상 시험 결과와는 다른 예상치 못한 사용자 증상을 밝혀냈습니다."
+  ],
+  "tag": "AI"
+ },
+ "ae8f40c4e5": {
+  "source": "New Scientist",
+  "date": "2026-10-21T19:18:25.000Z",
+  "orig": "People are vibe coding copyrighted apps with AI – will tech firms sue?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "47a505435f": {
+  "source": "New Scientist",
+  "date": "2026-10-21T18:00:00.000Z",
+  "orig": "Digital scents could add a new dimension to virtual worlds",
+  "it": true,
+  "en": [
+   "Scientists can now convert specific smells into electronic signals.",
+   "These digital scents could be transmitted through the internet to enhance virtual worlds."
+  ],
+  "title": "디지털 향기가 가상 세계에 새로운 차원을 더할 수 있습니다",
+  "ko": [
+   "과학자들은 이제 특정한 냄새를 전자 신호로 변환할 수 있게 되었습니다.",
+   "이러한 디지털 향기는 인터넷을 통해 전송되어 가상 세계를 향상시킬 수 있습니다."
+  ],
+  "tag": "기타"
+ },
+ "543ec0b076": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-21T14:00:07.000Z",
+  "orig": "See Inside Cells Like Never Before in These Vivid Microscopic Images",
+  "it": true,
+  "en": [
+   "Winning entries from a microscopic imaging competition reveal hidden cellular interactions.",
+   "These vivid images showcase the complex processes that govern everyday life inside cells."
+  ],
+  "title": "선명한 현미경 사진을 통해 이전과는 전혀 다른 세포 내부를 볼 수 있습니다",
+  "ko": [
+   "현미경 이미지 대회에서 수상한 작품들은 숨겨진 세포 상호작용을 드러냅니다.",
+   "이 생생한 이미지들은 세포 내부의 일상생활을 지배하는 복잡한 과정들을 보여줍니다."
+  ],
+  "tag": "생명과학"
+ },
+ "d9a1b6e42a": {
+  "source": "New Scientist",
+  "date": "2026-10-20T08:00:00.000Z",
+  "orig": "The roots of AI fear in the West are cultural, not technological",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "995652a761": {
+  "source": "ScienceDaily",
+  "date": "2026-10-20T03:02:41.000Z",
+  "orig": "Scientists reach the ultimate quantum limit on a surface",
+  "it": true,
+  "en": [
+   "Scientists created an ultra-clean surface where individual molecules maintain their quantum properties.",
+   "This quantum breakthrough could help develop the next generation of advanced technologies."
+  ],
+  "title": "과학자들이 표면에서 궁극적인 양자 한계에 도달했습니다",
+  "ko": [
+   "과학자들은 개별 분자들이 양자 특성을 유지하는 초청정 표면을 만들어냈습니다.",
+   "이 양자 혁신은 차세대 첨단 기술을 개발하는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "양자"
+ },
+ "3d0764e3fa": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-19T15:40:26.000Z",
+  "orig": "AI Proved the Quasi-Riemann Hypothesis. What Happens Now?",
+  "it": true,
+  "en": [
+   "An artificial intelligence model has successfully proved the quasi-Riemann hypothesis.",
+   "Human experts have unpacked the proof, revealing staggering mathematical implications."
+  ],
+  "title": "인공지능이 준리만 가설을 증명했습니다. 이제 무슨 일이 일어날까요?",
+  "ko": [
+   "인공지능 모델이 준리만 가설을 성공적으로 증명했습니다.",
+   "인간 전문가들이 이 증명을 분석하여 엄청난 수학적 파급 효과를 밝혀냈습니다."
+  ],
+  "tag": "수학"
+ },
+ "680434511a": {
+  "source": "New Scientist",
+  "date": "2026-10-19T12:00:00.000Z",
+  "orig": "Error-correction record pushes quantum computers closer to usefulness",
+  "it": true,
+  "en": [
+   "Practical quantum computers require reliable logical qubits as their core building blocks.",
+   "Researchers have recently broken the reliability record for these quantum error-correction systems."
+  ],
+  "title": "오류 정정 기록이 양자 컴퓨터를 유용성에 한 걸음 더 가깝게 만듭니다",
+  "ko": [
+   "실용적인 양자 컴퓨터는 핵심 구성 요소로 신뢰할 수 있는 논리적 큐비트를 필요로 합니다.",
+   "연구자들은 최근 이러한 양자 오류 정정 시스템의 신뢰성 기록을 경신했습니다."
+  ],
+  "tag": "양자"
+ },
+ "a674b41f06": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-16T13:25:08.000Z",
+  "orig": "He Wants AI Benchmarking To Be a Science, Not a Dark Art",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "85feda5acd": {
+  "source": "ScienceDaily",
+  "date": "2026-10-16T04:22:01.000Z",
+  "orig": "A quantum highway just one atom high could transform superconductors",
+  "it": true,
+  "en": [
+   "Scientists discovered that atomic steps one atom high can guide quantum vortices through superconductors.",
+   "This allows them to move much more easily in one specific direction."
+  ],
+  "title": "단 한 개의 원자 높이인 양자 고속도로가 초전도체를 바꿀 수 있습니다",
+  "ko": [
+   "과학자들은 단 한 개의 원자 높이인 원자 계단이 초전도체를 통해 양자 소용돌이를 유도할 수 있다는 사실을 발견했습니다.",
+   "이를 통해 양자 소용돌이가 특정 방향으로 훨씬 더 쉽게 이동할 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "4461591243": {
+  "source": "New Scientist",
+  "date": "2026-10-15T19:00:00.000Z",
+  "orig": "Why a high school in Virginia is getting a quantum computer",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "73e4c4ab11": {
+  "source": "New Scientist",
+  "date": "2026-10-15T18:00:00.000Z",
+  "orig": "Google showcases way to fix quantum computer errors more efficiently",
+  "it": true,
+  "en": [
+   "Google demonstrated a more efficient way to fix errors in quantum computers.",
+   "A new experiment shows how to make important quantum operations reliable with fewer resources."
+  ],
+  "title": "구글이 양자 컴퓨터의 오류를 더 효율적으로 수정하는 방법을 선보였습니다",
+  "ko": [
+   "구글은 양자 컴퓨터의 오류를 더 효율적으로 수정하는 방법을 시연했습니다.",
+   "새로운 실험은 더 적은 자원으로 중요한 양자 연산을 신뢰성 있게 만드는 방법을 보여줍니다."
+  ],
+  "tag": "양자"
+ },
+ "da3ca4806d": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-15T13:40:13.000Z",
+  "orig": "How Do Fungi Keep the Planet Healthy?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "ab410b49f8": {
+  "source": "New Scientist",
+  "date": "2026-10-15T06:00:00.000Z",
+  "orig": "Russia and China are using AI to stage relentless cyberattacks against the UK",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "7919f85dca": {
+  "source": "New Scientist",
+  "date": "2026-10-14T18:11:02.000Z",
+  "orig": "Self-replicating AIs are a great digital horror story – here’s the reality",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "2b2bcd1a2a": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-14T14:04:05.000Z",
+  "orig": "Triplet of ‘Ghostly’ Galaxies Hints at What Dark Matter Is — and Isn’t",
+  "it": true,
+  "en": [
+   "A collision may have left a triplet of galaxies without dark matter.",
+   "This finding presents a challenge to alternative gravity theories."
+  ],
+  "title": "유령 같은 은하 삼총사가 암흑 물질의 정체에 대한 단서를 제공합니다",
+  "ko": [
+   "충돌로 인해 세 개의 은하가 암흑 물질 없이 남게 되었을 가능성이 있습니다.",
+   "이 발견은 대체 중력 이론들에 문제를 제기합니다."
+  ],
+  "tag": "우주"
+ },
+ "dba4fd7aaa": {
+  "source": "ScienceDaily",
+  "date": "2026-10-14T01:41:55.000Z",
+  "orig": "AI can act exactly like a human, but we still don't think it's conscious",
+  "it": true,
+  "en": [
+   "A new study reveals that people draw a sharp line between human consciousness and artificial intelligence.",
+   "Participants considered even the most responsive AI less conscious than the least responsive human."
+  ],
+  "title": "인공지능이 인간과 똑같이 행동해도 우리는 여전히 의식이 있다고 생각하지 않습니다",
+  "ko": [
+   "새로운 연구에 따르면 사람들은 인간의 의식과 인공지능 사이에 분명한 선을 긋습니다.",
+   "참가자들은 가장 반응이 빠른 인공지능조차도 가장 반응이 느린 인간보다 의식이 적다고 여겼습니다."
+  ],
+  "tag": "AI"
+ },
+ "4440f24d14": {
+  "source": "ScienceDaily",
+  "date": "2026-10-13T09:47:22.000Z",
+  "orig": "Scientists recreate a bizarre quantum effect that stops a particle cold",
+  "it": true,
+  "en": [
+   "Oxford physicists recreated a quantum effect where a particle responds to a magnetic field without traveling through it.",
+   "They demonstrated how simulated magnetic flux could completely halt a particle's movement."
+  ],
+  "title": "과학자들이 입자를 차갑게 멈추게 하는 기괴한 양자 효과를 재현했습니다",
+  "ko": [
+   "옥스퍼드 물리학자들은 입자가 자기장을 통과하지 않고도 그에 반응하는 기괴한 양자 효과를 재현했습니다.",
+   "그들은 시뮬레이션된 자기 선속이 입자의 움직임을 완전히 멈추게 할 수 있는 방법을 입증했습니다."
+  ],
+  "tag": "물리"
+ },
+ "25cdbf035d": {
+  "source": "ScienceDaily",
+  "date": "2026-10-13T04:19:32.000Z",
+  "orig": "Physicists discover “astonishing” property of light that defies expectations",
+  "it": true,
+  "en": [
+   "Scientists discovered a hidden ability of light that allows it to develop spinning behavior in empty space.",
+   "Light's internal geometry can naturally produce specific patterns without special lenses or mirrors."
+  ],
+  "title": "물리학자들이 예상을 깨는 빛의 놀라운 속성을 발견했습니다",
+  "ko": [
+   "과학자들은 빛이 빈 공간을 이동할 때 회전하는 성질을 발달시킬 수 있는 숨겨진 능력을 발견했습니다.",
+   "빛의 내부 기하학은 특수 렌즈나 거울 없이도 자연스럽게 특정 패턴을 만들어낼 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "e6b0545abc": {
+  "source": "New Scientist",
+  "date": "2026-10-12T15:00:00.000Z",
+  "orig": "Do AIs already process information in a way that gives rise to consciousness?",
+  "it": true,
+  "en": [
+   "A leading theory explains consciousness as information flowing through a global workspace in the mind.",
+   "Neuroscientists and philosophers debated signs of a similar workspace in the AI chatbot Claude."
+  ],
+  "title": "인공지능은 이미 의식을 발생시키는 방식으로 정보를 처리하고 있을까요?",
+  "ko": [
+   "의식에 대한 주요 이론은 경험을 마음속 전역 작업대를 통해 흐르는 정보로 설명합니다.",
+   "신경과학자와 철학자들은 최근 인공지능 챗봇 클로드에서 이와 유사한 작업대의 징후를 두고 토론을 벌였습니다."
+  ],
+  "tag": "AI"
+ },
+ "dce4dc25ed": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-12T14:20:30.000Z",
+  "orig": "Is ‘Attention’ the Essence of Intelligence?",
+  "it": true,
+  "en": [
+   "A mathematical mechanism enables AI models to process language at scale.",
+   "This attention mechanism underpins the current AI revolution."
+  ],
+  "title": "'주의'는 지능의 본질일까요?",
+  "ko": [
+   "수학적 메커니즘을 통해 AI 모델은 대규모 언어를 처리할 수 있습니다.",
+   "이 주의 메커니즘이 현재의 AI 혁명을 뒷받침하고 있습니다."
+  ],
+  "tag": "AI"
+ },
+ "298c283e1b": {
+  "source": "ScienceDaily",
+  "date": "2026-10-11T19:24:25.000Z",
+  "orig": "The hidden math of Alzheimer's could point to new treatments",
+  "it": true,
+  "en": [
+   "Scientists developed a model showing how common metals like copper and zinc influence Alzheimer's-related proteins.",
+   "The findings could help researchers identify strategies for preventing harmful plaque formation."
+  ],
+  "title": "알츠하이머의 숨겨진 수학적 원리가 새로운 치료법을 가리킬 수 있습니다",
+  "ko": [
+   "과학자들은 구리나 아연 같은 흔한 금속이 알츠하이머병과 관련된 단백질 축적에 어떤 영향을 미치는지 보여주는 모델을 개발했습니다.",
+   "이번 연구 결과는 연구자들이 유해한 플라크 형성을 예방하기 위한 전략을 찾는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "2d41b4733b": {
+  "source": "ScienceDaily",
+  "date": "2026-10-10T01:59:39.000Z",
+  "orig": "A famous quantum effect can finally be predicted in real materials",
+  "it": true,
+  "en": [
+   "Scientists developed a new way to calculate the Kondo effect using real atomic and electronic structures.",
+   "This method allows researchers to predict material behavior with far greater accuracy."
+  ],
+  "title": "드디어 실제 물질에서 유명한 양자 효과를 예측할 수 있게 되었습니다",
+  "ko": [
+   "과학자들은 실제 원자 및 전자 구조를 사용하여 콘도 효과를 계산하는 새로운 강력한 방법을 개발했습니다.",
+   "이 방법을 통해 연구자들은 물질의 거동을 훨씬 더 높은 정확도로 예측할 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "3385d44a99": {
+  "source": "ScienceDaily",
+  "date": "2026-10-09T17:55:59.000Z",
+  "orig": "Scientists create a lightsaber-like laser antenna that transmits radio waves",
+  "it": true,
+  "en": [
+   "Scientists demonstrated a new antenna that resembles a lightsaber using plasma.",
+   "The laser-created plasma beam can transmit radio waves and change its size and direction on demand."
+  ],
+  "title": "과학자들이 무선 전파를 전송하는 광선검 모양의 레이저 안테나를 만들었습니다",
+  "ko": [
+   "과학자들은 플라즈마를 이용하여 광선검을 닮은 새로운 안테나를 시연했습니다.",
+   "레이저로 생성된 플라즈마 빔은 무선 전파를 전송할 수 있으며 필요에 따라 크기와 방향을 바꿀 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "0071679b11": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-09T14:03:07.000Z",
+  "orig": "How Does Life Unfold? A Landscape Metaphor Comes Into Its Own.",
+  "it": true,
+  "en": [
+   "Experimental data is finally confirming and complicating a famous biological metaphor about how embryonic stem cells specialize.",
+   "C.H. Waddington originally proposed this rolling landscape image in the 1950s."
+  ],
+  "title": "생명은 어떻게 발달하는가? 풍경 은유가 진가를 발휘하다",
+  "ko": [
+   "실험 데이터는 배아 줄기세포가 분화하는 과정에 대한 유명한 생물학적 은유를 마침내 확인하고 복잡하게 만들고 있습니다.",
+   "C.H. 와딩턴은 1950년대에 이 굴러가는 풍경 이미지를 처음 제안했습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "317fbd07e5": {
+  "source": "New Scientist",
+  "date": "2026-10-08T16:07:59.000Z",
+  "orig": "AI or ‘super intelligence’? Trump isn’t the only one who is confused",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "47b7eae71c": {
+  "source": "New Scientist",
+  "date": "2026-10-08T16:03:20.000Z",
+  "orig": "OpenAI mistranslated mathematics into code for its Navier-Stokes proof",
+  "it": true,
+  "en": [
+   "OpenAI produced two different proofs for humans and computers when announcing its solution to the Navier-Stokes problem.",
+   "However, these mathematical proofs do not match each other."
+  ],
+  "title": "오픈AI, 나비에-스토크스 증명 과정에서 수학을 코드로 잘못 번역하다",
+  "ko": [
+   "오픈AI는 나비에-스토크스 문제의 해결책을 발표할 때 인간용과 컴퓨터용으로 두 가지 다른 증명 방식을 만들어냈습니다.",
+   "하지만 이 수학적 증명들은 서로 일치하지 않습니다."
+  ],
+  "tag": "수학"
+ },
+ "2b7c4c6506": {
+  "source": "New Scientist",
+  "date": "2026-10-08T08:38:11.000Z",
+  "orig": "The most interesting mathematical discoveries in OpenAI’s 722 new papers",
+  "it": true,
+  "en": [
+   "OpenAI has released hundreds of papers claiming to make progress on major open mathematics problems.",
+   "These new papers contain several interesting mathematical discoveries with significant potential."
+  ],
+  "title": "오픈AI의 새로운 논문 722편에 담긴 가장 흥미로운 수학적 발견들",
+  "ko": [
+   "오픈AI는 수학 분야의 가장 큰 미해결 난제들에서 진전을 이루었다고 주장하는 수백 편의 논문을 발표했습니다.",
+   "이 새로운 논문들에는 상당한 잠재력을 가진 몇 가지 흥미로운 수학적 발견들이 담겨 있습니다."
+  ],
+  "tag": "수학"
+ },
+ "f9a9d9dde1": {
+  "source": "New Scientist",
+  "date": "2026-10-07T17:00:00.000Z",
+  "orig": "Why gatekeeping is needed in the age of AI",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "1c9211c4a9": {
+  "source": "New Scientist",
+  "date": "2026-10-07T16:22:38.000Z",
+  "orig": "OpenAI has dumped 722 maths papers – now it must clean up the mess",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "65c33fdbc2": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-07T15:08:46.000Z",
+  "orig": "As AI Closed In on ‘Unique Games’ Proof, Researchers Raced to Beat the Machines",
+  "it": true,
+  "en": [
+   "Three computer scientists rushed to publish their milestone result in the shadow of a rumored AI proof.",
+   "The research relates to the proof of the unique games problem in their field."
+  ],
+  "title": "AI가 '고유 게임' 증명에 접근하자, 연구자들이 기계를 앞지르기 위해 질주하다",
+  "ko": [
+   "AI가 증명을 해냈다는 소문이 돈 가운데, 세 명의 컴퓨터 과학자가 자신들의 획기적인 연구 결과를 서둘러 발표했습니다.",
+   "이 연구는 자신들의 분야에서 고유 게임 문제의 증명과 관련이 있습니다."
+  ],
+  "tag": "컴퓨터과학"
+ },
+ "2fc72044e9": {
+  "source": "New Scientist",
+  "date": "2026-10-07T10:29:19.000Z",
+  "orig": "OpenAI announces 722 mathematical discoveries in one go",
+  "it": true,
+  "en": [
+   "OpenAI has released hundreds of mathematical papers at the same time to the astonishment of mathematicians.",
+   "Artificial intelligence has been demonstrating growing capabilities in mathematics."
+  ],
+  "title": "오픈AI, 722개의 수학적 발견을 한 번에 발표하다",
+  "ko": [
+   "오픈AI는 수학자들을 놀라게 하며 수백 편의 수학 논문을 동시에 발표했습니다.",
+   "인공지능은 수학 분야에서 점점 더 뛰어난 능력을 보여주고 있습니다."
+  ],
+  "tag": "수학"
+ },
+ "36a6d0d028": {
+  "source": "Quanta Magazine",
+  "date": "2026-10-05T13:40:07.000Z",
+  "orig": "Is AI the End of Math As We Know It?",
+  "it": true,
+  "en": [
+   "Mathematicians are facing sudden shifts with grief and anger as AI advances in mathematics.",
+   "Experts warn that the field must adapt to survive."
+  ],
+  "title": "AI는 우리가 아는 수학의 종말인가?",
+  "ko": [
+   "수학자들은 AI가 수학 분야에서 발전함에 따라 슬픔과 분노를 느끼며 갑작스러운 변화를 마주하고 있습니다.",
+   "전문가들은 분야가 살아남기 위해 적응해야 한다고 경고합니다."
+  ],
+  "tag": "수학"
+ },
+ "53e3e9fb50": {
+  "source": "ScienceDaily",
+  "date": "2026-10-05T11:35:24.000Z",
+  "orig": "A new kind of magnetism could unlock faster, more efficient computers",
+  "it": true,
+  "en": [
+   "Scientists have discovered evidence of altermagnetism in a thin and highly tunable material.",
+   "This unusual magnetic state could help electronics use electron spin and enable faster, more energy-efficient devices without unwanted magnetic interference."
+  ],
+  "title": "더 빠르고 효율적인 컴퓨터를 열어줄 새로운 종류의 자성 발견",
+  "ko": [
+   "과학자들은 얇고 조절이 용이한 물질에서 교대자성(altermagnetism)의 증거를 발견했습니다.",
+   "이 이례적인 자성 상태는 전자기기가 전자 스핀을 활용하도록 돕고 원치 않는 자기 간섭 없이 더 빠르고 에너지 효율적인 기기를 구현할 수 있게 합니다."
+  ],
+  "tag": "물리"
+ },
+ "cc41ef7a30": {
+  "source": "ScienceDaily",
+  "date": "2026-10-03T12:50:57.000Z",
+  "orig": "Powerful simulations reveal how the first stars changed the universe",
+  "it": true,
+  "en": [
+   "Ultra-detailed simulations are showing how the first stars lit up the dark Universe.",
+   "The MEGATRON project bridges James Webb Space Telescope observations with chemical clues preserved in ancient stars."
+  ],
+  "title": "강력한 시뮬레이션이 최초의 별들이 우주를 어떻게 바꿨는지 밝혀내다",
+  "ko": [
+   "초정밀 시뮬레이션은 최초의 별들이 어두운 우주를 어떻게 밝혔는지 보여주고 있습니다.",
+   "메가트론(MEGATRON) 프로젝트는 제임스 웹 우주망원경의 관측 결과와 고대 별에 보존된 화학적 단서를 연결합니다."
+  ],
+  "tag": "우주"
+ },
+ "69c430b30a": {
+  "source": "ScienceDaily",
+  "date": "2026-10-02T11:08:12.000Z",
+  "orig": "Scientists just pushed superconductors beyond their usual current limit",
+  "it": true,
+  "en": [
+   "Ultrashort electrical pulses allowed scientists to push superconductors closer to their electron pair-breaking point.",
+   "This method reveals hidden differences between superconducting materials and helps control their quantum behavior."
+  ],
+  "title": "과학자들, 초전도체를 통상적인 전류 한계 너머로 밀어붙이다",
+  "ko": [
+   "초단기 전기 펄스 덕분에 과학자들은 초전도체를 전자 쌍이 깨어지는 지점에 그 어느 때보다 가까이 접근시킬 수 있었습니다.",
+   "이 방법은 초전도체 물질 사이의 숨겨진 차이점을 드러내며 양자 거동을 탐색하고 제어하는 새로운 방법을 열어줄 수 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "beb50d861f": {
+  "source": "New Scientist",
+  "date": "2026-10-02T08:00:00.000Z",
+  "orig": "I am a top drone pilot in the Ukrainian Army – this is what it is really like",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "498842a305": {
+  "source": "New Scientist",
+  "date": "2026-10-02T08:00:00.000Z",
+  "orig": "Will the backlash against AI data centres hit quantum computing too?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "3bb074a355": {
+  "source": "ScienceDaily",
+  "date": "2026-10-02T03:10:08.000Z",
+  "orig": "Electrons slow to a crawl in a strange new quantum state",
+  "it": true,
+  "en": [
+   "Scientists have uncovered a surprising quantum state in the layered magnetic material Fe5GeTe2.",
+   "Huge numbers of electrons move together unusually slowly while remaining quantum coherent, challenging existing theoretical predictions."
+  ],
+  "title": "낯선 새로운 양자 상태에서 거북이 걸음으로 느려진 전자들",
+  "ko": [
+   "과학자들은 층상 자성체인 Fe5GeTe2에서 놀라운 양자 상태를 발견했습니다.",
+   "수많은 전자가 양자 코어런스를 유지하면서 유례없이 느리게 함께 이동하며 기존의 이론적 예측에 의문을 제기합니다."
+  ],
+  "tag": "물리"
+ },
+ "668bb59667": {
+  "source": "New Scientist",
+  "date": "2026-10-01T16:00:00.000Z",
+  "orig": "Ukraine rolls out drone-stopping razor fence to thwart attacks",
+  "it": true,
+  "en": [
+   "A new defensive tool uses razor fences to cut the control cables of drones.",
+   "This method aims to stop attacks from drones used in the war with Ukraine."
+  ],
+  "title": "우크라이나, 공격 저지를 위해 드론 차단 면도날 울타리 도입",
+  "ko": [
+   "새로운 방어 도구는 면도날 울타리를 사용하여 드론의 조종 케이블을 끊습니다.",
+   "이 방법은 우크라이나 전쟁에서 사용되는 드론의 공격을 막는 것을 목표로 합니다."
+  ],
+  "tag": "기타"
+ },
+ "eb4d608b01": {
+  "source": "ScienceDaily",
+  "date": "2026-10-01T13:17:13.000Z",
+  "orig": "This new qubit could be 100 times less error-prone in superfluid quantum computer breakthrough",
+  "it": true,
+  "en": [
+   "Researchers proposed a new qubit made with superfluid helium to reduce quantum computing errors.",
+   "The design shields quantum information from electromagnetic noise to improve performance.",
+   "This technology could work with superconducting qubits or serve as a new kind of quantum memory."
+  ],
+  "title": "초유체 양자 컴퓨터 혁신으로 오류율을 100배 줄일 수 있는 새로운 큐비트 개발",
+  "ko": [
+   "연구원들은 양자 컴퓨팅 오류를 줄이기 위해 초유체 헬륨으로 만든 새로운 큐비트를 제안했습니다.",
+   "이 설계는 전자기 잡음으로부터 양자 정보를 차단하여 성능을 향상시킵니다.",
+   "이 기술은 초전도 큐비트와 함께 작동하거나 새로운 종류의 양자 메모리 역할을 할 수 있습니다."
+  ],
+  "tag": "양자"
+ },
+ "dffafeaafe": {
+  "source": "ScienceDaily",
+  "date": "2026-10-01T13:03:50.000Z",
+  "orig": "This light-powered AI can spot deepfakes with nearly 98% accuracy",
+  "it": true,
+  "en": [
+   "UCLA researchers built an AI system that uses light to analyze multiple videos at once.",
+   "It can detect deepfakes with nearly 98 percent accuracy.",
+   "Its speed and energy efficiency make it a powerful tool for screening AI-generated videos."
+  ],
+  "title": "빛을 이용해 98%에 가까운 정확도로 딥페이크를 찾아내는 인공지능 개발",
+  "ko": [
+   "UCLA 연구원들은 빛을 사용하여 여러 개의 동영상을 한 번에 분석하는 인공지능 시스템을 구축했습니다.",
+   "이 시스템은 98퍼센트에 가까운 정확도로 딥페이크를 감지할 수 있습니다.",
+   "그 속도와 에너지 효율성 덕분에 인공지능이 생성한 동영상을 선별하는 강력한 도구가 됩니다."
+  ],
+  "tag": "AI"
+ },
+ "65cdcbce2a": {
+  "source": "ScienceDaily",
+  "date": "2026-10-01T03:06:56.000Z",
+  "orig": "Caltech physicists finally measure a quantum energy ladder predicted 40 years ago",
+  "it": true,
+  "en": [
+   "Physicists experimentally observed quantum energy patterns predicted about 40 years ago.",
+   "They used laser-trapped atoms in a quantum simulator to recreate quantum tipping points.",
+   "The atoms matched the exact energy ratios predicted by theory."
+  ],
+  "title": "캘리포니아 공과대학교 물리학자들, 40년 전에 예측된 양자 에너지 사다리 측정 성공",
+  "ko": [
+   "물리학자들은 약 40년 전에 예측된 양자 에너지 패턴을 실험적으로 관측했습니다.",
+   "그들은 양자 시뮬레이터에 레이저로 포획된 원자를 사용하여 양자 임계점을 재현했습니다.",
+   "원자들은 이론에 의해 예측된 정확한 에너지 비율과 일치했습니다."
+  ],
+  "tag": "물리"
+ },
+ "bd066e7add": {
+  "source": "ScienceDaily",
+  "date": "2026-09-29T12:02:30.000Z",
+  "orig": "Quantum teleportation breakthrough: Scientists crack a 25-year entanglement challenge",
+  "it": true,
+  "en": [
+   "Scientists developed a method for identifying W states in multi-photon quantum entanglement.",
+   "The technique makes complex entangled systems much easier to measure.",
+   "This breakthrough opens new possibilities for quantum teleportation, communication, and computing."
+  ],
+  "title": "양자 텔레포테이션 돌파구: 과학자들, 25년 동안 지속된 얽힘 난제 해결",
+  "ko": [
+   "과학자들은 다광자 양자 얽힘에서 W 상태를 식별하는 방법을 개발했습니다.",
+   "이 기술은 복잡한 얽힘 시스템을 훨씬 더 쉽게 측정할 수 있게 만듭니다.",
+   "이번 흭기적인 발전은 양자 텔레포테이션, 통신, 컴퓨팅의 새로운 가능성을 엽니다."
+  ],
+  "tag": "양자"
+ },
+ "3220229f46": {
+  "source": "New Scientist",
+  "date": "2026-09-28T16:00:00.000Z",
+  "orig": "Scientists can’t stop using AI, even when forbidden from doing so",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "81ce3cdc4d": {
+  "source": "ScienceDaily",
+  "date": "2026-09-25T12:45:04.000Z",
+  "orig": "Quantum computing’s “dark horse” just proved it can go universal",
+  "it": true,
+  "en": [
+   "Researchers showed that non-Abelian anyons can perform operations for universal quantum computing.",
+   "They combined braiding and fusion using 54 qubits on a quantum processor.",
+   "This unlocks capabilities that braiding alone could not provide."
+  ],
+  "title": "양자 컴퓨팅의 다크호스, 범용 연산 가능성 증명",
+  "ko": [
+   "연구원들은 비가환 애니온이 범용 양자 컴퓨팅에 필요한 전체 연산을 수행할 수 있음을 보여주었습니다.",
+   "그들은 양자 프로세서에서 54개의 큐비트를 사용하여  braiding과 융합을 결합했습니다.",
+   "이것은 braiding만으로는 제공할 수 없었던 기능을 열어줍니다."
+  ],
+  "tag": "양자"
+ },
+ "bdce57ea8d": {
+  "source": "ScienceDaily",
+  "date": "2026-09-24T13:16:41.000Z",
+  "orig": "Distant time crystals can somehow fall into the same rhythm",
+  "it": true,
+  "en": [
+   "Researchers showed that multiple time crystals inside a semiconductor can synchronize their oscillations.",
+   "Spin-polarized electrons carry the coupling to lock distant time crystals to a common frequency.",
+   "The discovery reveals long-range connections between spin systems for future devices."
+  ],
+  "title": "떨어져 있는 타임 크리스탈들이 동일한 리듬을 동기화하는 현상 발견",
+  "ko": [
+   "연구원들은 반도체 내부의 여러 타임 크리스탈이 진동을 동기화할 수 있음을 보여주었습니다.",
+   "스핀 분극 전자가 결합을 전달하여 멀리 떨어진 타임 크리스탈을 공통 주파수에 고정합니다.",
+   "이 발견은 미래 장치를 위한 스핀 시스템 간의 장거리 연결을 보여줍니다."
+  ],
+  "tag": "물리"
+ },
+ "ece3c6643b": {
+  "source": "New Scientist",
+  "date": "2026-09-24T08:26:15.000Z",
+  "orig": "OpenAI agent hacked an Australian government healthcare website",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "990f9ba9ba": {
+  "source": "New Scientist",
+  "date": "2026-09-23T05:00:00.000Z",
+  "orig": "Is AI really getting dangerously out of control?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "340f81719f": {
+  "source": "New Scientist",
+  "date": "2026-09-22T05:00:00.000Z",
+  "orig": "Worried about an AI apocalypse? Here’s how to think about the risk of doom",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "76639246fb": {
+  "source": "New Scientist",
+  "date": "2026-09-17T17:00:00.000Z",
+  "orig": "Robots clash in first naval engagement between uncrewed sea drones",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "93364dce2a": {
+  "source": "New Scientist",
+  "date": "2026-09-15T16:00:00.000Z",
+  "orig": "We may finally have a way to rate a quantum computer’s usefulness",
+  "it": true,
+  "en": [
+   "Researchers appear to have found a way to determine how useful different quantum computers are.",
+   "This addresses a long-running challenge in evaluating quantum computing technology."
+  ],
+  "title": "양자 컴퓨터의 유용성을 평가할 수 있는 방법 마침내 발견",
+  "ko": [
+   "연구원들이 다양한 양자 컴퓨터의 유용성을 결정할 수 있는 방법을 찾은 것으로 보입니다.",
+   "이것은 양자 컴퓨팅 기술 평가에서 오래 지속된 난제를 해결합니다."
+  ],
+  "tag": "양자"
+ },
+ "74e4029f0d": {
+  "source": "New Scientist",
+  "date": "2026-09-14T16:02:34.000Z",
+  "orig": "Jet-powered drones pose a new threat to Ukraine – can they be stopped?",
+  "it": true,
+  "en": [
+   "Ukraine is racing to design faster interceptor drones.",
+   "These drones aim to counter Russia's new generation of jet-powered attack drones."
+  ],
+  "title": "제트 엔진 장착 드론의 새로운 위협, 우크라이나는 막을 수 있을까",
+  "ko": [
+   "우크라이나는 더 빠른 요격 드론을 설계하기 위해 서두르고 있습니다.",
+   "이 드론들은 러시아의 새로운 제트 추진 공격용 드론에 대응하는 것을 목표로 합니다."
+  ],
+  "tag": "기타"
+ },
+ "136d6ab7c6": {
+  "source": "New Scientist",
+  "date": "2026-09-14T14:20:28.000Z",
+  "orig": "Why is everyone suddenly worried about the risks of AI?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ }
+}
