@@ -2,7 +2,7 @@
 title: 글 제목을 여기에
 date: 2026-12-02
 summary: 목록과 검색 결과에 보일 한두 문장 요약
-tags: 파이썬, 공부법
+tags: Rust
 ---
 
 파일 이름이 글 주소가 됩니다. 예) posts/python-start.md → codeduo.kr/blog/python-start/

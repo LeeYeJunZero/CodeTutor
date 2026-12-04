@@ -16,12 +16,17 @@
   tabs.forEach((b) => b.addEventListener('click', () => { showTab(b.dataset.filter); history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : '#' + b.dataset.filter); }));
   if (tabs.length && /^#(it|blog|notice)$/.test(location.hash)) showTab(location.hash.slice(1));
 
-  // IT 뉴스 언론사 하위 탭
-  const ob = document.querySelectorAll('[data-outlet-filter]');
-  ob.forEach((b) => b.addEventListener('click', () => {
-    const k = b.dataset.outletFilter;
-    ob.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    document.querySelectorAll('[data-outlet]').forEach((g) => { g.hidden = k !== 'all' && g.dataset.outlet !== k; });
+  // 뉴스 매체·블로그 하위 탭 (같은 묶음 안에서만 전환)
+  document.querySelectorAll('[data-outlet-filter]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.outletFilter, box = b.closest('[data-group]');
+    box.querySelectorAll('[data-outlet-filter]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    box.querySelectorAll('[data-outlet]').forEach((g) => { g.hidden = k !== 'all' && g.dataset.outlet !== k; });
+  }));
+  // 번역 버튼: 페이지에 저장된 한국어 ↔ 영어 전환 (API 호출 없음)
+  document.querySelectorAll('[data-tr]').forEach((b) => b.addEventListener('click', () => {
+    const [en, ko] = ['en', 'ko'].map((l) => b.closest('article').querySelector(`[lang=${l}]`));
+    ko.hidden = !ko.hidden; en.hidden = !ko.hidden;
+    b.textContent = ko.hidden ? '번역' : '원문';
   }));
 
   const dlg = document.getElementById('lead');

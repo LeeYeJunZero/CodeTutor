@@ -1,5 +1,5 @@
-// node fetch-news.mjs → data/it-news.json (국내 IT 뉴스 RSS 최신 기사: 제목·출처·시간·링크만, 본문은 저장 안 함)
-// GitHub Actions 가 3시간마다 실행 후 build.mjs 로 뉴스 페이지를 다시 만듦. 피드 하나가 실패해도 나머지로 진행
+// node fetch-news.mjs → data/it-news.json (과학·기술 매체 RSS 의 실제 기사 제목·도입부, 본문은 안 가져옴)
+// GitHub Actions 가 매일 실행 후 summarize.mjs 로 번역, build.mjs 로 뉴스 페이지를 다시 만듦. 피드 하나가 실패해도 나머지로 진행
 import fs from 'node:fs';
 import assert from 'node:assert';
 import { createHash } from 'node:crypto';
@@ -11,7 +11,7 @@ const FEEDS = [
   ['MIT Technology Review', 'https://www.technologyreview.com/feed/'],
   ['ScienceDaily', 'https://www.sciencedaily.com/rss/computers_math.xml']
 ];
-const KEEP = 75, PER_FEED = 15, OUT = 'data/it-news.json'; // it-news.json 은 언론사 설명문이 들어 있어 저장소에 올리지 않음(.gitignore), 요약 재료로만 씀
+const PER_FEED = 30, OUT = 'data/it-news.json'; // it-news.json 은 언론사 설명문이 들어 있어 저장소에 올리지 않음(.gitignore), 요약 재료로만 씀
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const text = (s) => String(s ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '')
@@ -22,7 +22,7 @@ export function parse(xml, source) {
   return [...xml.matchAll(/<item[\s>][\s\S]*?<\/item>/gi)].map(([it]) => {
     const d = new Date(text(tag(it, 'pubDate') || tag(it, 'dc:date')));
     const link = text(tag(it, 'link'));
-    return { id: createHash('md5').update(link).digest('hex').slice(0, 10), source, title: text(tag(it, 'title')), link, date: isNaN(d) ? '' : d.toISOString(), desc: text(tag(it, 'description')).replace(/^[[^]]+]s*/, '').slice(0, 600) };
+    return { id: createHash('md5').update(link).digest('hex').slice(0, 10), source, title: text(tag(it, 'title')), link, date: isNaN(d) ? '' : d.toISOString(), desc: text(tag(it, 'description')).slice(0, 600) };
   }).filter((x) => x.title && /^https?:\/\//.test(x.link));
 }
 assert.deepEqual(parse('<item><title><![CDATA[AI &amp; 코딩]]></title><link>https://a.kr/1</link><pubDate>Wed, 02 Dec 2026 05:00:00 GMT</pubDate></item><item><title>링크없음</title></item>', 'X'),
@@ -32,15 +32,17 @@ if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop(
   const all = [];
   for (const [name, url] of FEEDS) {
     try {
-      const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (news reader)' }, signal: AbortSignal.timeout(15000) });
-      const items = parse(await r.text(), name).slice(0, PER_FEED);
-      console.log(name, items.length);
-      all.push(...items);
+      const items = new Map(); // 홍보 기사를 걸러도 10개가 남게 지난 쪽까지 봄
+      for (let p = 1; p <= 3 && items.size < PER_FEED; p++) {
+        const r = await fetch(url + (p > 1 ? '?paged=' + p : ''), { headers: { 'User-Agent': 'Mozilla/5.0 (news reader)' }, signal: AbortSignal.timeout(15000) });
+        for (const x of parse(await r.text(), name)) items.set(x.id, x);
+      }
+      console.log(name, items.size);
+      all.push(...[...items.values()].slice(0, PER_FEED));
     } catch (e) { console.warn(name, '실패:', e.message); }
   }
   if (!all.length) { console.warn('전부 실패 → 기존 목록 유지'); process.exit(0); }
-  const seen = new Set();
-  const list = all.filter((x) => !seen.has(x.link) && seen.add(x.link)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, KEEP);
+  const list = all.sort((a, b) => b.date.localeCompare(a.date));
   fs.writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), items: list }, null, 1));
   console.log(`${list.length}건 저장`);
 }
