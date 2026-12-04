@@ -18,6 +18,7 @@ const KW = {
   py: 'def|return|for|in|if|else|elif|while|import|as|from|print|True|False|None|and|or|not|class',
   c: 'int|void|return|for|if|else|while|char|bool|true|false|const|let|new|public|static|class|String|auto|include',
   rust: 'fn|let|mut|pub|struct|enum|impl|match|if|else|while|for|in|loop|return|use|mod|self|Self|move|async|await|const|static|type|as|ref|true|false|Some|None|Ok|Err',
+  go: 'package|import|func|return|var|const|type|struct|interface|map|chan|go|defer|select|case|default|range|for|if|else|switch|break|continue|string|int|error|true|false|nil',
   block: '만약|라면|무한|반복하기|클릭했을'
 };
 function hl(code, lang) {
@@ -326,7 +327,7 @@ ${OUTLETS.map((o) => { const list = IT_ITEMS.filter((x) => x.source === o).slice
 
 // 블로그: posts/글주소.md (앞에 _ 붙은 파일은 초안·템플릿이라 건너뜀). 머리말 title·date·summary·tags
 // ```rust src/main.rs 처럼 언어 뒤에 파일 이름을 적으면 창 제목이 됨
-const codeBlock = (c, info) => { const [lang, ...name] = info.split(' '); return term(esc(name.join(' ') || lang || 'code'), `<pre>${hl(c, { rust: 'rust', py: 'py', python: 'py', toml: 'py', powershell: 'py' }[lang] || 'c')}</pre>`, 'post-code'); };
+const codeBlock = (c, info) => { const [lang, ...name] = info.split(' '); return term(esc(name.join(' ') || lang || 'code'), `<pre>${hl(c, { rust: 'rust', go: 'go', py: 'py', python: 'py', toml: 'py', powershell: 'py' }[lang] || 'c')}</pre>`, 'post-code'); };
 const POSTS = (fs.existsSync('posts') ? fs.readdirSync('posts') : []).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
   const { meta, body } = frontMatter(fs.readFileSync('posts/' + f, 'utf8'));
   const slug = f.slice(0, -3);

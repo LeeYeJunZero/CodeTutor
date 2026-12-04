@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>Go 첫걸음, 단어 세기에서 JSON API와 고루틴까지 | 코드듀오 블로그</title>
+<meta name="description" content="짧은 프로그램 세 개로 Go를 시작합니다. 단어를 세고, 내 컴퓨터에 API 서버를 열고, 기다리다 지치면 멈추는 고루틴까지 만들어 봅니다.">
+<meta name="keywords" content="Go,코딩 블로그,코드듀오">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=d394646a">
+<link rel="canonical" href="https://codeduo.kr/blog/go-01-first-steps/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="코드듀오">
+<meta property="og:title" content="Go 첫걸음, 단어 세기에서 JSON API와 고루틴까지">
+<meta property="og:description" content="녹화 강의 아닌 1:1 실시간 화상 코딩 과외. 화면 공유·공동 코드 에디터로 같이 짜는 수업, 30분 무료수업">
+<meta property="og:url" content="https://codeduo.kr/blog/go-01-first-steps/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"코드듀오","url":"https://codeduo.kr/","telephone":"+82-10-2224-4713","description":"1:1 실시간 화상 코딩 과외. 블록 코딩·파이썬·C언어·자바·웹·알고리즘·정보 내신·AI 데이터. 30분 무료수업.","areaServed":"KR","knowsAbout":["블록 코딩","파이썬","C언어","자바","웹 개발","알고리즘","정보 내신","AI·데이터","성인·포트폴리오"]},{"@type":"BlogPosting","headline":"Go 첫걸음, 단어 세기에서 JSON API와 고루틴까지","datePublished":"2026-12-04","description":"짧은 프로그램 세 개로 Go를 시작합니다. 단어를 세고, 내 컴퓨터에 API 서버를 열고, 기다리다 지치면 멈추는 고루틴까지 만들어 봅니다.","author":{"@type":"Organization","name":"코드듀오"}}]}</script>
+</head>
+<body data-preset="" data-school="">
+<header><div class="wrap">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b><small>1:1 live coding class</small></span></a>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="./#how">./수업방식</a><a href="./#tracks">./과목</a><a href="./#schools">./학교·학사일정</a><a href="./#faq">./FAQ</a><a href="news/">./뉴스</a></nav>
+  <div class="head-cta">
+    <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a>
+    <button class="btn btn-pri" type="button" data-open>무료 상담</button>
+    <a class="nav-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i><span>카톡 상담</span></a>
+  </div>
+</div></header>
+
+<main>
+<section class="doc post-head grid-bg"><div class="wrap"><nav class="crumbs" aria-label="현재 위치"><a href="./">코드듀오</a> / <a href="news/">뉴스</a> / 블로그</nav><h1>Go 첫걸음, 단어 세기에서 JSON API와 고루틴까지</h1><div class="news-meta"><time datetime="2026-12-04">2026.12.04</time><span class="news-tag">#Go</span></div></div></section>
+<section class="doc"><div class="wrap"><article class="post"><p><img src="posts/go/go-landing.png" alt="Go 기초부터 동시성까지" loading="lazy"></p>
+<p>Go는 정적 타입을 쓰는 컴파일 언어입니다. 이 글에서는 프로그램 세 개를 차례로 만듭니다.</p>
+<ol><li>단어 개수를 세는 터미널 프로그램</li><li>JSON으로 답하는 API 서버</li><li>제한 시간이 지나면 멈추는 고루틴</li></ol>
+<p>예제마다 폴더를 따로 만들고 코드를 <code>main.go</code>로 저장하세요. 그 폴더에서 <code>go run main.go</code>를 입력하면 실행됩니다.</p>
+<h2>준비하기</h2>
+<p>Go 공식 사이트(<code>go.dev/doc/install</code>)에서 설치한 뒤, 터미널을 새로 열고 <code>go version</code>을 입력합니다. 버전이 나오면 준비가 끝났습니다.</p>
+<p>프로젝트로 관리하고 싶다면 폴더에서 아래 명령을 한 번 실행하세요. <code>go.mod</code> 파일이 생기고, 그다음부터는 <code>go run .</code>으로도 실행할 수 있습니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>powershell</span></div><div class="term-body"><pre>go mod init example.com/wordcount</pre></div></div>
+<h2>1. 기초: 슬라이스와 map으로 단어 세기</h2>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>main.go</span></div><div class="term-body"><pre><span class="k">package</span> main
+
+<span class="k">import</span> <span class="s">&quot;fmt&quot;</span>
+
+<span class="k">func</span> <span class="f">countWords</span>(words []<span class="k">string</span>) <span class="k">map</span>[<span class="k">string</span>]<span class="k">int</span> {
+    counts := <span class="f">make</span>(<span class="k">map</span>[<span class="k">string</span>]<span class="k">int</span>)
+    <span class="k">for</span> _, word := <span class="k">range</span> words {
+        counts[word]++
+    }
+    <span class="k">return</span> counts
+}
+
+<span class="k">func</span> <span class="f">main</span>() {
+    words := []<span class="k">string</span>{<span class="s">&quot;go&quot;</span>, <span class="s">&quot;api&quot;</span>, <span class="s">&quot;go&quot;</span>}
+    counts := <span class="f">countWords</span>(words)
+    fmt.<span class="f">Println</span>(counts[<span class="s">&quot;go&quot;</span>], counts[<span class="s">&quot;api&quot;</span>])
+}</pre></div></div>
+<p><code>go</code>가 두 번, <code>api</code>가 한 번 나오므로 <code>2 1</code>이 출력됩니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>powershell</span></div><div class="term-body"><pre><span class="c"># PowerShell · 단어 수 확인</span>
+go run main.go
+<span class="n">2</span> <span class="n">1</span>
+
+<span class="c"># words에 &quot;api&quot;를 한 번 더 넣고 다시 실행</span>
+go run main.go
+<span class="n">2</span> <span class="n">2</span></pre></div></div>
+<ul><li><code>[]string</code>은 문자열을 담는 <strong>슬라이스</strong>입니다.</li><li><code>range</code>는 순서 번호와 값을 함께 줍니다. 번호는 쓰지 않으므로 <code>_</code>로 받아 버립니다.</li><li>map에 없는 키를 읽으면 그 타입의 <strong>제로값</strong>이 나옵니다. 정수는 0이라서, 처음 나온 단어도 바로 <code>counts[word]++</code>로 셀 수 있습니다.</li></ul>
+<p>0이 &quot;없다&quot;는 뜻인지 &quot;0개&quot;라는 뜻인지 구분해야 할 때는 <code>count, ok := counts[&quot;go&quot;]</code>처럼 두 값을 받습니다. 키가 있으면 <code>ok</code>가 <code>true</code>입니다. map을 순회하는 순서는 정해져 있지 않다는 점도 기억하세요.</p>
+<blockquote><p>연습: words에 &quot;api&quot;를 한 번 더 넣으면 출력이 어떻게 바뀔까요?</p></blockquote>
+<h2>2. 입문: JSON API 만들기</h2>
+<p><img src="posts/go/go-json-api-flow.png" alt="GET 요청이 Go 서버를 거쳐 JSON 응답이 되는 과정" loading="lazy"></p>
+<p>이번에는 서버입니다. <code>/health</code>로 요청이 오면 &quot;정상&quot;이라고 답합니다. 외부 라이브러리 없이 Go에 들어 있는 기능만 씁니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>main.go</span></div><div class="term-body"><pre><span class="k">package</span> main
+
+<span class="k">import</span> (
+    <span class="s">&quot;encoding/json&quot;</span>
+    <span class="s">&quot;log&quot;</span>
+    <span class="s">&quot;net/http&quot;</span>
+    <span class="s">&quot;time&quot;</span>
+)
+
+<span class="k">type</span> health <span class="k">struct</span> {
+    Status <span class="k">string</span> `json:<span class="s">&quot;status&quot;</span>`
+}
+
+<span class="k">func</span> <span class="f">main</span>() {
+    mux := http.<span class="f">NewServeMux</span>()
+    mux.<span class="f">HandleFunc</span>(<span class="s">&quot;/health&quot;</span>, <span class="k">func</span>(w http.ResponseWriter, r *http.Request) {
+        <span class="k">if</span> r.Method != http.MethodGet {
+            w.<span class="f">Header</span>().<span class="f">Set</span>(<span class="s">&quot;Allow&quot;</span>, http.MethodGet)
+            http.<span class="f">Error</span>(w, <span class="s">&quot;method not allowed&quot;</span>, http.StatusMethodNotAllowed)
+            <span class="k">return</span>
+        }
+        w.<span class="f">Header</span>().<span class="f">Set</span>(<span class="s">&quot;Content-Type&quot;</span>, <span class="s">&quot;application/json&quot;</span>)
+        <span class="k">if</span> err := json.<span class="f">NewEncoder</span>(w).<span class="f">Encode</span>(health{Status: <span class="s">&quot;ok&quot;</span>}); err != <span class="k">nil</span> {
+            log.<span class="f">Printf</span>(<span class="s">&quot;write response: %v&quot;</span>, err)
+        }
+    })
+    server := &amp;http.Server{
+        Addr:              <span class="s">&quot;127.0.0.1:8080&quot;</span>,
+        Handler:           mux,
+        ReadHeaderTimeout: <span class="n">5</span> * time.Second,
+    }
+    log.<span class="f">Fatal</span>(server.<span class="f">ListenAndServe</span>())
+}</pre></div></div>
+<p><code>struct</code>로 응답의 모양을 정하면 <code>encoding/json</code>이 JSON으로 바꿔 줍니다. 필드 옆의 <code>json:&quot;status&quot;</code>는 응답에 쓸 이름입니다. 주소가 <code>127.0.0.1</code>이라서 내 컴퓨터에서만 접속할 수 있습니다.</p>
+<p>서버를 켜 둔 채 터미널을 하나 더 열어 요청을 보냅니다. 브라우저에서 <code>http://127.0.0.1:8080/health</code>를 열어도 됩니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>powershell</span></div><div class="term-body"><pre><span class="c"># PowerShell 1 · 서버 켜기</span>
+go run main.go
+
+<span class="c"># PowerShell 2 · GET 요청 (응답 일부)</span>
+curl.exe -i http://<span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">8080</span>/health
+HTTP/<span class="n">1</span>.<span class="n">1</span> <span class="n">200</span> OK
+Content-Type: application/json
+{<span class="s">&quot;status&quot;</span>:<span class="s">&quot;ok&quot;</span>}
+
+<span class="c"># 같은 주소에 POST 요청 (응답 일부)</span>
+curl.exe -i -X POST http://<span class="n">127</span>.<span class="n">0</span>.<span class="n">0</span>.<span class="n">1</span>:<span class="n">8080</span>/health
+HTTP/<span class="n">1</span>.<span class="n">1</span> <span class="n">405</span> Method Not Allowed
+Allow: GET</pre></div></div>
+<p>GET에는 200과 JSON이, POST에는 405가 돌아옵니다. 405는 &quot;주소는 맞지만 그 방식으로는 요청할 수 없다&quot;는 뜻입니다.</p>
+<p>응답을 쓰는 <code>w</code>는 <code>http.ResponseWriter</code> 인터페이스입니다. 그래서 테스트할 때는 <code>httptest.NewRecorder()</code>를 대신 넣어, 실제 포트를 열지 않고도 응답을 검사할 수 있습니다.</p>
+<blockquote><p>연습: GET은 200, POST는 405가 나오는지 net/http/httptest로 검사해 보세요.</p></blockquote>
+<h2>3. 심화: 멈출 줄 아는 고루틴</h2>
+<p>고루틴은 다른 코드와 동시에 진행되는 작업입니다. 만들기는 쉽지만 <strong>언제 끝나는지</strong> 정하지 않으면 문제가 됩니다. 결과를 받을 쪽이 먼저 떠나면, 고루틴은 결과를 건네려고 계속 기다립니다.</p>
+<ul><li><strong>고루틴</strong>: 일을 합니다.</li><li><strong>채널</strong>: 결과를 전달합니다.</li><li><strong>context</strong>: 취소와 시간 초과를 알립니다.</li></ul>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>main.go</span></div><div class="term-body"><pre><span class="k">package</span> main
+
+<span class="k">import</span> (
+    <span class="s">&quot;context&quot;</span>
+    <span class="s">&quot;fmt&quot;</span>
+    <span class="s">&quot;time&quot;</span>
+)
+
+<span class="k">func</span> <span class="f">square</span>(ctx context.Context, n <span class="k">int</span>, delay time.Duration) &lt;-<span class="k">chan</span> <span class="k">int</span> {
+    result := <span class="f">make</span>(<span class="k">chan</span> <span class="k">int</span>)
+    <span class="k">go</span> <span class="k">func</span>() {
+        <span class="k">defer</span> <span class="f">close</span>(result)
+        timer := time.<span class="f">NewTimer</span>(delay)
+        <span class="k">defer</span> timer.<span class="f">Stop</span>()
+
+        <span class="k">select</span> {
+        <span class="k">case</span> &lt;-ctx.<span class="f">Done</span>():
+            <span class="k">return</span>
+        <span class="k">case</span> &lt;-timer.C:
+        }
+
+        <span class="k">select</span> {
+        <span class="k">case</span> &lt;-ctx.<span class="f">Done</span>():
+        <span class="k">case</span> result &lt;- n * n:
+        }
+    }()
+    <span class="k">return</span> result
+}
+
+<span class="k">func</span> <span class="f">main</span>() {
+    ctx, cancel := context.<span class="f">WithTimeout</span>(context.<span class="f">Background</span>(), <span class="n">100</span>*time.Millisecond)
+    <span class="k">defer</span> <span class="f">cancel</span>()
+
+    result := <span class="f">square</span>(ctx, <span class="n">7</span>, <span class="n">500</span>*time.Millisecond)
+    <span class="k">select</span> {
+    <span class="k">case</span> n, ok := &lt;-result:
+        <span class="k">if</span> ok {
+            fmt.<span class="f">Println</span>(n)
+        } <span class="k">else</span> {
+            fmt.<span class="f">Println</span>(ctx.<span class="f">Err</span>())
+        }
+    <span class="k">case</span> &lt;-ctx.<span class="f">Done</span>():
+        fmt.<span class="f">Println</span>(ctx.<span class="f">Err</span>())
+    }
+}</pre></div></div>
+<p>작업은 500ms가 걸리는데 기다리는 시간은 100ms입니다. 그래서 시간 초과가 먼저 옵니다. 기한을 2초로 늘리면 7의 제곱인 49가 나옵니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>powershell</span></div><div class="term-body"><pre><span class="c"># 기본 기한 100ms · 작업은 500ms 뒤 완료</span>
+go run main.go
+context deadline exceeded
+
+<span class="c"># WithTimeout의 두 번째 인수를 2*time.Second로 변경</span>
+go run main.go
+<span class="n">49</span></pre></div></div>
+<p><code>square</code> 안에 <code>select</code>가 두 번 나오는 이유가 있습니다. 첫 번째는 <strong>일하는 동안</strong>, 두 번째는 <strong>결과를 건네는 동안</strong> 취소를 확인합니다. 어느 쪽에서 취소돼도 고루틴이 남지 않습니다.</p>
+<p>채널은 보내는 쪽이 닫습니다. 닫힌 채널에서 값을 받으면 제로값과 <code>false</code>가 오기 때문에 <code>ok</code>를 확인해야 합니다.</p>
+<p>실제 작업이 HTTP 요청이라면 타이머 대신 <code>http.NewRequestWithContext</code>에 같은 context를 넘기세요. 취소가 요청까지 전달됩니다.</p>
+<h2>더 해 보기</h2>
+<ul><li>작업이 많아지면 동시에 일하는 고루틴 수를 제한합니다.</li><li>여러 고루틴이 map 하나를 고쳐야 한다면, 한 고루틴만 다루게 하거나 뮤텍스로 보호합니다.</li><li><code>go test ./...</code>로 테스트하고, 지원되는 환경에서는 <code>go test -race ./...</code>로 데이터 레이스도 검사합니다. 테스트가 실제로 실행한 코드만 검사한다는 점에 주의하세요.</li></ul>
+<p><img src="posts/go/go-thumbnail.png" alt="Go 개발 블로그" loading="lazy"></p></article><p class="post-back"><a href="news/#blog">← 블로그 목록</a></p></div></section>
+<section class="final"><div class="wrap"><div class="grid-bg"><h2>30분 무료수업 받아보세요</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a></div></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b></span></a><a class="tel" href="tel:01022244713">010-2224-4713</a><a href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
+<div><h4>// 과목</h4><ul><li><a href="scratch/">블록 코딩 과외</a></li><li><a href="python/">파이썬 과외</a></li><li><a href="c-language/">C언어 과외</a></li><li><a href="java/">자바 과외</a></li><li><a href="web/">웹 개발 과외</a></li><li><a href="algorithm/">알고리즘 과외</a></li><li><a href="info/">정보 내신 과외</a></li><li><a href="ai-data/">AI·데이터 과외</a></li><li><a href="adult-portfolio/">성인·포트폴리오 과외</a></li></ul></div>
+<div><h4>// 지역별 학교</h4><ul><li><a href="region/강원특별자치도/">강원특별자치도</a></li><li><a href="region/경기도/">경기도</a></li><li><a href="region/경상남도/">경상남도</a></li><li><a href="region/경상북도/">경상북도</a></li><li><a href="region/대구광역시/">대구광역시</a></li><li><a href="region/대전광역시/">대전광역시</a></li><li><a href="region/부산광역시/">부산광역시</a></li><li><a href="region/서울특별시/">서울특별시</a></li><li><a href="region/세종특별자치시/">세종특별자치시</a></li><li><a href="region/울산광역시/">울산광역시</a></li><li><a href="region/인천광역시/">인천광역시</a></li><li><a href="region/전남광주통합특별시(광주)/">전남광주통합특별시(광주)</a></li><li><a href="region/전남광주통합특별시(전남)/">전남광주통합특별시(전남)</a></li><li><a href="region/전북특별자치도/">전북특별자치도</a></li><li><a href="region/제주특별자치도/">제주특별자치도</a></li><li><a href="region/충청남도/">충청남도</a></li><li><a href="region/충청북도/">충청북도</a></li></ul></div></div>
+<p class="copy">© 2026 코드듀오 · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털 · 각 학교와 제휴 관계가 없습니다</p></div></footer>
+
+<nav class="bar" aria-label="빠른 상담">
+  <a class="btn btn-ghost" href="tel:01022244713">전화</a>
+  <button class="btn btn-pri" type="button" data-open>무료 상담 신청</button>
+</nav>
+
+<a class="kakao-fab" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)">
+  <span class="kf-tip" aria-hidden="true"><span class="kf-typing"><i></i><i></i><i></i></span><span class="kf-msg">코딩 궁금한 거,<br><b>바로 물어보세요!</b></span></span>
+  <span class="kf-body"><span class="kf-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><b>TALK</b></span><span class="kf-txt">카톡 상담<small>1:1 채팅 상담</small></span><span class="kf-dot" aria-hidden="true"></span></span>
+</a>
+
+<dialog class="dlg" id="lead" aria-labelledby="leadTitle" data-at="1">
+  <div class="term-bar"><i></i><i></i><i></i><span>~/consult — new session</span><button class="x" type="button" aria-label="닫기" data-close>×</button></div>
+  <div class="inner">
+  <div class="prog" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div data-step="1">
+    <h2 id="leadTitle">어떤 수업이 필요하세요?</h2>
+    <p class="sub">과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p>
+    <div class="subjects" data-tiles></div>
+  </div>
+  <div data-step="2">
+    <h2>상담 신청</h2>
+    <p class="sub">30분 무료수업 · 확인 후 빠르게 연락드립니다</p>
+    <div class="picked"><span data-picked></span><button type="button" data-back>과목 변경</button></div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-name">이름<span class="req" aria-hidden="true">*</span></label><input type="text" id="f-name" name="name" maxlength="40" required autocomplete="name" placeholder="학생 또는 학부모"></div>
+        <div class="field"><label class="lbl" for="f-phone">연락처<span class="req" aria-hidden="true">*</span></label><input type="tel" id="f-phone" name="phone" maxlength="20" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-grade">학년</label><select id="f-grade" name="grade">
+          <option value="">선택</option><option>초등 저학년</option><option>초등 고학년</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>대학생</option><option>성인</option>
+        </select></div>
+        <div class="field"><label class="lbl" for="f-area">지역</label><select id="f-area" name="address"><option value="">선택</option><option>강원특별자치도</option><option>경기도</option><option>경상남도</option><option>경상북도</option><option>대구광역시</option><option>대전광역시</option><option>부산광역시</option><option>서울특별시</option><option>세종특별자치시</option><option>울산광역시</option><option>인천광역시</option><option>전남광주통합특별시(광주)</option><option>전남광주통합특별시(전남)</option><option>전북특별자치도</option><option>제주특별자치도</option><option>충청남도</option><option>충청북도</option><option>해외</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="f-msg">요청사항 (선택)</label><textarea id="f-msg" name="message" rows="2" maxlength="900" placeholder="학교, 코딩 경험, 목표(내신·대회·프로젝트), 원하는 요일·시간"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" name="agree"> 상담을 위한 개인정보(이름·연락처) 수집·이용에 동의합니다.</label>
+      <p class="msg" role="alert"></p>
+      <button class="btn btn-pri" type="submit">무료 상담 신청하기</button>
+    </form>
+  </div>
+  <div data-step="3" class="done" role="status">
+    <span class="big" aria-hidden="true">✓ request sent · exit 0</span>
+    <h2>상담 신청이 접수되었습니다</h2>
+    <p><span data-picked></span> 상담을 위해 곧 연락드리겠습니다.<br>급하시면 전화 주세요.</p>
+    <div class="done-cta"><a class="btn btn-pri" href="tel:01022244713">010-2224-4713</a><a class="btn btn-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 바로 문의</a></div>
+  </div>
+  </div>
+</dialog>
+<script>window.SITE_CFG={"api":"https://firstteacher-api.firstteacher-api.workers.dev","tracks":[["블록 코딩","스크래치·엔트리","--c:#f87171;--fill:#f87171;--on:#0b1222"],["파이썬","Python 기초~활용","--c:#fb923c;--fill:#fb923c;--on:#0b1222"],["C언어","C · 포인터 · 구조체","--c:#facc15;--fill:#facc15;--on:#0b1222"],["자바","Java · 객체지향","--c:#4ade80;--fill:#4ade80;--on:#0b1222"],["웹 개발","HTML·CSS·JS","--c:#60a5fa;--fill:#60a5fa;--on:#0b1222"],["알고리즘","정보올림피아드·코딩테스트","--c:#818cf8;--fill:#818cf8;--on:#0b1222"],["정보 내신","정보 과목·수행평가","--c:#c084fc;--fill:#c084fc;--on:#0b1222"],["AI·데이터","데이터 분석·머신러닝","--c:#f1f5f9;--fill:#f1f5f9;--on:#0b1222"],["성인·포트폴리오","취업·이직·개인 프로젝트","--c:#f472b6;--fill:#f472b6;--on:#0b1222"]],"tag":"코드듀오","tel":"010-2224-4713"};</script>
+<script src="app.js?v=d394646a" defer></script>
+</body>
+</html>
