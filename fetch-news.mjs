@@ -11,7 +11,7 @@ const FEEDS = [
   ['MIT Technology Review', 'https://www.technologyreview.com/feed/'],
   ['ScienceDaily', 'https://www.sciencedaily.com/rss/computers_math.xml']
 ];
-const PER_FEED = 30, OUT = 'data/it-news.json'; // it-news.json 은 언론사 설명문이 들어 있어 저장소에 올리지 않음(.gitignore), 요약 재료로만 씀
+const PER_FEED = 60, OUT = 'data/it-news.json'; // it-news.json 은 언론사 설명문이 들어 있어 저장소에 올리지 않음(.gitignore), 요약 재료로만 씀
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const text = (s) => String(s ?? '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '')
@@ -33,7 +33,7 @@ if (import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop(
   for (const [name, url] of FEEDS) {
     try {
       const items = new Map(); // 홍보 기사를 걸러도 10개가 남게 지난 쪽까지 봄
-      for (let p = 1; p <= 3 && items.size < PER_FEED; p++) {
+      for (let p = 1; p <= 6 && items.size < PER_FEED; p++) {
         const r = await fetch(url + (p > 1 ? '?paged=' + p : ''), { headers: { 'User-Agent': 'Mozilla/5.0 (news reader)' }, signal: AbortSignal.timeout(15000) });
         for (const x of parse(await r.text(), name)) items.set(x.id, x);
       }

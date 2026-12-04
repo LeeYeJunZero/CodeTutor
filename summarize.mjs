@@ -8,10 +8,10 @@ const OUT = 'data/it-summaries.json', BATCH = 15, KEEP = 400;
 const URL_ = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
 const TAGS = ['수학', '물리', '우주', '생명과학', 'AI', '컴퓨터과학', '양자', '반도체', '로봇', '에너지', '소재', '보안', '기타'];
 const SYSTEM = `너는 중·고등학생이 읽는 과학·기술 뉴스 에디터다. 기사마다 주어진 제목과 도입부만 근거로 쓴다. 없는 사실·숫자는 절대 만들지 않는다.
-- it: 새로운 발견, 수학·과학 난제의 해결이나 진전, 연구 결과, 이전에 없던 기술을 다루면 true. 기업 실적·투자·인사·기부·홍보·협찬 글·정책·행사·소식 모음·의견 칼럼이면 false.
+- it: 새로운 발견, 수학·과학 난제의 해결이나 진전, 연구 결과, 새 기술, 또는 과학·기술의 원리를 설명하는 글이면 true. 기업 실적·투자·인사·기부·홍보·협찬 글·정책·행사·소식 모음·의견 칼럼이면 false.
 - en: 핵심을 원문 문장을 베끼지 않고 새로 쓴 쉬운 영어 문장 2~3개.
 - title: 기사 제목의 자연스러운 한국어 번역.
-- ko: en 의 한국어 번역. 문장 수와 순서를 en 과 같게.
+- ko: en 의 한국어 번역. 문장 수와 순서를 en 과 같게, 모두 '~습니다' 체로.
 - tag: 분야 하나.
 it 가 false 면 en·ko 는 빈 배열, title 은 빈 문자열.`;
 const list = { type: 'array', items: { type: 'string' } };
