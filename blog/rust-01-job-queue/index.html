@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>202를 받았는데 왜 404가 뜰까? Rust로 만드는 작업 큐 | 코드듀오 블로그</title>
+<meta name="description" content="접수 번호를 받자마자 조회했더니 "없는 작업"이라고 나옵니다. 잠금 하나와 상태 다섯 개로 이 틈을 없애 봅니다.">
+<meta name="keywords" content="Rust,코딩 블로그,코드듀오">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=d394646a">
+<link rel="canonical" href="https://codeduo.kr/blog/rust-01-job-queue/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="코드듀오">
+<meta property="og:title" content="202를 받았는데 왜 404가 뜰까? Rust로 만드는 작업 큐">
+<meta property="og:description" content="녹화 강의 아닌 1:1 실시간 화상 코딩 과외. 화면 공유·공동 코드 에디터로 같이 짜는 수업, 30분 무료수업">
+<meta property="og:url" content="https://codeduo.kr/blog/rust-01-job-queue/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"코드듀오","url":"https://codeduo.kr/","telephone":"+82-10-2224-4713","description":"1:1 실시간 화상 코딩 과외. 블록 코딩·파이썬·C언어·자바·웹·알고리즘·정보 내신·AI 데이터. 30분 무료수업.","areaServed":"KR","knowsAbout":["블록 코딩","파이썬","C언어","자바","웹 개발","알고리즘","정보 내신","AI·데이터","성인·포트폴리오"]},{"@type":"BlogPosting","headline":"202를 받았는데 왜 404가 뜰까? Rust로 만드는 작업 큐","datePublished":"2026-11-30","description":"접수 번호를 받자마자 조회했더니 \"없는 작업\"이라고 나옵니다. 잠금 하나와 상태 다섯 개로 이 틈을 없애 봅니다.","author":{"@type":"Organization","name":"코드듀오"}}]}</script>
+</head>
+<body data-preset="" data-school="">
+<header><div class="wrap">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b><small>1:1 live coding class</small></span></a>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="./#how">./수업방식</a><a href="./#tracks">./과목</a><a href="./#schools">./학교·학사일정</a><a href="./#faq">./FAQ</a><a href="news/">./뉴스</a></nav>
+  <div class="head-cta">
+    <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a>
+    <button class="btn btn-pri" type="button" data-open>무료 상담</button>
+    <a class="nav-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i><span>카톡 상담</span></a>
+  </div>
+</div></header>
+
+<main>
+<section class="doc post-head grid-bg"><div class="wrap"><nav class="crumbs" aria-label="현재 위치"><a href="./">코드듀오</a> / <a href="news/">뉴스</a> / 블로그</nav><h1>202를 받았는데 왜 404가 뜰까? Rust로 만드는 작업 큐</h1><div class="news-meta"><time datetime="2026-11-30">2026.11.30</time><span class="news-tag">#Rust</span></div></div></section>
+<section class="doc"><div class="wrap"><article class="post"><p><img src="posts/rust/1-1.png" alt="서버는 언제 202를 보내야 할까" loading="lazy"></p>
+<p>보고서를 만들어 달라고 요청했더니 서버가 작업 번호 41을 줬습니다. 곧바로 <code>GET /jobs/41</code>을 호출하니 404가 돌아옵니다. 잠시 뒤에 다시 부르면 멀쩡히 완료 상태가 나옵니다.</p>
+<p>작업이 느려서 생긴 일이 아닙니다. 서버가 대기열에 번호를 넣는 일과 상태표에 기록하는 일을 <strong>따로</strong> 했고, 그 사이에 조회가 끼어든 것입니다.</p>
+<h2>먼저 약속부터 정하기</h2>
+<p>202 Accepted는 &quot;요청은 받았고, 아직 끝나지는 않았다&quot;는 뜻입니다. 여기에 이 서버만의 약속을 하나 더합니다. 서버가 살아 있고 기록이 남아 있는 동안, <strong>돌려준 번호는 바로 조회할 수 있어야 한다</strong>는 것입니다.</p>
+<ul><li><code>POST /jobs</code>: 202와 함께 번호와 조회 주소를 돌려줍니다</li><li><code>GET /jobs/41</code>: 200과 현재 상태, 기록이 없으면 404</li><li><code>DELETE /jobs/41</code>: 대기 중이면 취소하고 200, 이미 시작했거나 끝났으면 409</li></ul>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>http</span></div><div class="term-body"><pre>HTTP/<span class="n">1</span>.<span class="n">1</span> <span class="n">202</span> Accepted
+Location: /jobs/<span class="n">41</span>
+Content-Type: application/json
+
+{<span class="s">&quot;id&quot;</span>:<span class="n">41</span>,<span class="s">&quot;status&quot;</span>:<span class="s">&quot;queued&quot;</span>,<span class="s">&quot;status_url&quot;</span>:<span class="s">&quot;/jobs/41&quot;</span>}</pre></div></div>
+<p>작업이 아주 빨리 끝나면 첫 조회에서 이미 성공 상태가 보일 수도 있습니다. 응답의 <code>queued</code>는 접수한 순간의 모습일 뿐이라 약속을 어긴 것이 아닙니다.</p>
+<h2>두 자료구조를 잠금 하나로 묶기</h2>
+<p><img src="posts/rust/1-2.png" alt="접수 순간에 동시에 바뀌는 두 곳" loading="lazy"></p>
+<p><code>VecDeque</code>에는 처리할 순서대로 번호를, <code>HashMap</code>에는 번호별 입력과 상태를 넣습니다. 지켜야 할 규칙은 하나입니다. <strong>상태가 Queued인 번호는 대기열에 딱 한 번 있고, 나머지는 대기열에 없다.</strong></p>
+<p>자료구조마다 잠금을 따로 걸면 한쪽만 바뀐 순간이 밖에서 보입니다. <code>Mutex&lt;Queue&gt;</code> 하나로 감싸면 둘 다 바꾼 뒤에 잠금이 풀리므로 그 틈이 사라집니다.</p>
+<p>대신 잠금은 짧게 잡아야 합니다. 잠금 안에서는 상태를 바꾸고 입력을 넘겨받는 일만 하고, 파일 읽기나 네트워크 대기는 밖에서 합니다.</p>
+<h2>취소와 실행이 동시에 들어오면</h2>
+<p><img src="posts/rust/1-3.png" alt="Queued에서 취소와 선점이 경쟁한다" loading="lazy"></p>
+<p>사용자가 취소를 누른 순간, 워커도 그 작업을 막 가져가려던 참이었다면 누가 이길까요? 버튼을 누른 시각이 아니라 <strong>같은 잠금 안에서 먼저 상태를 바꾼 쪽</strong>이 이깁니다.</p>
+<ul><li>취소가 먼저: 대기열에서 빠지므로 워커가 가져갈 수 없습니다</li><li>워커가 먼저: 상태가 Running이 되고, 취소 요청은 409를 받습니다</li></ul>
+<p>한 가지 헷갈리기 쉬운 점이 있습니다. 먼저 들어온 작업을 먼저 <strong>가져가는</strong> 것이지 먼저 <strong>끝나는</strong> 것은 아닙니다. 워커가 둘이면 두 번째 작업이 먼저 끝날 수 있습니다.</p>
+<h2>전체 코드</h2>
+<p>외부 크레이트 없이 표준 라이브러리만 씁니다. 아래 코드를 <code>job_queue.rs</code>로 저장하세요.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>job_queue.rs</span></div><div class="term-body"><pre><span class="k">use</span> std::collections::{HashMap, VecDeque};
+
+#[<span class="f">derive</span>(Debug, PartialEq)]
+<span class="k">enum</span> Error {
+    Empty,
+    TooLong,
+    Full,
+    HistoryFull,
+    Exhausted,
+    Missing,
+    Conflict,
+}
+
+#[<span class="f">derive</span>(Clone, Copy, Debug, PartialEq, Eq)]
+<span class="k">enum</span> State {
+    Queued,
+    Running,
+    Succeeded,
+    Failed,
+    Cancelled,
+}
+
+<span class="k">struct</span> Queue {
+    capacity: usize,
+    history_limit: usize,
+    last_id: u64,
+    waiting: VecDeque&lt;u64&gt;,
+    jobs: HashMap&lt;u64, (String, State)&gt;,
+}
+
+<span class="k">impl</span> Queue {
+    <span class="k">fn</span> <span class="f">new</span>(capacity: usize) -&gt; <span class="k">Self</span> {
+        <span class="k">Self</span> {
+            capacity,
+            history_limit: <span class="n">64</span>,
+            last_id: <span class="n">0</span>,
+            waiting: VecDeque::<span class="f">new</span>(),
+            jobs: HashMap::<span class="f">new</span>(),
+        }
+    }
+
+    <span class="k">fn</span> <span class="f">submit</span>(&amp;<span class="k">mut</span> <span class="k">self</span>, text: &amp;str) -&gt; Result&lt;u64, Error&gt; {
+        <span class="k">if</span> text.<span class="f">len</span>() &gt; <span class="n">256</span> {
+            <span class="k">return</span> <span class="k">Err</span>(Error::TooLong);
+        }
+        <span class="k">if</span> text.<span class="f">trim</span>().<span class="f">is_empty</span>() {
+            <span class="k">return</span> <span class="k">Err</span>(Error::Empty);
+        }
+        <span class="k">if</span> <span class="k">self</span>.waiting.<span class="f">len</span>() &gt;= <span class="k">self</span>.capacity {
+            <span class="k">return</span> <span class="k">Err</span>(Error::Full);
+        }
+        <span class="k">if</span> <span class="k">self</span>.jobs.<span class="f">len</span>() &gt;= <span class="k">self</span>.history_limit {
+            <span class="k">return</span> <span class="k">Err</span>(Error::HistoryFull);
+        }
+        <span class="k">let</span> id = <span class="k">self</span>.last_id.<span class="f">checked_add</span>(<span class="n">1</span>).<span class="f">ok_or</span>(Error::Exhausted)?;
+        <span class="k">self</span>.jobs.<span class="f">insert</span>(id, (text.<span class="f">to_owned</span>(), State::Queued));
+        <span class="k">self</span>.waiting.<span class="f">push_back</span>(id);
+        <span class="k">self</span>.last_id = id;
+        <span class="k">Ok</span>(id)
+    }
+
+    <span class="k">fn</span> <span class="f">status</span>(&amp;<span class="k">self</span>, id: u64) -&gt; Option&lt;&amp;State&gt; {
+        <span class="k">self</span>.jobs.<span class="f">get</span>(&amp;id).<span class="f">map</span>(|(_, state)| state)
+    }
+
+    <span class="k">fn</span> <span class="f">cancel</span>(&amp;<span class="k">mut</span> <span class="k">self</span>, id: u64) -&gt; Result&lt;State, Error&gt; {
+        <span class="k">let</span> (_, state) = <span class="k">self</span>.jobs.<span class="f">get_mut</span>(&amp;id).<span class="f">ok_or</span>(Error::Missing)?;
+        <span class="k">match</span> *state {
+            State::Queued =&gt; {
+                <span class="k">self</span>.waiting.<span class="f">retain</span>(|entry| *entry != id);
+                *state = State::Cancelled;
+                <span class="k">Ok</span>(*state)
+            }
+            State::Cancelled =&gt; <span class="k">Ok</span>(*state),
+            _ =&gt; <span class="k">Err</span>(Error::Conflict),
+        }
+    }
+
+    <span class="k">fn</span> <span class="f">claim</span>(&amp;<span class="k">mut</span> <span class="k">self</span>) -&gt; Option&lt;(u64, String)&gt; {
+        <span class="k">let</span> id = *<span class="k">self</span>.waiting.<span class="f">front</span>()?;
+        <span class="k">let</span> (payload, state) = <span class="k">self</span>.jobs.<span class="f">get_mut</span>(&amp;id).<span class="f">expect</span>(<span class="s">&quot;waiting ID must exist&quot;</span>);
+        debug_assert_eq!(*state, State::Queued);
+        *state = State::Running;
+        <span class="k">self</span>.waiting.<span class="f">pop_front</span>();
+        <span class="k">Some</span>((id, std::mem::<span class="f">take</span>(payload)))
+    }
+
+    <span class="k">fn</span> <span class="f">finish</span>(&amp;<span class="k">mut</span> <span class="k">self</span>, id: u64, succeeded: bool) -&gt; Result&lt;State, Error&gt; {
+        <span class="k">let</span> (_, state) = <span class="k">self</span>.jobs.<span class="f">get_mut</span>(&amp;id).<span class="f">ok_or</span>(Error::Missing)?;
+        <span class="k">if</span> *state != State::Running {
+            <span class="k">return</span> <span class="k">Err</span>(Error::Conflict);
+        }
+        *state = <span class="k">if</span> succeeded {
+            State::Succeeded
+        } <span class="k">else</span> {
+            State::Failed
+        };
+        <span class="k">Ok</span>(*state)
+    }
+
+    <span class="k">fn</span> <span class="f">evict_terminal</span>(&amp;<span class="k">mut</span> <span class="k">self</span>, id: u64) -&gt; Result&lt;(), Error&gt; {
+        <span class="k">match</span> <span class="k">self</span>.<span class="f">status</span>(id).<span class="f">ok_or</span>(Error::Missing)? {
+            State::Queued | State::Running =&gt; <span class="k">Err</span>(Error::Conflict),
+            State::Succeeded | State::Failed | State::Cancelled =&gt; {
+                <span class="k">self</span>.jobs.<span class="f">remove</span>(&amp;id);
+                <span class="k">Ok</span>(())
+            }
+        }
+    }
+}</pre></div></div>
+<p>이어서 같은 파일 아래에 테스트를 붙입니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>job_queue.rs (테스트)</span></div><div class="term-body"><pre>#[test]
+<span class="k">fn</span> <span class="f">rejected_submission_changes_nothing</span>() {
+    <span class="k">let</span> <span class="k">mut</span> q = Queue::<span class="f">new</span>(<span class="n">1</span>);
+    assert_eq!(q.<span class="f">submit</span>(<span class="s">&quot; &quot;</span>), <span class="k">Err</span>(Error::Empty));
+    <span class="k">let</span> first = q.<span class="f">submit</span>(<span class="s">&quot;report.csv&quot;</span>).<span class="f">unwrap</span>();
+    assert_eq!(q.<span class="f">submit</span>(<span class="s">&quot;second.csv&quot;</span>), <span class="k">Err</span>(Error::Full));
+    assert_eq!((q.jobs.<span class="f">len</span>(), q.waiting.<span class="f">len</span>(), q.last_id), (<span class="n">1</span>, <span class="n">1</span>, first));
+    assert_eq!(q.<span class="f">cancel</span>(first), <span class="k">Ok</span>(State::Cancelled));
+    assert_eq!(q.<span class="f">cancel</span>(first), <span class="k">Ok</span>(State::Cancelled));
+    assert_eq!(q.<span class="f">cancel</span>(<span class="n">999</span>), <span class="k">Err</span>(Error::Missing));
+    assert_eq!(q.<span class="f">submit</span>(<span class="s">&quot;second.csv&quot;</span>), <span class="k">Ok</span>(first + <span class="n">1</span>));
+}
+
+#[test]
+<span class="k">fn</span> <span class="f">status_tracks_acceptance_and_cancellation</span>() {
+    <span class="k">let</span> <span class="k">mut</span> q = Queue::<span class="f">new</span>(<span class="n">1</span>);
+    assert_eq!(q.<span class="f">status</span>(<span class="n">1</span>), <span class="k">None</span>);
+    <span class="k">let</span> id = q.<span class="f">submit</span>(<span class="s">&quot;report.csv&quot;</span>).<span class="f">unwrap</span>();
+    assert_eq!(q.<span class="f">status</span>(id), <span class="k">Some</span>(&amp;State::Queued));
+    assert_eq!(q.<span class="f">cancel</span>(id), <span class="k">Ok</span>(State::Cancelled));
+    assert_eq!(q.<span class="f">status</span>(id), <span class="k">Some</span>(&amp;State::Cancelled));
+}
+
+#[test]
+<span class="k">fn</span> <span class="f">exhausted_id_is_never_reused</span>() {
+    <span class="k">let</span> <span class="k">mut</span> q = Queue::<span class="f">new</span>(<span class="n">1</span>);
+    q.last_id = u64::MAX;
+    assert_eq!(q.<span class="f">submit</span>(<span class="s">&quot;report.csv&quot;</span>), <span class="k">Err</span>(Error::Exhausted));
+    assert!(q.jobs.<span class="f">is_empty</span>() &amp;&amp; q.waiting.<span class="f">is_empty</span>());
+}
+
+#[test]
+<span class="k">fn</span> <span class="f">history_cap_and_expiry</span>() {
+    <span class="k">let</span> <span class="k">mut</span> q = Queue::<span class="f">new</span>(<span class="n">2</span>);
+    q.history_limit = <span class="n">1</span>;
+    assert_eq!(q.<span class="f">submit</span>(&amp;<span class="s">&quot;한&quot;</span>.<span class="f">repeat</span>(<span class="n">86</span>)), <span class="k">Err</span>(Error::TooLong));
+    <span class="k">let</span> id = q.<span class="f">submit</span>(<span class="s">&quot;report&quot;</span>).<span class="f">unwrap</span>();
+    assert_eq!(q.<span class="f">evict_terminal</span>(id), <span class="k">Err</span>(Error::Conflict));
+    assert_eq!(q.<span class="f">claim</span>(), <span class="k">Some</span>((id, String::<span class="f">from</span>(<span class="s">&quot;report&quot;</span>))));
+    assert_eq!(q.<span class="f">cancel</span>(id), <span class="k">Err</span>(Error::Conflict));
+    assert_eq!(q.<span class="f">finish</span>(id, <span class="k">false</span>), <span class="k">Ok</span>(State::Failed));
+    assert_eq!(q.<span class="f">finish</span>(id, <span class="k">true</span>), <span class="k">Err</span>(Error::Conflict));
+    assert_eq!(q.<span class="f">submit</span>(<span class="s">&quot;next&quot;</span>), <span class="k">Err</span>(Error::HistoryFull));
+    assert_eq!(q.<span class="f">evict_terminal</span>(id), <span class="k">Ok</span>(()));
+    assert_eq!(q.<span class="f">status</span>(id), <span class="k">None</span>);
+    assert_eq!(q.<span class="f">submit</span>(<span class="s">&quot;next&quot;</span>), <span class="k">Ok</span>(id + <span class="n">1</span>));
+}
+
+#[test]
+<span class="k">fn</span> <span class="f">claim_is_fifo</span>() {
+    <span class="k">let</span> <span class="k">mut</span> q = Queue::<span class="f">new</span>(<span class="n">2</span>);
+    <span class="k">let</span> a = q.<span class="f">submit</span>(<span class="s">&quot;a&quot;</span>).<span class="f">unwrap</span>();
+    <span class="k">let</span> b = q.<span class="f">submit</span>(<span class="s">&quot;b&quot;</span>).<span class="f">unwrap</span>();
+    assert_eq!(q.<span class="f">claim</span>(), <span class="k">Some</span>((a, String::<span class="f">from</span>(<span class="s">&quot;a&quot;</span>))));
+    assert_eq!(q.<span class="f">claim</span>(), <span class="k">Some</span>((b, String::<span class="f">from</span>(<span class="s">&quot;b&quot;</span>))));
+    assert_eq!(q.<span class="f">claim</span>(), <span class="k">None</span>);
+    assert_eq!(q.<span class="f">finish</span>(a, <span class="k">true</span>), <span class="k">Ok</span>(State::Succeeded));
+}
+
+#[test]
+<span class="k">fn</span> <span class="f">cancel_and_claim_are_mutually_exclusive</span>() {
+    <span class="k">use</span> std::sync::{Arc, Barrier, Mutex};
+    <span class="k">for</span> _ <span class="k">in</span> <span class="n">0</span>..<span class="n">128</span> {
+        <span class="k">let</span> queue = Arc::<span class="f">new</span>(Mutex::<span class="f">new</span>(Queue::<span class="f">new</span>(<span class="n">1</span>)));
+        <span class="k">let</span> id = queue.<span class="f">lock</span>().<span class="f">unwrap</span>().<span class="f">submit</span>(<span class="s">&quot;report&quot;</span>).<span class="f">unwrap</span>();
+        <span class="k">let</span> gate = Arc::<span class="f">new</span>(Barrier::<span class="f">new</span>(<span class="n">2</span>));
+        <span class="k">let</span> (worker_queue, worker_gate) = (queue.<span class="f">clone</span>(), gate.<span class="f">clone</span>());
+        <span class="k">let</span> worker = std::thread::<span class="f">spawn</span>(<span class="k">move</span> || {
+            worker_gate.<span class="f">wait</span>();
+            worker_queue.<span class="f">lock</span>().<span class="f">unwrap</span>().<span class="f">claim</span>()
+        });
+        gate.<span class="f">wait</span>();
+        <span class="k">let</span> cancelled = queue.<span class="f">lock</span>().<span class="f">unwrap</span>().<span class="f">cancel</span>(id);
+        <span class="k">let</span> claimed = worker.<span class="f">join</span>().<span class="f">unwrap</span>();
+        <span class="k">let</span> observed = queue.<span class="f">lock</span>().<span class="f">unwrap</span>().<span class="f">status</span>(id).<span class="f">copied</span>();
+        <span class="k">match</span> (cancelled, claimed, observed) {
+            (<span class="k">Ok</span>(State::Cancelled), <span class="k">None</span>, <span class="k">Some</span>(State::Cancelled)) =&gt; {}
+            (<span class="k">Err</span>(Error::Conflict), <span class="k">Some</span>((claimed_id, _)), <span class="k">Some</span>(State::Running)) =&gt; {
+                assert_eq!(id, claimed_id);
+            }
+            result =&gt; panic!(<span class="s">&quot;invalid outcomes: {result:?}&quot;</span>),
+        }
+    }
+}</pre></div></div>
+<p>PowerShell에서는 이렇게 실행합니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>powershell</span></div><div class="term-body"><pre>rustc --edition=<span class="n">2021</span> --test -D warnings job_queue.rs -o job_queue_tests.exe
+.\job_queue_tests.exe</pre></div></div>
+<p>Windows에서 테스트 6개가 통과했습니다. 마지막 테스트는 두 스레드를 동시에 출발시켜 취소와 선점을 128번 맞붙입니다. 매번 둘 중 하나만 성공했습니다. 가능한 모든 실행 순서를 확인한 것은 아니지만, 두 동작이 같은 잠금을 거치므로 허용되는 결과도 둘뿐입니다.</p>
+<h2>응답이 중간에 사라지면?</h2>
+<p><img src="posts/rust/1-4.png" alt="같은 타임아웃, 서로 다른 서버 상태" loading="lazy"></p>
+<p>클라이언트가 타임아웃을 만났다면 실패가 아니라 &quot;결과를 모른다&quot;는 뜻입니다. 작업은 접수됐는데 응답만 사라졌을 수 있습니다. 이때 같은 요청을 또 보내면 보고서가 두 번 만들어집니다.</p>
+<p>요청마다 고유한 키를 붙이면 막을 수 있습니다. 같은 사용자가 같은 키와 같은 입력을 보내면 처음 번호를 다시 돌려주고, 키는 같은데 입력이 다르면 409로 거절합니다. 키 기록과 작업 생성은 한 트랜잭션에 넣어야 한쪽만 남지 않습니다.</p>
+<h2>실제 서비스로 옮기기 전에</h2>
+<ul><li><strong>메모리에만 있습니다.</strong> 프로세스가 죽으면 대기 작업이 사라집니다. 재시작 뒤에도 약속을 지키려면 저장소에 기록한 다음 202를 보내야 합니다.</li><li><strong>기록도 쌓입니다.</strong> 이 예제는 자동으로 지우지 않으므로 기록이 64건 차면 대기열이 비어도 새 작업을 거절합니다.</li><li><strong>번호는 열쇠가 아닙니다.</strong> 조회하고 취소하는 사람이 그 작업의 주인인지 따로 확인해야 합니다.</li></ul>
+<p><img src="posts/rust/1-5.png" alt="Rust 백그라운드 작업 서버 1편 정리" loading="lazy"></p>
+<p>다음 글에서는 이 큐를 실제 HTTP 서버에 연결하고, 서버를 끌 때 남은 작업을 어떻게 처리할지 다룹니다.</p>
+<p>참고: <a href="https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3" target="_blank" rel="noopener">RFC 9110 202 Accepted</a>, <a href="https://doc.rust-lang.org/std/sync/struct.Mutex.html" target="_blank" rel="noopener">std::sync::Mutex</a>, <a href="https://doc.rust-lang.org/std/collections/struct.VecDeque.html#method.retain" target="_blank" rel="noopener">VecDeque::retain</a></p></article><p class="post-back"><a href="news/#blog">← 블로그 목록</a></p></div></section>
+<section class="final"><div class="wrap"><div class="grid-bg"><h2>30분 무료수업 받아보세요</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a></div></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b></span></a><a class="tel" href="tel:01022244713">010-2224-4713</a><a href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
+<div><h4>// 과목</h4><ul><li><a href="scratch/">블록 코딩 과외</a></li><li><a href="python/">파이썬 과외</a></li><li><a href="c-language/">C언어 과외</a></li><li><a href="java/">자바 과외</a></li><li><a href="web/">웹 개발 과외</a></li><li><a href="algorithm/">알고리즘 과외</a></li><li><a href="info/">정보 내신 과외</a></li><li><a href="ai-data/">AI·데이터 과외</a></li><li><a href="adult-portfolio/">성인·포트폴리오 과외</a></li></ul></div>
+<div><h4>// 지역별 학교</h4><ul><li><a href="region/강원특별자치도/">강원특별자치도</a></li><li><a href="region/경기도/">경기도</a></li><li><a href="region/경상남도/">경상남도</a></li><li><a href="region/경상북도/">경상북도</a></li><li><a href="region/대구광역시/">대구광역시</a></li><li><a href="region/대전광역시/">대전광역시</a></li><li><a href="region/부산광역시/">부산광역시</a></li><li><a href="region/서울특별시/">서울특별시</a></li><li><a href="region/세종특별자치시/">세종특별자치시</a></li><li><a href="region/울산광역시/">울산광역시</a></li><li><a href="region/인천광역시/">인천광역시</a></li><li><a href="region/전남광주통합특별시(광주)/">전남광주통합특별시(광주)</a></li><li><a href="region/전남광주통합특별시(전남)/">전남광주통합특별시(전남)</a></li><li><a href="region/전북특별자치도/">전북특별자치도</a></li><li><a href="region/제주특별자치도/">제주특별자치도</a></li><li><a href="region/충청남도/">충청남도</a></li><li><a href="region/충청북도/">충청북도</a></li></ul></div></div>
+<p class="copy">© 2026 코드듀오 · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털 · 각 학교와 제휴 관계가 없습니다</p></div></footer>
+
+<nav class="bar" aria-label="빠른 상담">
+  <a class="btn btn-ghost" href="tel:01022244713">전화</a>
+  <button class="btn btn-pri" type="button" data-open>무료 상담 신청</button>
+</nav>
+
+<a class="kakao-fab" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)">
+  <span class="kf-tip" aria-hidden="true"><span class="kf-typing"><i></i><i></i><i></i></span><span class="kf-msg">코딩 궁금한 거,<br><b>바로 물어보세요!</b></span></span>
+  <span class="kf-body"><span class="kf-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><b>TALK</b></span><span class="kf-txt">카톡 상담<small>1:1 채팅 상담</small></span><span class="kf-dot" aria-hidden="true"></span></span>
+</a>
+
+<dialog class="dlg" id="lead" aria-labelledby="leadTitle" data-at="1">
+  <div class="term-bar"><i></i><i></i><i></i><span>~/consult — new session</span><button class="x" type="button" aria-label="닫기" data-close>×</button></div>
+  <div class="inner">
+  <div class="prog" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div data-step="1">
+    <h2 id="leadTitle">어떤 수업이 필요하세요?</h2>
+    <p class="sub">과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p>
+    <div class="subjects" data-tiles></div>
+  </div>
+  <div data-step="2">
+    <h2>상담 신청</h2>
+    <p class="sub">30분 무료수업 · 확인 후 빠르게 연락드립니다</p>
+    <div class="picked"><span data-picked></span><button type="button" data-back>과목 변경</button></div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-name">이름<span class="req" aria-hidden="true">*</span></label><input type="text" id="f-name" name="name" maxlength="40" required autocomplete="name" placeholder="학생 또는 학부모"></div>
+        <div class="field"><label class="lbl" for="f-phone">연락처<span class="req" aria-hidden="true">*</span></label><input type="tel" id="f-phone" name="phone" maxlength="20" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-grade">학년</label><select id="f-grade" name="grade">
+          <option value="">선택</option><option>초등 저학년</option><option>초등 고학년</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>대학생</option><option>성인</option>
+        </select></div>
+        <div class="field"><label class="lbl" for="f-area">지역</label><select id="f-area" name="address"><option value="">선택</option><option>강원특별자치도</option><option>경기도</option><option>경상남도</option><option>경상북도</option><option>대구광역시</option><option>대전광역시</option><option>부산광역시</option><option>서울특별시</option><option>세종특별자치시</option><option>울산광역시</option><option>인천광역시</option><option>전남광주통합특별시(광주)</option><option>전남광주통합특별시(전남)</option><option>전북특별자치도</option><option>제주특별자치도</option><option>충청남도</option><option>충청북도</option><option>해외</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="f-msg">요청사항 (선택)</label><textarea id="f-msg" name="message" rows="2" maxlength="900" placeholder="학교, 코딩 경험, 목표(내신·대회·프로젝트), 원하는 요일·시간"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" name="agree"> 상담을 위한 개인정보(이름·연락처) 수집·이용에 동의합니다.</label>
+      <p class="msg" role="alert"></p>
+      <button class="btn btn-pri" type="submit">무료 상담 신청하기</button>
+    </form>
+  </div>
+  <div data-step="3" class="done" role="status">
+    <span class="big" aria-hidden="true">✓ request sent · exit 0</span>
+    <h2>상담 신청이 접수되었습니다</h2>
+    <p><span data-picked></span> 상담을 위해 곧 연락드리겠습니다.<br>급하시면 전화 주세요.</p>
+    <div class="done-cta"><a class="btn btn-pri" href="tel:01022244713">010-2224-4713</a><a class="btn btn-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 바로 문의</a></div>
+  </div>
+  </div>
+</dialog>
+<script>window.SITE_CFG={"api":"https://firstteacher-api.firstteacher-api.workers.dev","tracks":[["블록 코딩","스크래치·엔트리","--c:#f87171;--fill:#f87171;--on:#0b1222"],["파이썬","Python 기초~활용","--c:#fb923c;--fill:#fb923c;--on:#0b1222"],["C언어","C · 포인터 · 구조체","--c:#facc15;--fill:#facc15;--on:#0b1222"],["자바","Java · 객체지향","--c:#4ade80;--fill:#4ade80;--on:#0b1222"],["웹 개발","HTML·CSS·JS","--c:#60a5fa;--fill:#60a5fa;--on:#0b1222"],["알고리즘","정보올림피아드·코딩테스트","--c:#818cf8;--fill:#818cf8;--on:#0b1222"],["정보 내신","정보 과목·수행평가","--c:#c084fc;--fill:#c084fc;--on:#0b1222"],["AI·데이터","데이터 분석·머신러닝","--c:#f1f5f9;--fill:#f1f5f9;--on:#0b1222"],["성인·포트폴리오","취업·이직·개인 프로젝트","--c:#f472b6;--fill:#f472b6;--on:#0b1222"]],"tag":"코드듀오","tel":"010-2224-4713"};</script>
+<script src="app.js?v=d394646a" defer></script>
+</body>
+</html>

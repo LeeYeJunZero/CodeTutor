@@ -22,6 +22,9 @@
     box.querySelectorAll('[data-outlet-filter]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
     box.querySelectorAll('[data-outlet]').forEach((g) => { g.hidden = k !== 'all' && g.dataset.outlet !== k; });
   }));
+  // 긴 글을 읽다 접으면 그 글 제목 위치로 돌아감
+  document.querySelectorAll('details.post-card').forEach((d) => d.addEventListener('toggle', () => { if (!d.open && d.getBoundingClientRect().top < 0) d.scrollIntoView(); }));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach((v) => { v.autoplay = false; v.controls = true; v.pause(); });
   // 번역 버튼: 페이지에 저장된 한국어 ↔ 영어 전환 (API 호출 없음)
   document.querySelectorAll('[data-tr]').forEach((b) => b.addEventListener('click', () => {
     const [en, ko] = ['en', 'ko'].map((l) => b.closest('article').querySelector(`[lang=${l}]`));

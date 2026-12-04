@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>String, &str, &mut String 중 무엇을 받아야 할까? | 코드듀오 블로그</title>
+<meta name="description" content="함수가 값을 보관하는지, 읽기만 하는지, 고치는지만 정하면 매개변수 타입이 정해집니다. 소유권을 함수 설계로 익혀 봅니다.">
+<meta name="keywords" content="Rust,코딩 블로그,코드듀오">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=d394646a">
+<link rel="canonical" href="https://codeduo.kr/blog/rust-03-ownership-api/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="코드듀오">
+<meta property="og:title" content="String, &amp;str, &amp;mut String 중 무엇을 받아야 할까?">
+<meta property="og:description" content="녹화 강의 아닌 1:1 실시간 화상 코딩 과외. 화면 공유·공동 코드 에디터로 같이 짜는 수업, 30분 무료수업">
+<meta property="og:url" content="https://codeduo.kr/blog/rust-03-ownership-api/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"코드듀오","url":"https://codeduo.kr/","telephone":"+82-10-2224-4713","description":"1:1 실시간 화상 코딩 과외. 블록 코딩·파이썬·C언어·자바·웹·알고리즘·정보 내신·AI 데이터. 30분 무료수업.","areaServed":"KR","knowsAbout":["블록 코딩","파이썬","C언어","자바","웹 개발","알고리즘","정보 내신","AI·데이터","성인·포트폴리오"]},{"@type":"BlogPosting","headline":"String, &str, &mut String 중 무엇을 받아야 할까?","datePublished":"2026-12-02","description":"함수가 값을 보관하는지, 읽기만 하는지, 고치는지만 정하면 매개변수 타입이 정해집니다. 소유권을 함수 설계로 익혀 봅니다.","author":{"@type":"Organization","name":"코드듀오"}}]}</script>
+</head>
+<body data-preset="" data-school="">
+<header><div class="wrap">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b><small>1:1 live coding class</small></span></a>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="./#how">./수업방식</a><a href="./#tracks">./과목</a><a href="./#schools">./학교·학사일정</a><a href="./#faq">./FAQ</a><a href="news/">./뉴스</a></nav>
+  <div class="head-cta">
+    <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a>
+    <button class="btn btn-pri" type="button" data-open>무료 상담</button>
+    <a class="nav-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i><span>카톡 상담</span></a>
+  </div>
+</div></header>
+
+<main>
+<section class="doc post-head grid-bg"><div class="wrap"><nav class="crumbs" aria-label="현재 위치"><a href="./">코드듀오</a> / <a href="news/">뉴스</a> / 블로그</nav><h1>String, &amp;str, &amp;mut String 중 무엇을 받아야 할까?</h1><div class="news-meta"><time datetime="2026-12-02">2026.12.02</time><span class="news-tag">#Rust</span></div></div></section>
+<section class="doc"><div class="wrap"><article class="post"><p><img src="posts/rust/3-1.png" alt="소유권과 빌림" loading="lazy"></p>
+<p>Rust에서 문자열을 받는 함수를 만들 때마다 망설여진다면, 타입보다 질문을 먼저 떠올리면 됩니다.</p>
+<ul><li>값을 넘겨받아 <strong>보관</strong>하나요? <code>String</code></li><li>잠깐 <strong>읽기만</strong> 하나요? <code>&amp;str</code></li><li>원본을 <strong>직접 고치나요</strong>? <code>&amp;mut String</code></li></ul>
+<h2>보관한다면 String</h2>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>rust</span></div><div class="term-body"><pre><span class="k">let</span> first = String::<span class="f">from</span>(<span class="s">&quot;Rust&quot;</span>);
+<span class="k">let</span> second = first;
+println!(<span class="s">&quot;{second}&quot;</span>);</pre></div></div>
+<p><img src="posts/rust/3-2.png" alt="같은 버퍼, 새 주인" loading="lazy"></p>
+<p><code>second = first</code>를 실행하면 글자를 복사하지 않고 주인만 바뀝니다. 그래서 그 뒤로는 <code>first</code>를 쓸 수 없습니다. <code>String</code>을 받는 함수도 똑같습니다. 넘긴 쪽은 그 값을 더 이상 쓰지 못합니다.</p>
+<p>문서 제목처럼 구조체가 계속 들고 있어야 하는 값이라면 <code>fn new(title: String) -&gt; Self</code>가 잘 맞습니다. 넘긴 쪽도 계속 써야 한다면 <code>title.clone()</code>으로 복사합니다. 복사 비용이 호출하는 줄에 그대로 드러난다는 장점도 있습니다.</p>
+<h2>읽기만 한다면 &amp;str</h2>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>rust</span></div><div class="term-body"><pre><span class="k">fn</span> <span class="f">show_length</span>(text: &amp;str) {
+    println!(<span class="s">&quot;{} bytes&quot;</span>, text.<span class="f">len</span>());
+}</pre></div></div>
+<p><code>show_length(&amp;title)</code>도 되고 <code>show_length(&quot;Rust&quot;)</code>도 됩니다. 함수가 끝난 뒤에도 원래 문자열을 그대로 쓸 수 있습니다.</p>
+<p><code>len()</code>은 글자 수가 아니라 <strong>바이트 수</strong>를 돌려줍니다. 한글은 한 글자가 3바이트라 &quot;한글&quot;은 2가 아니라 6입니다.</p>
+<h2>고친다면 &amp;mut String</h2>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>rust</span></div><div class="term-body"><pre><span class="k">fn</span> <span class="f">add_suffix</span>(text: &amp;<span class="k">mut</span> String) {
+    text.<span class="f">push_str</span>(<span class="s">&quot;ace&quot;</span>);
+}
+
+<span class="k">fn</span> <span class="f">main</span>() {
+    <span class="k">let</span> <span class="k">mut</span> title = String::<span class="f">from</span>(<span class="s">&quot;Rust&quot;</span>);
+    <span class="f">show_length</span>(&amp;title);
+    <span class="f">add_suffix</span>(&amp;<span class="k">mut</span> title);
+    println!(<span class="s">&quot;{title}&quot;</span>);
+}</pre></div></div>
+<p>위의 <code>show_length</code>와 한 파일에 넣으면 바로 실행됩니다. 결과는 <code>4 bytes</code>와 <code>Rustace</code>입니다.</p>
+<p><img src="posts/rust/3-3.png" alt="두 함수를 한 파일에 넣은 전체 코드와 실행 결과" loading="lazy"></p>
+<p>호출하는 줄에 <code>&amp;mut title</code>이라고 적어야 하므로, 함수 안을 보지 않아도 값이 바뀔 수 있다는 것을 알 수 있습니다.</p>
+<p><video src="posts/rust/3-4.mp4" aria-label="문자열을 만들고, 읽고, 고치는 과정" autoplay loop muted playsinline></video></p>
+<h2>읽는 중에 고치면 생기는 오류</h2>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>rust</span></div><div class="term-body"><pre><span class="k">let</span> <span class="k">mut</span> title = String::<span class="f">from</span>(<span class="s">&quot;Rust&quot;</span>);
+<span class="k">let</span> view = &amp;title;
+title.<span class="f">push_str</span>(<span class="s">&quot;ace&quot;</span>);
+println!(<span class="s">&quot;{view}&quot;</span>);</pre></div></div>
+<p>이 코드는 E0502 오류가 납니다. <code>view</code>로 읽는 일이 아직 끝나지 않았는데(마지막 줄에서 출력합니다) 중간에 원본을 고치려 했기 때문입니다.</p>
+<p>고치는 방법은 무엇을 보여 주고 싶은지에 따라 다릅니다.</p>
+<ul><li>고치기 <strong>전</strong> 값을 보려면 출력을 <code>push_str</code> 위로 올립니다</li><li>고친 <strong>뒤</strong> 값을 보려면 <code>push_str</code> 다음에 <code>&amp;title</code>을 새로 빌립니다</li></ul>
+<p>다음 글에서는 문자열과 배열의 <strong>일부만</strong> 빌려주는 슬라이스를 다룹니다.</p></article><p class="post-back"><a href="news/#blog">← 블로그 목록</a></p></div></section>
+<section class="final"><div class="wrap"><div class="grid-bg"><h2>30분 무료수업 받아보세요</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a></div></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b></span></a><a class="tel" href="tel:01022244713">010-2224-4713</a><a href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
+<div><h4>// 과목</h4><ul><li><a href="scratch/">블록 코딩 과외</a></li><li><a href="python/">파이썬 과외</a></li><li><a href="c-language/">C언어 과외</a></li><li><a href="java/">자바 과외</a></li><li><a href="web/">웹 개발 과외</a></li><li><a href="algorithm/">알고리즘 과외</a></li><li><a href="info/">정보 내신 과외</a></li><li><a href="ai-data/">AI·데이터 과외</a></li><li><a href="adult-portfolio/">성인·포트폴리오 과외</a></li></ul></div>
+<div><h4>// 지역별 학교</h4><ul><li><a href="region/강원특별자치도/">강원특별자치도</a></li><li><a href="region/경기도/">경기도</a></li><li><a href="region/경상남도/">경상남도</a></li><li><a href="region/경상북도/">경상북도</a></li><li><a href="region/대구광역시/">대구광역시</a></li><li><a href="region/대전광역시/">대전광역시</a></li><li><a href="region/부산광역시/">부산광역시</a></li><li><a href="region/서울특별시/">서울특별시</a></li><li><a href="region/세종특별자치시/">세종특별자치시</a></li><li><a href="region/울산광역시/">울산광역시</a></li><li><a href="region/인천광역시/">인천광역시</a></li><li><a href="region/전남광주통합특별시(광주)/">전남광주통합특별시(광주)</a></li><li><a href="region/전남광주통합특별시(전남)/">전남광주통합특별시(전남)</a></li><li><a href="region/전북특별자치도/">전북특별자치도</a></li><li><a href="region/제주특별자치도/">제주특별자치도</a></li><li><a href="region/충청남도/">충청남도</a></li><li><a href="region/충청북도/">충청북도</a></li></ul></div></div>
+<p class="copy">© 2026 코드듀오 · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털 · 각 학교와 제휴 관계가 없습니다</p></div></footer>
+
+<nav class="bar" aria-label="빠른 상담">
+  <a class="btn btn-ghost" href="tel:01022244713">전화</a>
+  <button class="btn btn-pri" type="button" data-open>무료 상담 신청</button>
+</nav>
+
+<a class="kakao-fab" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)">
+  <span class="kf-tip" aria-hidden="true"><span class="kf-typing"><i></i><i></i><i></i></span><span class="kf-msg">코딩 궁금한 거,<br><b>바로 물어보세요!</b></span></span>
+  <span class="kf-body"><span class="kf-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><b>TALK</b></span><span class="kf-txt">카톡 상담<small>1:1 채팅 상담</small></span><span class="kf-dot" aria-hidden="true"></span></span>
+</a>
+
+<dialog class="dlg" id="lead" aria-labelledby="leadTitle" data-at="1">
+  <div class="term-bar"><i></i><i></i><i></i><span>~/consult — new session</span><button class="x" type="button" aria-label="닫기" data-close>×</button></div>
+  <div class="inner">
+  <div class="prog" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div data-step="1">
+    <h2 id="leadTitle">어떤 수업이 필요하세요?</h2>
+    <p class="sub">과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p>
+    <div class="subjects" data-tiles></div>
+  </div>
+  <div data-step="2">
+    <h2>상담 신청</h2>
+    <p class="sub">30분 무료수업 · 확인 후 빠르게 연락드립니다</p>
+    <div class="picked"><span data-picked></span><button type="button" data-back>과목 변경</button></div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-name">이름<span class="req" aria-hidden="true">*</span></label><input type="text" id="f-name" name="name" maxlength="40" required autocomplete="name" placeholder="학생 또는 학부모"></div>
+        <div class="field"><label class="lbl" for="f-phone">연락처<span class="req" aria-hidden="true">*</span></label><input type="tel" id="f-phone" name="phone" maxlength="20" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-grade">학년</label><select id="f-grade" name="grade">
+          <option value="">선택</option><option>초등 저학년</option><option>초등 고학년</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>대학생</option><option>성인</option>
+        </select></div>
+        <div class="field"><label class="lbl" for="f-area">지역</label><select id="f-area" name="address"><option value="">선택</option><option>강원특별자치도</option><option>경기도</option><option>경상남도</option><option>경상북도</option><option>대구광역시</option><option>대전광역시</option><option>부산광역시</option><option>서울특별시</option><option>세종특별자치시</option><option>울산광역시</option><option>인천광역시</option><option>전남광주통합특별시(광주)</option><option>전남광주통합특별시(전남)</option><option>전북특별자치도</option><option>제주특별자치도</option><option>충청남도</option><option>충청북도</option><option>해외</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="f-msg">요청사항 (선택)</label><textarea id="f-msg" name="message" rows="2" maxlength="900" placeholder="학교, 코딩 경험, 목표(내신·대회·프로젝트), 원하는 요일·시간"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" name="agree"> 상담을 위한 개인정보(이름·연락처) 수집·이용에 동의합니다.</label>
+      <p class="msg" role="alert"></p>
+      <button class="btn btn-pri" type="submit">무료 상담 신청하기</button>
+    </form>
+  </div>
+  <div data-step="3" class="done" role="status">
+    <span class="big" aria-hidden="true">✓ request sent · exit 0</span>
+    <h2>상담 신청이 접수되었습니다</h2>
+    <p><span data-picked></span> 상담을 위해 곧 연락드리겠습니다.<br>급하시면 전화 주세요.</p>
+    <div class="done-cta"><a class="btn btn-pri" href="tel:01022244713">010-2224-4713</a><a class="btn btn-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 바로 문의</a></div>
+  </div>
+  </div>
+</dialog>
+<script>window.SITE_CFG={"api":"https://firstteacher-api.firstteacher-api.workers.dev","tracks":[["블록 코딩","스크래치·엔트리","--c:#f87171;--fill:#f87171;--on:#0b1222"],["파이썬","Python 기초~활용","--c:#fb923c;--fill:#fb923c;--on:#0b1222"],["C언어","C · 포인터 · 구조체","--c:#facc15;--fill:#facc15;--on:#0b1222"],["자바","Java · 객체지향","--c:#4ade80;--fill:#4ade80;--on:#0b1222"],["웹 개발","HTML·CSS·JS","--c:#60a5fa;--fill:#60a5fa;--on:#0b1222"],["알고리즘","정보올림피아드·코딩테스트","--c:#818cf8;--fill:#818cf8;--on:#0b1222"],["정보 내신","정보 과목·수행평가","--c:#c084fc;--fill:#c084fc;--on:#0b1222"],["AI·데이터","데이터 분석·머신러닝","--c:#f1f5f9;--fill:#f1f5f9;--on:#0b1222"],["성인·포트폴리오","취업·이직·개인 프로젝트","--c:#f472b6;--fill:#f472b6;--on:#0b1222"]],"tag":"코드듀오","tel":"010-2224-4713"};</script>
+<script src="app.js?v=d394646a" defer></script>
+</body>
+</html>

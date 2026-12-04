@@ -17,11 +17,13 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const KW = {
   py: 'def|return|for|in|if|else|elif|while|import|as|from|print|True|False|None|and|or|not|class',
   c: 'int|void|return|for|if|else|while|char|bool|true|false|const|let|new|public|static|class|String|auto|include',
+  rust: 'fn|let|mut|pub|struct|enum|impl|match|if|else|while|for|in|loop|return|use|mod|self|Self|move|async|await|const|static|type|as|ref|true|false|Some|None|Ok|Err',
   block: '만약|라면|무한|반복하기|클릭했을'
 };
 function hl(code, lang) {
   const cm = lang === 'py' ? '#[^\\n]*' : '\\/\\/[^\\n]*';
-  const re = new RegExp(`(${cm})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*')|(?<![\\w가-힣])(\\d+)(?![\\w가-힣])|(?<![\\w가-힣])(${KW[lang]})(?![\\w가-힣])|([A-Za-z_]\\w*)(?=\\()`, 'g');
+  const many = lang === 'rust' ? '' : '*'; // Rust 의 'a 는 문자열이 아니라 라이프타임이라 '한 글자' 만 문자로 봄
+  const re = new RegExp(`(${cm})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)${many}')|(?<![\\w가-힣])(\\d+)(?![\\w가-힣])|(?<![\\w가-힣])(${KW[lang]})(?![\\w가-힣])|([A-Za-z_]\\w*)(?=\\()`, 'g');
   let out = '', i = 0;
   for (const m of code.matchAll(re)) {
     out += esc(code.slice(i, m.index)) + `<span class="${m[1] ? 'c' : m[2] ? 's' : m[3] ? 'n' : m[4] ? 'k' : 'f'}">${esc(m[0])}</span>`;
@@ -31,6 +33,7 @@ function hl(code, lang) {
 }
 assert.equal(hl('x = "a" # c', 'py'), 'x = <span class="s">&quot;a&quot;</span> <span class="c"># c</span>');
 assert.equal(hl('if (n2 < 10) go();', 'c'), '<span class="k">if</span> (n2 &lt; <span class="n">10</span>) <span class="f">go</span>();');
+assert.equal(hl("fn f<'a>(x: &'a str)", 'rust'), "<span class=\"k\">fn</span> f&lt;'a&gt;(x: &amp;'a str)");
 assert.equal(hl('만약 <키> 라면', 'block'), '<span class="k">만약</span> &lt;키&gt; <span class="k">라면</span>');
 
 // ───── 과목 (트랙). 고교 과목명은 2022 개정 교육과정 기준 ─────
@@ -322,15 +325,17 @@ ${OUTLETS.map((o) => { const list = IT_ITEMS.filter((x) => x.source === o).slice
   : '<p class="out">뉴스를 불러오는 중입니다. 잠시 후 다시 확인해 주세요.</p>';
 
 // 블로그: posts/글주소.md (앞에 _ 붙은 파일은 초안·템플릿이라 건너뜀). 머리말 title·date·summary·tags
-const codeBlock = (c, lang) => term(lang || 'code', `<pre>${hl(c, /^(py|python)$/.test(lang) ? 'py' : 'c')}</pre>`, 'post-code');
+// ```rust src/main.rs 처럼 언어 뒤에 파일 이름을 적으면 창 제목이 됨
+const codeBlock = (c, info) => { const [lang, ...name] = info.split(' '); return term(esc(name.join(' ') || lang || 'code'), `<pre>${hl(c, { rust: 'rust', py: 'py', python: 'py', toml: 'py', powershell: 'py' }[lang] || 'c')}</pre>`, 'post-code'); };
 const POSTS = (fs.existsSync('posts') ? fs.readdirSync('posts') : []).filter((f) => f.endsWith('.md') && !f.startsWith('_')).map((f) => {
   const { meta, body } = frontMatter(fs.readFileSync('posts/' + f, 'utf8'));
   const slug = f.slice(0, -3);
   assert.ok(meta.title && /^\d{4}-\d{2}-\d{2}$/.test(meta.date || ''), `posts/${f}: title·date(YYYY-MM-DD) 필요`);
   assert.ok(/^[a-z0-9-]+$/.test(slug), `posts/${f}: 파일 이름은 영문 소문자·숫자·- 만`);
   return { ...meta, slug, tags: (meta.tags || '').split(',').map((t) => t.trim()).filter(Boolean), html: md(body, codeBlock) };
-}).sort((a, b) => b.date.localeCompare(a.date));
-const postCard = (p) => `<a class="post-card" href="blog/${p.slug}/"><div class="news-meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time>${p.tags.map((t) => `<span class="news-tag">#${esc(t)}</span>`).join('')}</div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}<span class="more">읽기 →</span></a>`;
+}).sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
+// 제목을 누르면 다른 페이지로 가지 않고 그 자리에서 글이 펼쳐짐
+const postCard = (p) => `<details class="post-card"><summary><div class="news-meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time></div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</summary><article class="post">${p.html}</article></details>`;
 for (const p of POSTS) {
   page(`blog/${p.slug}/`, {
     TITLE: `${p.title} | ${NAME} 블로그`,

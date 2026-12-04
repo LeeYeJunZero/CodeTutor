@@ -432,12 +432,6 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .it-note{margin:14px 0 0;font-size:12px;color:var(--mute)}
 @media (max-width:560px){.it-item{grid-template-columns:1fr;gap:4px}.it-src{justify-self:start}}
 /* 블로그 카드·글 */
-.post-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
-.post-card{display:block;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);text-decoration:none;font-family:"Pretendard Variable",sans-serif;transition:.2s}
-.post-card:hover{border-color:var(--grn);transform:translateY(-2px)}
-.post-card h3{margin:8px 0 6px;font-size:18px;color:var(--ink)}.post-card p{margin:0 0 10px;color:var(--sub);font-size:14px}
-.post-card .more{font-family:var(--mono);font-size:13px;color:var(--grn)}
-@media (max-width:700px){.post-grid{grid-template-columns:1fr}}
 .post-head{padding:56px 0 30px}.post-head h1{font-size:clamp(28px,4vw,42px);line-height:1.3;letter-spacing:-.03em;margin:6px 0 12px}
 .post{max-width:760px;font-size:17px;line-height:1.85}
 .post h2{font-size:26px;margin:40px 0 12px}.post h3{font-size:21px;margin:30px 0 10px}.post h4{font-size:18px;margin:24px 0 8px}
@@ -490,3 +484,19 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .it-card .news-meta code{color:var(--oc)}
 .tr-btn{margin-left:auto;font:inherit;font-size:13px;font-weight:700;color:var(--oc);background:color-mix(in srgb,var(--oc) 10%,transparent);border:1px solid color-mix(in srgb,var(--oc) 45%,transparent);border-radius:8px;padding:6px 14px;cursor:pointer;transition:background .2s,color .2s}
 .tr-btn:hover{background:var(--oc);color:#0b1222}
+/* 블로그 글: 제목을 누르면 그 자리에서 펼쳐짐. 읽는 동안 제목 줄이 위에 붙어 있어 언제든 접을 수 있음 */
+.news-term{overflow:clip}
+.post-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+.post-card{border:1px solid var(--line);border-radius:12px;background:var(--bg2);font-family:"Pretendard Variable",sans-serif;transition:border-color .2s}
+.post-card:hover,.post-card[open]{border-color:var(--oc)}
+.post-card summary{position:relative;list-style:none;cursor:pointer;padding:18px 90px 18px 20px;border-radius:12px}
+.post-card summary::-webkit-details-marker{display:none}
+.post-card summary::after{content:"읽기";position:absolute;right:18px;top:18px;font-size:13px;font-weight:700;color:var(--oc);border:1px solid color-mix(in srgb,var(--oc) 45%,transparent);border-radius:8px;padding:3px 12px}
+.post-card summary h3{margin:6px 0;font-size:20px;line-height:1.4;color:var(--ink)}.post-card summary p{margin:0;color:var(--sub);font-size:15px}
+.post-card[open] summary{position:sticky;top:64px;z-index:5;background:var(--panel2);border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
+.post-card[open] summary::after{content:"접기"}
+.post-card[open] summary h3{font-size:17px}.post-card[open] summary p{display:none}
+.post-card .post{margin:0 auto;padding:28px 20px 32px}
+.post video{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.post .post-code pre{white-space:pre;word-break:normal;overflow-x:auto}
+@media (max-width:560px){.post-card[open] summary{top:58px}.news-term .term-body{padding:18px 12px}.post-card .post{padding:20px 14px}}

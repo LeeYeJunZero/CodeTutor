@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>배포했더니 작업이 사라졌다, Axum 서버를 안전하게 끄는 법 | 코드듀오 블로그</title>
+<meta name="description" content="서버를 끄는 순간에도 이미 받은 작업은 끝까지 처리해야 합니다. 접수 마감, 연결 정리, 워커 종료를 나눠서 구현합니다.">
+<meta name="keywords" content="Rust,코딩 블로그,코드듀오">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=d394646a">
+<link rel="canonical" href="https://codeduo.kr/blog/rust-02-graceful-shutdown/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="코드듀오">
+<meta property="og:title" content="배포했더니 작업이 사라졌다, Axum 서버를 안전하게 끄는 법">
+<meta property="og:description" content="녹화 강의 아닌 1:1 실시간 화상 코딩 과외. 화면 공유·공동 코드 에디터로 같이 짜는 수업, 30분 무료수업">
+<meta property="og:url" content="https://codeduo.kr/blog/rust-02-graceful-shutdown/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"코드듀오","url":"https://codeduo.kr/","telephone":"+82-10-2224-4713","description":"1:1 실시간 화상 코딩 과외. 블록 코딩·파이썬·C언어·자바·웹·알고리즘·정보 내신·AI 데이터. 30분 무료수업.","areaServed":"KR","knowsAbout":["블록 코딩","파이썬","C언어","자바","웹 개발","알고리즘","정보 내신","AI·데이터","성인·포트폴리오"]},{"@type":"BlogPosting","headline":"배포했더니 작업이 사라졌다, Axum 서버를 안전하게 끄는 법","datePublished":"2026-12-01","description":"서버를 끄는 순간에도 이미 받은 작업은 끝까지 처리해야 합니다. 접수 마감, 연결 정리, 워커 종료를 나눠서 구현합니다.","author":{"@type":"Organization","name":"코드듀오"}}]}</script>
+</head>
+<body data-preset="" data-school="">
+<header><div class="wrap">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b><small>1:1 live coding class</small></span></a>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="./#how">./수업방식</a><a href="./#tracks">./과목</a><a href="./#schools">./학교·학사일정</a><a href="./#faq">./FAQ</a><a href="news/">./뉴스</a></nav>
+  <div class="head-cta">
+    <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a>
+    <button class="btn btn-pri" type="button" data-open>무료 상담</button>
+    <a class="nav-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i><span>카톡 상담</span></a>
+  </div>
+</div></header>
+
+<main>
+<section class="doc post-head grid-bg"><div class="wrap"><nav class="crumbs" aria-label="현재 위치"><a href="./">코드듀오</a> / <a href="news/">뉴스</a> / 블로그</nav><h1>배포했더니 작업이 사라졌다, Axum 서버를 안전하게 끄는 법</h1><div class="news-meta"><time datetime="2026-12-01">2026.12.01</time><span class="news-tag">#Rust</span></div></div></section>
+<section class="doc"><div class="wrap"><article class="post"><p><video src="posts/rust/2-1.mp4" aria-label="접수를 닫고 남은 작업을 처리한 뒤 종료하는 과정" autoplay loop muted playsinline></video></p>
+<p>배포 버튼을 눌렀더니 방금 202를 받은 보고서 작업이 사라졌습니다. 서버는 종료 신호를 잘 받았고 로그도 깨끗했습니다.</p>
+<p>원인은 수명입니다. HTTP 연결은 응답을 보내면 끝나지만, 작업은 그때도 대기열에 남아 있습니다. 연결만 정리하고 프로세스를 끄면 남은 작업이 함께 사라집니다.</p>
+<h2>어디까지 받아 줄지 선 긋기</h2>
+<p>서버를 끌 때는 세 가지 일이 따로 일어납니다.</p>
+<ol><li>새 작업 접수를 막는다</li><li>열려 있던 HTTP 연결을 정리한다</li><li>워커가 마지막 결과를 기록한다</li></ol>
+<p>기준점은 <code>closed</code>를 <code>true</code>로 바꾸는 순간입니다. 접수가 먼저 잠금을 잡았다면 그 작업은 끝까지 처리합니다. 종료가 먼저였다면 새 요청은 503으로 거절합니다. 응답이 언제 도착했는지는 상관없습니다.</p>
+<h2>워커는 잠금을 짧게 잡는다</h2>
+<p><img src="posts/rust/2-2.png" alt="잠금을 좁게 잡는 워커" loading="lazy"></p>
+<p>워커는 잠금을 두 번만 잡습니다. 작업을 꺼낼 때 한 번, 결과를 적을 때 한 번입니다. 실제 작업을 하는 300ms 동안에는 잠금이 없으므로 다른 요청이 조회하거나 취소할 수 있습니다.</p>
+<p>할 일이 없으면 <code>Condvar</code>로 잠듭니다. 이때 조건은 &quot;대기열이 비었고, 아직 접수 중&quot;입니다. 깨어날 때마다 이 조건을 다시 확인하므로 알림을 놓치거나 이유 없이 깨어나도 문제가 없습니다.</p>
+<p>종료가 시작돼도 대기열에 작업이 남아 있으면 계속 꺼냅니다. 접수가 닫혔고 대기열도 비었을 때 비로소 워커가 끝납니다.</p>
+<h2>끄는 순서</h2>
+<p><img src="posts/rust/2-3.png" alt="종료 신호가 오면 무엇부터 닫을까" loading="lazy"></p>
+<p>Ctrl+C를 받으면 큐의 접수부터 닫고, 그다음 Axum에 연결 정리를 알립니다. <code>main</code>은 HTTP 서버가 끝난 뒤 워커가 끝날 때까지 기다립니다.</p>
+<p>스레드의 <code>join</code>은 끝날 때까지 멈춰 서는 함수라 Tokio 안에서는 <code>spawn_blocking</code>으로 옮겼습니다. 단, 이렇게 옮긴다고 제한 시간이 생기지는 않습니다. 워커가 응답 없는 외부 서비스를 기다린다면 서버도 영영 꺼지지 않습니다.</p>
+<h2>전체 코드</h2>
+<p>빈 폴더에 파일 네 개를 만듭니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>Cargo.toml</span></div><div class="term-body"><pre>[package]
+name = <span class="s">&quot;job-server-02&quot;</span>
+version = <span class="s">&quot;0.1.0&quot;</span>
+edition = <span class="s">&quot;2021&quot;</span>
+
+[dependencies]
+axum = <span class="s">&quot;=0.8.9&quot;</span>
+tokio = { version = <span class="s">&quot;=1.54.1&quot;</span>, features = [<span class="s">&quot;macros&quot;</span>, <span class="s">&quot;rt-multi-thread&quot;</span>, <span class="s">&quot;net&quot;</span>, <span class="s">&quot;signal&quot;</span>, <span class="s">&quot;sync&quot;</span>] }</pre></div></div>
+<p>접수, 선점, 종료 기준이 모두 들어 있는 큐입니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>src/queue.rs</span></div><div class="term-body"><pre><span class="k">use</span> std::{
+    collections::{HashMap, VecDeque},
+    sync::{Condvar, Mutex},
+    thread,
+    time::Duration,
+};
+
+<span class="k">type</span> Id = u64;
+
+#[<span class="f">derive</span>(Clone, Copy, Debug, PartialEq, Eq)]
+<span class="k">pub</span> <span class="k">enum</span> Status {
+    Queued,
+    Running,
+    Succeeded,
+    Failed,
+    Cancelled,
+}
+
+<span class="k">impl</span> Status {
+    <span class="k">pub</span> <span class="k">fn</span> <span class="f">as_str</span>(<span class="k">self</span>) -&gt; &amp;'<span class="k">static</span> str {
+        <span class="k">match</span> <span class="k">self</span> {
+            <span class="k">Self</span>::Queued =&gt; <span class="s">&quot;queued&quot;</span>,
+            <span class="k">Self</span>::Running =&gt; <span class="s">&quot;running&quot;</span>,
+            <span class="k">Self</span>::Succeeded =&gt; <span class="s">&quot;succeeded&quot;</span>,
+            <span class="k">Self</span>::Failed =&gt; <span class="s">&quot;failed&quot;</span>,
+            <span class="k">Self</span>::Cancelled =&gt; <span class="s">&quot;cancelled&quot;</span>,
+        }
+    }
+}
+
+#[<span class="f">derive</span>(Debug, PartialEq, Eq)]
+<span class="k">pub</span> <span class="k">enum</span> Error {
+    Invalid,
+    Closed,
+    Full,
+    Exhausted,
+    Missing,
+    Conflict,
+}
+
+#[<span class="f">derive</span>(Default)]
+<span class="k">struct</span> Store {
+    closed: bool,
+    last_id: Id,
+    pending: VecDeque&lt;(Id, String)&gt;,
+    records: HashMap&lt;Id, Status&gt;,
+}
+
+#[<span class="f">derive</span>(Default)]
+<span class="k">pub</span> <span class="k">struct</span> Queue {
+    state: Mutex&lt;Store&gt;,
+    wake: Condvar,
+}
+
+<span class="k">impl</span> Queue {
+    <span class="k">pub</span> <span class="k">fn</span> <span class="f">submit</span>(&amp;<span class="k">self</span>, input: String) -&gt; Result&lt;Id, Error&gt; {
+        <span class="k">if</span> input.<span class="f">trim</span>().<span class="f">is_empty</span>() || input.<span class="f">len</span>() &gt; <span class="n">256</span> {
+            <span class="k">return</span> <span class="k">Err</span>(Error::Invalid);
+        }
+        <span class="k">let</span> <span class="k">mut</span> state = <span class="k">self</span>.state.<span class="f">lock</span>().<span class="f">unwrap</span>();
+        <span class="k">if</span> state.closed {
+            <span class="k">return</span> <span class="k">Err</span>(Error::Closed);
+        }
+        <span class="k">if</span> state.pending.<span class="f">len</span>() &gt;= <span class="n">8</span> || state.records.<span class="f">len</span>() &gt;= <span class="n">64</span> {
+            <span class="k">return</span> <span class="k">Err</span>(Error::Full);
+        }
+        <span class="k">let</span> id = state.last_id.<span class="f">checked_add</span>(<span class="n">1</span>).<span class="f">ok_or</span>(Error::Exhausted)?;
+        state.last_id = id;
+        state.records.<span class="f">insert</span>(id, Status::Queued);
+        state.pending.<span class="f">push_back</span>((id, input));
+        <span class="f">drop</span>(state);
+        <span class="k">self</span>.wake.<span class="f">notify_one</span>();
+        <span class="k">Ok</span>(id)
+    }
+
+    <span class="k">pub</span> <span class="k">fn</span> <span class="f">status</span>(&amp;<span class="k">self</span>, id: Id) -&gt; Result&lt;Status, Error&gt; {
+        <span class="k">self</span>.state
+            .<span class="f">lock</span>()
+            .<span class="f">unwrap</span>()
+            .records
+            .<span class="f">get</span>(&amp;id)
+            .<span class="f">copied</span>()
+            .<span class="f">ok_or</span>(Error::Missing)
+    }
+
+    <span class="k">pub</span> <span class="k">fn</span> <span class="f">cancel</span>(&amp;<span class="k">self</span>, id: Id) -&gt; Result&lt;Status, Error&gt; {
+        <span class="k">let</span> <span class="k">mut</span> state = <span class="k">self</span>.state.<span class="f">lock</span>().<span class="f">unwrap</span>();
+        <span class="k">match</span> state.records.<span class="f">get</span>(&amp;id) {
+            <span class="k">Some</span>(Status::Queued) =&gt; {
+                state.pending.<span class="f">retain</span>(|(queued, _)| *queued != id);
+                state.records.<span class="f">insert</span>(id, Status::Cancelled);
+                <span class="k">Ok</span>(Status::Cancelled)
+            }
+            <span class="k">Some</span>(Status::Cancelled) =&gt; <span class="k">Ok</span>(Status::Cancelled),
+            <span class="k">Some</span>(_) =&gt; <span class="k">Err</span>(Error::Conflict),
+            <span class="k">None</span> =&gt; <span class="k">Err</span>(Error::Missing),
+        }
+    }
+
+    <span class="k">pub</span> <span class="k">fn</span> <span class="f">close</span>(&amp;<span class="k">self</span>) {
+        <span class="k">self</span>.state.<span class="f">lock</span>().<span class="f">unwrap</span>().closed = <span class="k">true</span>;
+        <span class="k">self</span>.wake.<span class="f">notify_all</span>();
+    }
+
+    <span class="k">fn</span> <span class="f">take</span>(&amp;<span class="k">self</span>) -&gt; Option&lt;(Id, String)&gt; {
+        <span class="k">let</span> <span class="k">mut</span> state = <span class="k">self</span>
+            .wake
+            .<span class="f">wait_while</span>(<span class="k">self</span>.state.<span class="f">lock</span>().<span class="f">unwrap</span>(), |state| {
+                state.pending.<span class="f">is_empty</span>() &amp;&amp; !state.closed
+            })
+            .<span class="f">unwrap</span>();
+        <span class="k">let</span> (id, input) = state.pending.<span class="f">pop_front</span>()?;
+        state.records.<span class="f">insert</span>(id, Status::Running);
+        <span class="k">Some</span>((id, input))
+    }
+
+    <span class="k">pub</span> <span class="k">fn</span> <span class="f">run_worker</span>(&amp;<span class="k">self</span>) {
+        <span class="k">while</span> <span class="k">let</span> <span class="k">Some</span>((id, input)) = <span class="k">self</span>.<span class="f">take</span>() {
+            <span class="c">// Simulate work. No queue lock is held here.</span>
+            thread::<span class="f">sleep</span>(Duration::<span class="f">from_millis</span>(<span class="n">300</span>));
+            <span class="k">let</span> status = <span class="k">if</span> input == <span class="s">&quot;fail&quot;</span> {
+                Status::Failed
+            } <span class="k">else</span> {
+                Status::Succeeded
+            };
+            <span class="k">self</span>.state.<span class="f">lock</span>().<span class="f">unwrap</span>().records.<span class="f">insert</span>(id, status);
+            eprintln!(<span class="s">&quot;job {id}: {}&quot;</span>, status.<span class="f">as_str</span>());
+        }
+    }
+}</pre></div></div>
+<p>HTTP 주소와 종료 신호를 연결합니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>src/main.rs</span></div><div class="term-body"><pre><span class="k">mod</span> queue;
+#[<span class="f">cfg</span>(test)]
+<span class="k">mod</span> tests;
+
+<span class="k">use</span> axum::{
+    extract::{DefaultBodyLimit, Path, State},
+    http::{header, StatusCode},
+    response::{IntoResponse, Response},
+    routing::{get, post},
+    Router,
+};
+<span class="k">use</span> queue::{Error, Queue, Status};
+<span class="k">use</span> std::{error::Error <span class="k">as</span> StdError, io, sync::Arc, thread};
+
+<span class="k">type</span> Shared = Arc&lt;Queue&gt;;
+
+<span class="k">fn</span> <span class="f">error</span>(err: Error) -&gt; Response {
+    <span class="k">let</span> (status, message) = <span class="k">match</span> err {
+        Error::Invalid =&gt; (
+            StatusCode::BAD_REQUEST,
+            <span class="s">&quot;expected 1–256 bytes of nonblank UTF-8&quot;</span>,
+        ),
+        Error::Closed =&gt; (StatusCode::SERVICE_UNAVAILABLE, <span class="s">&quot;queue is draining&quot;</span>),
+        Error::Full =&gt; (
+            StatusCode::SERVICE_UNAVAILABLE,
+            <span class="s">&quot;queue or record store is full&quot;</span>,
+        ),
+        Error::Exhausted =&gt; (StatusCode::INTERNAL_SERVER_ERROR, <span class="s">&quot;job IDs exhausted&quot;</span>),
+        Error::Missing =&gt; (StatusCode::NOT_FOUND, <span class="s">&quot;job not found&quot;</span>),
+        Error::Conflict =&gt; (StatusCode::CONFLICT, <span class="s">&quot;job already claimed or finished&quot;</span>),
+    };
+    (
+        status,
+        [(header::CONTENT_TYPE, <span class="s">&quot;application/json&quot;</span>)],
+        format!(r#<span class="s">&quot;{{&quot;</span>error<span class="s">&quot;:&quot;</span>{message}<span class="s">&quot;}}&quot;</span>#),
+    )
+        .<span class="f">into_response</span>()
+}
+
+<span class="k">fn</span> <span class="f">status_body</span>(id: u64, status: Status) -&gt; String {
+    format!(r#<span class="s">&quot;{{&quot;</span>id<span class="s">&quot;:{id},&quot;</span>status<span class="s">&quot;:&quot;</span>{}<span class="s">&quot;}}&quot;</span>#, status.<span class="f">as_str</span>())
+}
+
+<span class="k">async</span> <span class="k">fn</span> <span class="f">submit</span>(<span class="f">State</span>(queue): State&lt;Shared&gt;, input: String) -&gt; Response {
+    <span class="k">match</span> queue.<span class="f">submit</span>(input) {
+        <span class="k">Ok</span>(id) =&gt; (
+            StatusCode::ACCEPTED,
+            [
+                (header::CONTENT_TYPE, <span class="s">&quot;application/json&quot;</span>.<span class="f">to_owned</span>()),
+                (header::LOCATION, format!(<span class="s">&quot;/jobs/{id}&quot;</span>)),
+            ],
+            <span class="f">status_body</span>(id, Status::Queued),
+        )
+            .<span class="f">into_response</span>(),
+        <span class="k">Err</span>(err) =&gt; <span class="f">error</span>(err),
+    }
+}
+
+<span class="k">fn</span> <span class="f">status_response</span>(id: u64, outcome: Result&lt;Status, Error&gt;) -&gt; Response {
+    <span class="k">match</span> outcome {
+        <span class="k">Ok</span>(status) =&gt; (
+            [(header::CONTENT_TYPE, <span class="s">&quot;application/json&quot;</span>)],
+            <span class="f">status_body</span>(id, status),
+        )
+            .<span class="f">into_response</span>(),
+        <span class="k">Err</span>(err) =&gt; <span class="f">error</span>(err),
+    }
+}
+
+<span class="k">async</span> <span class="k">fn</span> <span class="f">status</span>(<span class="f">State</span>(queue): State&lt;Shared&gt;, <span class="f">Path</span>(id): Path&lt;u64&gt;) -&gt; Response {
+    <span class="f">status_response</span>(id, queue.<span class="f">status</span>(id))
+}
+
+<span class="k">async</span> <span class="k">fn</span> <span class="f">cancel</span>(<span class="f">State</span>(queue): State&lt;Shared&gt;, <span class="f">Path</span>(id): Path&lt;u64&gt;) -&gt; Response {
+    <span class="f">status_response</span>(id, queue.<span class="f">cancel</span>(id))
+}
+
+<span class="k">fn</span> <span class="f">routes</span>(queue: Shared) -&gt; Router {
+    Router::<span class="f">new</span>()
+        .<span class="f">route</span>(<span class="s">&quot;/jobs&quot;</span>, <span class="f">post</span>(submit).<span class="f">layer</span>(DefaultBodyLimit::<span class="f">max</span>(<span class="n">512</span>)))
+        .<span class="f">route</span>(<span class="s">&quot;/jobs/{id}&quot;</span>, <span class="f">get</span>(status).<span class="f">delete</span>(cancel))
+        .<span class="f">with_state</span>(queue)
+}
+
+<span class="k">async</span> <span class="k">fn</span> <span class="f">stop_signal</span>() -&gt; io::Result&lt;()&gt; {
+    #[<span class="f">cfg</span>(unix)]
+    {
+        <span class="k">use</span> tokio::signal::unix::{signal, SignalKind};
+        <span class="k">let</span> <span class="k">mut</span> terminate = <span class="f">signal</span>(SignalKind::<span class="f">terminate</span>())?;
+        tokio::select! {
+            result = tokio::signal::<span class="f">ctrl_c</span>() =&gt; result,
+            _ = terminate.<span class="f">recv</span>() =&gt; <span class="k">Ok</span>(()),
+        }
+    }
+    #[<span class="f">cfg</span>(<span class="f">not</span>(unix))]
+    {
+        tokio::signal::<span class="f">ctrl_c</span>().<span class="k">await</span>
+    }
+}
+
+#[tokio::main]
+<span class="k">async</span> <span class="k">fn</span> <span class="f">main</span>() -&gt; Result&lt;(), Box&lt;dyn StdError&gt;&gt; {
+    <span class="k">let</span> listener = tokio::net::TcpListener::<span class="f">bind</span>(<span class="s">&quot;127.0.0.1:3202&quot;</span>).<span class="k">await</span>?;
+    <span class="k">let</span> queue = Shared::<span class="f">default</span>();
+    <span class="k">let</span> worker_queue = queue.<span class="f">clone</span>();
+    <span class="k">let</span> worker = thread::Builder::<span class="f">new</span>()
+        .<span class="f">name</span>(<span class="s">&quot;job-worker&quot;</span>.<span class="f">into</span>())
+        .<span class="f">spawn</span>(<span class="k">move</span> || worker_queue.<span class="f">run_worker</span>())?;
+
+    <span class="k">let</span> shutdown_queue = queue.<span class="f">clone</span>();
+    eprintln!(<span class="s">&quot;http://{}&quot;</span>, listener.<span class="f">local_addr</span>()?);
+    <span class="k">let</span> http = axum::<span class="f">serve</span>(listener, <span class="f">routes</span>(queue.<span class="f">clone</span>()))
+        .<span class="f">with_graceful_shutdown</span>(<span class="k">async</span> <span class="k">move</span> {
+            <span class="k">if</span> <span class="k">let</span> <span class="k">Err</span>(err) = <span class="f">stop_signal</span>().<span class="k">await</span> {
+                eprintln!(<span class="s">&quot;signal setup failed: {err}&quot;</span>);
+            }
+            shutdown_queue.<span class="f">close</span>();
+            eprintln!(<span class="s">&quot;admission closed; draining queued jobs&quot;</span>);
+        })
+        .<span class="k">await</span>;
+
+    <span class="c">// Also close on a serving error before waiting for the worker.</span>
+    queue.<span class="f">close</span>();
+    tokio::task::<span class="f">spawn_blocking</span>(<span class="k">move</span> || {
+        worker
+            .<span class="f">join</span>()
+            .<span class="f">map_err</span>(|_| io::Error::<span class="f">other</span>(<span class="s">&quot;job worker panicked&quot;</span>))
+    })
+    .<span class="k">await</span>??;
+    http?;
+    eprintln!(<span class="s">&quot;HTTP connections and worker drained&quot;</span>);
+    <span class="k">Ok</span>(())
+}</pre></div></div>
+<p>마지막은 테스트입니다. 실제 TCP로 서버를 띄워 확인합니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>src/tests.rs</span></div><div class="term-body"><pre><span class="k">use</span> super::*;
+<span class="k">use</span> std::sync::Barrier;
+
+#[test]
+<span class="k">fn</span> <span class="f">close_drains_accepted_jobs_and_rejects_new_jobs</span>() {
+    <span class="k">let</span> queue = Queue::<span class="f">default</span>();
+    <span class="k">let</span> good = queue.<span class="f">submit</span>(<span class="s">&quot;report&quot;</span>.<span class="f">into</span>()).<span class="f">unwrap</span>();
+    <span class="k">let</span> bad = queue.<span class="f">submit</span>(<span class="s">&quot;fail&quot;</span>.<span class="f">into</span>()).<span class="f">unwrap</span>();
+    <span class="k">let</span> cancelled = queue.<span class="f">submit</span>(<span class="s">&quot;skip&quot;</span>.<span class="f">into</span>()).<span class="f">unwrap</span>();
+    assert_eq!(queue.<span class="f">cancel</span>(cancelled), <span class="k">Ok</span>(Status::Cancelled));
+    queue.<span class="f">close</span>();
+    queue.<span class="f">close</span>();
+    assert_eq!(queue.<span class="f">submit</span>(<span class="s">&quot;late&quot;</span>.<span class="f">into</span>()), <span class="k">Err</span>(Error::Closed));
+    queue.<span class="f">run_worker</span>();
+    assert_eq!(queue.<span class="f">status</span>(good), <span class="k">Ok</span>(Status::Succeeded));
+    assert_eq!(queue.<span class="f">status</span>(bad), <span class="k">Ok</span>(Status::Failed));
+    assert_eq!(queue.<span class="f">status</span>(cancelled), <span class="k">Ok</span>(Status::Cancelled));
+}
+
+#[test]
+<span class="k">fn</span> <span class="f">close_releases_idle_worker</span>() {
+    <span class="k">let</span> queue = Shared::<span class="f">default</span>();
+    <span class="k">let</span> worker = queue.<span class="f">clone</span>();
+    <span class="k">let</span> (done_tx, done_rx) = std::sync::mpsc::<span class="f">channel</span>();
+    <span class="k">let</span> handle = thread::<span class="f">spawn</span>(<span class="k">move</span> || {
+        worker.<span class="f">run_worker</span>();
+        done_tx.<span class="f">send</span>(()).<span class="f">unwrap</span>();
+    });
+    queue.<span class="f">close</span>();
+    done_rx
+        .<span class="f">recv_timeout</span>(std::time::Duration::<span class="f">from_secs</span>(<span class="n">2</span>))
+        .<span class="f">unwrap</span>();
+    handle.<span class="f">join</span>().<span class="f">unwrap</span>();
+}
+
+#[test]
+<span class="k">fn</span> <span class="f">submit_and_close_share_one_cutoff</span>() {
+    <span class="k">for</span> _ <span class="k">in</span> <span class="n">0</span>..<span class="n">64</span> {
+        <span class="k">let</span> queue = Shared::<span class="f">default</span>();
+        <span class="k">let</span> barrier = Arc::<span class="f">new</span>(Barrier::<span class="f">new</span>(<span class="n">2</span>));
+        <span class="k">let</span> contender = queue.<span class="f">clone</span>();
+        <span class="k">let</span> start = barrier.<span class="f">clone</span>();
+        <span class="k">let</span> submitter = thread::<span class="f">spawn</span>(<span class="k">move</span> || {
+            start.<span class="f">wait</span>();
+            contender.<span class="f">submit</span>(<span class="s">&quot;report&quot;</span>.<span class="f">into</span>())
+        });
+        barrier.<span class="f">wait</span>();
+        queue.<span class="f">close</span>();
+        <span class="k">match</span> submitter.<span class="f">join</span>().<span class="f">unwrap</span>() {
+            <span class="k">Ok</span>(id) =&gt; assert_eq!(queue.<span class="f">status</span>(id), <span class="k">Ok</span>(Status::Queued)),
+            <span class="k">Err</span>(Error::Closed) =&gt; assert_eq!(queue.<span class="f">status</span>(<span class="n">1</span>), <span class="k">Err</span>(Error::Missing)),
+            other =&gt; panic!(<span class="s">&quot;unexpected {other:?}&quot;</span>),
+        }
+        assert_eq!(queue.<span class="f">submit</span>(<span class="s">&quot;late&quot;</span>.<span class="f">into</span>()), <span class="k">Err</span>(Error::Closed));
+    }
+}
+
+#[test]
+<span class="k">fn</span> <span class="f">queue_and_input_limits_are_enforced</span>() {
+    <span class="k">let</span> queue = Queue::<span class="f">default</span>();
+    assert_eq!(queue.<span class="f">submit</span>(<span class="s">&quot;  &quot;</span>.<span class="f">into</span>()), <span class="k">Err</span>(Error::Invalid));
+    assert_eq!(queue.<span class="f">submit</span>(<span class="s">&quot;a&quot;</span>.<span class="f">repeat</span>(<span class="n">257</span>)), <span class="k">Err</span>(Error::Invalid));
+    <span class="k">for</span> _ <span class="k">in</span> <span class="n">0</span>..<span class="n">8</span> {
+        queue.<span class="f">submit</span>(<span class="s">&quot;report&quot;</span>.<span class="f">into</span>()).<span class="f">unwrap</span>();
+    }
+    assert_eq!(queue.<span class="f">submit</span>(<span class="s">&quot;extra&quot;</span>.<span class="f">into</span>()), <span class="k">Err</span>(Error::Full));
+    assert_eq!(queue.<span class="f">cancel</span>(<span class="n">1</span>), <span class="k">Ok</span>(Status::Cancelled));
+    assert_eq!(queue.<span class="f">cancel</span>(<span class="n">1</span>), <span class="k">Ok</span>(Status::Cancelled));
+    assert_eq!(queue.<span class="f">submit</span>(<span class="s">&quot;replacement&quot;</span>.<span class="f">into</span>()), <span class="k">Ok</span>(<span class="n">9</span>));
+}
+
+#[tokio::test]
+<span class="k">async</span> <span class="k">fn</span> <span class="f">http_routes_over_real_tcp</span>() {
+    <span class="k">use</span> std::io::{Read, Write};
+    <span class="k">use</span> std::net::TcpStream;
+    <span class="k">use</span> std::time::Duration;
+
+    <span class="k">let</span> queue = Shared::<span class="f">default</span>();
+    <span class="k">let</span> listener = tokio::net::TcpListener::<span class="f">bind</span>(<span class="s">&quot;127.0.0.1:0&quot;</span>).<span class="k">await</span>.<span class="f">unwrap</span>();
+    <span class="k">let</span> address = listener.<span class="f">local_addr</span>().<span class="f">unwrap</span>();
+    <span class="k">let</span> server_queue = queue.<span class="f">clone</span>();
+    <span class="k">let</span> (stop_tx, stop_rx) = tokio::sync::oneshot::channel::&lt;()&gt;();
+    <span class="k">let</span> server = tokio::<span class="f">spawn</span>(<span class="k">async</span> <span class="k">move</span> {
+        axum::<span class="f">serve</span>(listener, <span class="f">routes</span>(server_queue))
+            .<span class="f">with_graceful_shutdown</span>(<span class="k">async</span> {
+                <span class="k">let</span> _ = stop_rx.<span class="k">await</span>;
+            })
+            .<span class="k">await</span>
+            .<span class="f">unwrap</span>();
+    });
+
+    tokio::task::<span class="f">spawn_blocking</span>(<span class="k">move</span> || {
+        <span class="k">let</span> request = |method: &amp;str, path: &amp;str, body: &amp;str| {
+            <span class="k">let</span> <span class="k">mut</span> socket = TcpStream::<span class="f">connect_timeout</span>(&amp;address, Duration::<span class="f">from_secs</span>(<span class="n">3</span>)).<span class="f">unwrap</span>();
+            socket.<span class="f">set_read_timeout</span>(<span class="k">Some</span>(Duration::<span class="f">from_secs</span>(<span class="n">3</span>))).<span class="f">unwrap</span>();
+            write!(socket, <span class="s">&quot;{method} {path} HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{body}&quot;</span>, body.<span class="f">len</span>()).<span class="f">unwrap</span>();
+            <span class="k">let</span> <span class="k">mut</span> response = String::<span class="f">new</span>();
+            socket.<span class="f">read_to_string</span>(&amp;<span class="k">mut</span> response).<span class="f">unwrap</span>();
+            response
+        };
+        <span class="k">let</span> response = <span class="f">request</span>(<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/jobs&quot;</span>, <span class="s">&quot;report&quot;</span>);
+        assert!(response.<span class="f">starts_with</span>(<span class="s">&quot;HTTP/1.1 202&quot;</span>));
+        assert!(response.<span class="f">to_lowercase</span>().<span class="f">contains</span>(<span class="s">&quot;location: /jobs/1&quot;</span>));
+        assert!(<span class="f">request</span>(<span class="s">&quot;GET&quot;</span>, <span class="s">&quot;/jobs/1&quot;</span>, <span class="s">&quot;&quot;</span>).<span class="f">contains</span>(<span class="s">&quot;\&quot;status\&quot;:\&quot;queued\&quot;&quot;</span>));
+        assert!(<span class="f">request</span>(<span class="s">&quot;DELETE&quot;</span>, <span class="s">&quot;/jobs/1&quot;</span>, <span class="s">&quot;&quot;</span>).<span class="f">contains</span>(<span class="s">&quot;\&quot;status\&quot;:\&quot;cancelled\&quot;&quot;</span>));
+        assert!(<span class="f">request</span>(<span class="s">&quot;GET&quot;</span>, <span class="s">&quot;/jobs/9&quot;</span>, <span class="s">&quot;&quot;</span>).<span class="f">starts_with</span>(<span class="s">&quot;HTTP/1.1 404&quot;</span>));
+        assert!(<span class="f">request</span>(<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/jobs&quot;</span>, &amp;<span class="s">&quot;x&quot;</span>.<span class="f">repeat</span>(<span class="n">513</span>)).<span class="f">starts_with</span>(<span class="s">&quot;HTTP/1.1 413&quot;</span>));
+        queue.<span class="f">close</span>();
+        assert!(<span class="f">request</span>(<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/jobs&quot;</span>, <span class="s">&quot;late&quot;</span>).<span class="f">starts_with</span>(<span class="s">&quot;HTTP/1.1 503&quot;</span>));
+    }).<span class="k">await</span>.<span class="f">unwrap</span>();
+    stop_tx.<span class="f">send</span>(()).<span class="f">unwrap</span>();
+    server.<span class="k">await</span>.<span class="f">unwrap</span>();
+}</pre></div></div>
+<h2>직접 실행하기</h2>
+<p>터미널을 두 개 열고 아래 순서로 따라 해 보세요. 작업 번호를 1이라고 가정하지 않고 <code>Location</code> 헤더에서 조회 주소를 읽습니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>PowerShell</span></div><div class="term-body"><pre><span class="c"># 첫 번째 PowerShell</span>
+cargo test
+cargo run
+
+<span class="c"># 두 번째 PowerShell</span>
+$base = <span class="s">'http://127.0.0.1:3202'</span>
+$r = Invoke-WebRequest -UseBasicParsing -Uri <span class="s">&quot;$base/jobs&quot;</span> -Method Post -ContentType <span class="s">'text/plain'</span> -Body <span class="s">'daily-report'</span>
+$r.StatusCode
+$r.Content
+$location = [string]($r.Headers[<span class="s">'Location'</span>] | Select-Object -First <span class="n">1</span>)
+curl.exe -i <span class="s">&quot;$base$location&quot;</span>
+Start-Sleep -Milliseconds <span class="n">500</span>
+curl.exe -i <span class="s">&quot;$base$location&quot;</span>
+curl.exe -i <span class="s">&quot;$base/jobs/9999&quot;</span>
+<span class="c"># 첫 번째 PowerShell에서 Ctrl+C</span></pre></div></div>
+<p>Windows에서 테스트 5개가 통과했습니다. 접수와 종료를 64번 동시에 부딪혀 봤고, 결과는 항상 둘 중 하나였습니다. 번호가 발급되고 조회되거나, 거절되고 아무 기록도 남지 않거나입니다.</p>
+<h2>배포 전에 확인할 세 가지</h2>
+<p><img src="posts/rust/2-4.png" alt="등록과 종료가 동시에 들어올 때" loading="lazy"></p>
+<ul><li><strong>작업이 멈추면?</strong> 네트워크와 파일 작업마다 제한 시간을 두고, 종료 기한을 넘긴 작업은 다음 프로세스가 이어받게 해야 합니다.</li><li><strong>큐가 가득 차면?</strong> 이 예제는 대기 8건, 기록 64건까지입니다. 취소해도 기록은 남으므로 오래된 기록을 지우는 규칙이 필요합니다.</li><li><strong>전원이 나가면?</strong> 메모리 큐는 버티지 못합니다. 저장소에 먼저 기록하고, 같은 작업이 두 번 실행돼도 결과가 한 번만 반영되게 만들어야 합니다.</li></ul>
+<p>서비스를 운영한다면 대기 중인 작업 수, 가장 오래 기다린 시간, 종료에 걸린 시간을 남겨 두세요. 503도 &quot;가득 참&quot;과 &quot;종료 중&quot;을 구분해 기록해야 원인을 찾기 쉽습니다.</p>
+<p>참고: <a href="https://docs.rs/axum/0.8.9/axum/serve/struct.Serve.html" target="_blank" rel="noopener">Axum Serve</a>, <a href="https://doc.rust-lang.org/std/sync/struct.Condvar.html" target="_blank" rel="noopener">Condvar</a>, <a href="https://docs.rs/tokio/1.54.1/tokio/task/fn.spawn_blocking.html" target="_blank" rel="noopener">spawn_blocking</a></p></article><p class="post-back"><a href="news/#blog">← 블로그 목록</a></p></div></section>
+<section class="final"><div class="wrap"><div class="grid-bg"><h2>30분 무료수업 받아보세요</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a></div></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b></span></a><a class="tel" href="tel:01022244713">010-2224-4713</a><a href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
+<div><h4>// 과목</h4><ul><li><a href="scratch/">블록 코딩 과외</a></li><li><a href="python/">파이썬 과외</a></li><li><a href="c-language/">C언어 과외</a></li><li><a href="java/">자바 과외</a></li><li><a href="web/">웹 개발 과외</a></li><li><a href="algorithm/">알고리즘 과외</a></li><li><a href="info/">정보 내신 과외</a></li><li><a href="ai-data/">AI·데이터 과외</a></li><li><a href="adult-portfolio/">성인·포트폴리오 과외</a></li></ul></div>
+<div><h4>// 지역별 학교</h4><ul><li><a href="region/강원특별자치도/">강원특별자치도</a></li><li><a href="region/경기도/">경기도</a></li><li><a href="region/경상남도/">경상남도</a></li><li><a href="region/경상북도/">경상북도</a></li><li><a href="region/대구광역시/">대구광역시</a></li><li><a href="region/대전광역시/">대전광역시</a></li><li><a href="region/부산광역시/">부산광역시</a></li><li><a href="region/서울특별시/">서울특별시</a></li><li><a href="region/세종특별자치시/">세종특별자치시</a></li><li><a href="region/울산광역시/">울산광역시</a></li><li><a href="region/인천광역시/">인천광역시</a></li><li><a href="region/전남광주통합특별시(광주)/">전남광주통합특별시(광주)</a></li><li><a href="region/전남광주통합특별시(전남)/">전남광주통합특별시(전남)</a></li><li><a href="region/전북특별자치도/">전북특별자치도</a></li><li><a href="region/제주특별자치도/">제주특별자치도</a></li><li><a href="region/충청남도/">충청남도</a></li><li><a href="region/충청북도/">충청북도</a></li></ul></div></div>
+<p class="copy">© 2026 코드듀오 · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털 · 각 학교와 제휴 관계가 없습니다</p></div></footer>
+
+<nav class="bar" aria-label="빠른 상담">
+  <a class="btn btn-ghost" href="tel:01022244713">전화</a>
+  <button class="btn btn-pri" type="button" data-open>무료 상담 신청</button>
+</nav>
+
+<a class="kakao-fab" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)">
+  <span class="kf-tip" aria-hidden="true"><span class="kf-typing"><i></i><i></i><i></i></span><span class="kf-msg">코딩 궁금한 거,<br><b>바로 물어보세요!</b></span></span>
+  <span class="kf-body"><span class="kf-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><b>TALK</b></span><span class="kf-txt">카톡 상담<small>1:1 채팅 상담</small></span><span class="kf-dot" aria-hidden="true"></span></span>
+</a>
+
+<dialog class="dlg" id="lead" aria-labelledby="leadTitle" data-at="1">
+  <div class="term-bar"><i></i><i></i><i></i><span>~/consult — new session</span><button class="x" type="button" aria-label="닫기" data-close>×</button></div>
+  <div class="inner">
+  <div class="prog" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div data-step="1">
+    <h2 id="leadTitle">어떤 수업이 필요하세요?</h2>
+    <p class="sub">과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p>
+    <div class="subjects" data-tiles></div>
+  </div>
+  <div data-step="2">
+    <h2>상담 신청</h2>
+    <p class="sub">30분 무료수업 · 확인 후 빠르게 연락드립니다</p>
+    <div class="picked"><span data-picked></span><button type="button" data-back>과목 변경</button></div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-name">이름<span class="req" aria-hidden="true">*</span></label><input type="text" id="f-name" name="name" maxlength="40" required autocomplete="name" placeholder="학생 또는 학부모"></div>
+        <div class="field"><label class="lbl" for="f-phone">연락처<span class="req" aria-hidden="true">*</span></label><input type="tel" id="f-phone" name="phone" maxlength="20" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-grade">학년</label><select id="f-grade" name="grade">
+          <option value="">선택</option><option>초등 저학년</option><option>초등 고학년</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>대학생</option><option>성인</option>
+        </select></div>
+        <div class="field"><label class="lbl" for="f-area">지역</label><select id="f-area" name="address"><option value="">선택</option><option>강원특별자치도</option><option>경기도</option><option>경상남도</option><option>경상북도</option><option>대구광역시</option><option>대전광역시</option><option>부산광역시</option><option>서울특별시</option><option>세종특별자치시</option><option>울산광역시</option><option>인천광역시</option><option>전남광주통합특별시(광주)</option><option>전남광주통합특별시(전남)</option><option>전북특별자치도</option><option>제주특별자치도</option><option>충청남도</option><option>충청북도</option><option>해외</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="f-msg">요청사항 (선택)</label><textarea id="f-msg" name="message" rows="2" maxlength="900" placeholder="학교, 코딩 경험, 목표(내신·대회·프로젝트), 원하는 요일·시간"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" name="agree"> 상담을 위한 개인정보(이름·연락처) 수집·이용에 동의합니다.</label>
+      <p class="msg" role="alert"></p>
+      <button class="btn btn-pri" type="submit">무료 상담 신청하기</button>
+    </form>
+  </div>
+  <div data-step="3" class="done" role="status">
+    <span class="big" aria-hidden="true">✓ request sent · exit 0</span>
+    <h2>상담 신청이 접수되었습니다</h2>
+    <p><span data-picked></span> 상담을 위해 곧 연락드리겠습니다.<br>급하시면 전화 주세요.</p>
+    <div class="done-cta"><a class="btn btn-pri" href="tel:01022244713">010-2224-4713</a><a class="btn btn-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 바로 문의</a></div>
+  </div>
+  </div>
+</dialog>
+<script>window.SITE_CFG={"api":"https://firstteacher-api.firstteacher-api.workers.dev","tracks":[["블록 코딩","스크래치·엔트리","--c:#f87171;--fill:#f87171;--on:#0b1222"],["파이썬","Python 기초~활용","--c:#fb923c;--fill:#fb923c;--on:#0b1222"],["C언어","C · 포인터 · 구조체","--c:#facc15;--fill:#facc15;--on:#0b1222"],["자바","Java · 객체지향","--c:#4ade80;--fill:#4ade80;--on:#0b1222"],["웹 개발","HTML·CSS·JS","--c:#60a5fa;--fill:#60a5fa;--on:#0b1222"],["알고리즘","정보올림피아드·코딩테스트","--c:#818cf8;--fill:#818cf8;--on:#0b1222"],["정보 내신","정보 과목·수행평가","--c:#c084fc;--fill:#c084fc;--on:#0b1222"],["AI·데이터","데이터 분석·머신러닝","--c:#f1f5f9;--fill:#f1f5f9;--on:#0b1222"],["성인·포트폴리오","취업·이직·개인 프로젝트","--c:#f472b6;--fill:#f472b6;--on:#0b1222"]],"tag":"코드듀오","tel":"010-2224-4713"};</script>
+<script src="app.js?v=d394646a" defer></script>
+</body>
+</html>

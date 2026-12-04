@@ -5,6 +5,7 @@ import assert from 'node:assert';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const inline = (s) => esc(s)
   .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/!\[([^\]]*)\]\(([^)\s]+\.mp4)\)/g, '<video src="$2" aria-label="$1" autoplay loop muted playsinline></video>') // GIF 대신 쓰는 짧은 반복 영상
   .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => `<a href="${h}"${/^https?:/.test(h.replace(/&amp;/g, '&')) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
