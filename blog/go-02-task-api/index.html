@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../../">
+<title>동시에 눌러도 번호가 안 겹치는 할 일 API, Go로 만들기 | 코드듀오 블로그</title>
+<meta name="description" content="요청 32개가 한꺼번에 들어와도 할 일이 사라지거나 번호가 겹치지 않아야 합니다. Mutex로 저장소를 지키고 httptest로 확인합니다.">
+<meta name="keywords" content="Go,코딩 블로그,코드듀오">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=d394646a">
+<link rel="canonical" href="https://codeduo.kr/blog/go-02-task-api/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="코드듀오">
+<meta property="og:title" content="동시에 눌러도 번호가 안 겹치는 할 일 API, Go로 만들기">
+<meta property="og:description" content="녹화 강의 아닌 1:1 실시간 화상 코딩 과외. 화면 공유·공동 코드 에디터로 같이 짜는 수업, 30분 무료수업">
+<meta property="og:url" content="https://codeduo.kr/blog/go-02-task-api/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","name":"코드듀오","url":"https://codeduo.kr/","telephone":"+82-10-2224-4713","description":"1:1 실시간 화상 코딩 과외. 블록 코딩·파이썬·C언어·자바·웹·알고리즘·정보 내신·AI 데이터. 30분 무료수업.","areaServed":"KR","knowsAbout":["블록 코딩","파이썬","C언어","자바","웹 개발","알고리즘","정보 내신","AI·데이터","성인·포트폴리오"]},{"@type":"BlogPosting","headline":"동시에 눌러도 번호가 안 겹치는 할 일 API, Go로 만들기","datePublished":"2026-12-04","description":"요청 32개가 한꺼번에 들어와도 할 일이 사라지거나 번호가 겹치지 않아야 합니다. Mutex로 저장소를 지키고 httptest로 확인합니다.","author":{"@type":"Organization","name":"코드듀오"}}]}</script>
+</head>
+<body data-preset="" data-school="">
+<header><div class="wrap">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b><small>1:1 live coding class</small></span></a>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="./#how">./수업방식</a><a href="./#tracks">./과목</a><a href="./#schools">./학교·학사일정</a><a href="./#faq">./FAQ</a><a href="news/">./뉴스</a></nav>
+  <div class="head-cta">
+    <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a>
+    <button class="btn btn-pri" type="button" data-open>무료 상담</button>
+    <a class="nav-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i><span>카톡 상담</span></a>
+  </div>
+</div></header>
+
+<main>
+<section class="doc post-head grid-bg"><div class="wrap"><nav class="crumbs" aria-label="현재 위치"><a href="./">코드듀오</a> / <a href="news/">뉴스</a> / 블로그</nav><h1>동시에 눌러도 번호가 안 겹치는 할 일 API, Go로 만들기</h1><div class="news-meta"><time datetime="2026-12-04">2026.12.04</time><span class="news-tag">#Go</span></div></div></section>
+<section class="doc"><div class="wrap"><article class="post"><p><img src="posts/go/task-api-hero.png" alt="Go로 만드는 할 일 API" loading="lazy"></p>
+<p>지난 글의 <code>/health</code>는 늘 같은 답만 보냈습니다. 이번에는 요청을 받을 때마다 <strong>데이터가 바뀌는</strong> 서버를 만듭니다. 할 일을 등록하고, 목록을 보고, 끝난 일을 완료 처리합니다.</p>
+<p>Go 1.22 이상이 필요하고, 외부 라이브러리는 쓰지 않습니다.</p>
+<h2>약속부터 정하기</h2>
+<p>코드를 쓰기 전에 어떤 요청에 무엇을 답할지 정합니다.</p>
+<ul><li><code>POST /tasks</code>: 할 일을 만들고 <strong>201</strong>로 답합니다.</li><li><code>GET /tasks</code>: 등록한 순서대로 목록을 주고 <strong>200</strong>으로 답합니다.</li><li><code>PATCH /tasks/{id}/done</code>: 완료 처리하고 <strong>200</strong>으로 답합니다. 같은 요청을 또 보내도 완료 상태 그대로입니다.</li></ul>
+<p>잘못된 요청에도 답이 있어야 합니다. 입력이 잘못되면 <strong>400</strong>, 본문이 너무 크면 <strong>413</strong>, 없는 번호면 <strong>404</strong>입니다.</p>
+<h2>잠금은 어디부터 어디까지?</h2>
+<p><img src="posts/go/task-api-flow.png" alt="할 일 API의 요청 처리 흐름" loading="lazy"></p>
+<p>두 사람이 동시에 할 일을 등록하면 어떻게 될까요? 둘 다 &quot;지금 3개 있으니 내 번호는 4번&quot;이라고 판단하면 번호가 겹칩니다.</p>
+<p>그래서 <strong>번호를 정하는 순간부터 목록에 넣는 순간까지</strong> 한 번에 잠급니다. 이 일을 하는 것이 <code>sync.Mutex</code>입니다.</p>
+<p>목록을 볼 때는 잠근 채로 복사만 하고 바로 풉니다. 인터넷이 느린 사람에게 답을 보내는 동안 다른 사람까지 기다리게 하지 않기 위해서입니다.</p>
+<h2>서버 코드</h2>
+<p>아래 코드를 <code>main.go</code>로 저장하세요.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>main.go</span></div><div class="term-body"><pre><span class="k">package</span> main
+
+<span class="k">import</span> (
+    <span class="s">&quot;encoding/json&quot;</span>
+    <span class="s">&quot;errors&quot;</span>
+    <span class="s">&quot;io&quot;</span>
+    <span class="s">&quot;log&quot;</span>
+    <span class="s">&quot;net/http&quot;</span>
+    <span class="s">&quot;strconv&quot;</span>
+    <span class="s">&quot;strings&quot;</span>
+    <span class="s">&quot;sync&quot;</span>
+    <span class="s">&quot;time&quot;</span>
+)
+
+<span class="k">type</span> Task <span class="k">struct</span> {
+    ID    <span class="k">int</span>    `json:<span class="s">&quot;id&quot;</span>`
+    Title <span class="k">string</span> `json:<span class="s">&quot;title&quot;</span>`
+    Done  bool   `json:<span class="s">&quot;done&quot;</span>`
+}
+
+<span class="k">type</span> Store <span class="k">struct</span> {
+    mu    sync.Mutex
+    tasks []Task
+}
+
+<span class="k">func</span> (s *Store) <span class="f">create</span>(title <span class="k">string</span>) Task {
+    s.mu.<span class="f">Lock</span>()
+    <span class="k">defer</span> s.mu.<span class="f">Unlock</span>()
+    task := Task{ID: <span class="f">len</span>(s.tasks) + <span class="n">1</span>, Title: title}
+    s.tasks = <span class="f">append</span>(s.tasks, task)
+    <span class="k">return</span> task
+}
+
+<span class="k">func</span> (s *Store) <span class="f">list</span>() []Task {
+    s.mu.<span class="f">Lock</span>()
+    <span class="k">defer</span> s.mu.<span class="f">Unlock</span>()
+    snapshot := <span class="f">make</span>([]Task, <span class="f">len</span>(s.tasks))
+    <span class="f">copy</span>(snapshot, s.tasks)
+    <span class="k">return</span> snapshot
+}
+
+<span class="k">func</span> (s *Store) <span class="f">complete</span>(id <span class="k">int</span>) (Task, bool) {
+    s.mu.<span class="f">Lock</span>()
+    <span class="k">defer</span> s.mu.<span class="f">Unlock</span>()
+    <span class="k">if</span> id &lt; <span class="n">1</span> || id &gt; <span class="f">len</span>(s.tasks) {
+        <span class="k">return</span> Task{}, <span class="k">false</span>
+    }
+    s.tasks[id-<span class="n">1</span>].Done = <span class="k">true</span>
+    <span class="k">return</span> s.tasks[id-<span class="n">1</span>], <span class="k">true</span>
+}
+
+<span class="k">func</span> <span class="f">writeJSON</span>(w http.ResponseWriter, status <span class="k">int</span>, value any) {
+    w.<span class="f">Header</span>().<span class="f">Set</span>(<span class="s">&quot;Content-Type&quot;</span>, <span class="s">&quot;application/json&quot;</span>)
+    w.<span class="f">WriteHeader</span>(status)
+    <span class="k">if</span> err := json.<span class="f">NewEncoder</span>(w).<span class="f">Encode</span>(value); err != <span class="k">nil</span> {
+        log.<span class="f">Printf</span>(<span class="s">&quot;write JSON: %v&quot;</span>, err)
+    }
+}
+
+<span class="k">func</span> <span class="f">writeError</span>(w http.ResponseWriter, status <span class="k">int</span>, message <span class="k">string</span>) {
+    <span class="f">writeJSON</span>(w, status, <span class="k">map</span>[<span class="k">string</span>]<span class="k">string</span>{<span class="s">&quot;error&quot;</span>: message})
+}
+
+<span class="k">func</span> <span class="f">routes</span>(store *Store) http.Handler {
+    mux := http.<span class="f">NewServeMux</span>()
+    mux.<span class="f">HandleFunc</span>(<span class="s">&quot;GET /tasks&quot;</span>, <span class="k">func</span>(w http.ResponseWriter, r *http.Request) {
+        <span class="f">writeJSON</span>(w, http.StatusOK, store.<span class="f">list</span>())
+    })
+    mux.<span class="f">HandleFunc</span>(<span class="s">&quot;POST /tasks&quot;</span>, <span class="k">func</span>(w http.ResponseWriter, r *http.Request) {
+        <span class="k">var</span> input <span class="k">struct</span> {
+            Title <span class="k">string</span> `json:<span class="s">&quot;title&quot;</span>`
+        }
+        body := http.<span class="f">MaxBytesReader</span>(w, r.Body, <span class="n">4096</span>)
+        <span class="k">defer</span> body.<span class="f">Close</span>()
+        decoder := json.<span class="f">NewDecoder</span>(body)
+        decoder.<span class="f">DisallowUnknownFields</span>()
+        err := decoder.<span class="f">Decode</span>(&amp;input)
+        <span class="k">if</span> err == <span class="k">nil</span> {
+            <span class="k">var</span> extra json.RawMessage
+            <span class="k">if</span> err = decoder.<span class="f">Decode</span>(&amp;extra); err == io.EOF {
+                err = <span class="k">nil</span>
+            } <span class="k">else</span> <span class="k">if</span> err == <span class="k">nil</span> {
+                err = errors.<span class="f">New</span>(<span class="s">&quot;extra JSON value&quot;</span>)
+            }
+        }
+        <span class="k">var</span> limit *http.MaxBytesError
+        <span class="k">if</span> errors.<span class="f">As</span>(err, &amp;limit) {
+            <span class="f">writeError</span>(w, http.StatusRequestEntityTooLarge, <span class="s">&quot;body too large&quot;</span>)
+            <span class="k">return</span>
+        }
+        title := strings.<span class="f">TrimSpace</span>(input.Title)
+        <span class="k">if</span> err != <span class="k">nil</span> || title == <span class="s">&quot;&quot;</span> {
+            <span class="f">writeError</span>(w, http.StatusBadRequest, <span class="s">&quot;expected a non-empty title in one JSON object&quot;</span>)
+            <span class="k">return</span>
+        }
+        <span class="f">writeJSON</span>(w, http.StatusCreated, store.<span class="f">create</span>(title))
+    })
+    mux.<span class="f">HandleFunc</span>(<span class="s">&quot;PATCH /tasks/{id}/done&quot;</span>, <span class="k">func</span>(w http.ResponseWriter, r *http.Request) {
+        id, err := strconv.<span class="f">Atoi</span>(r.<span class="f">PathValue</span>(<span class="s">&quot;id&quot;</span>))
+        <span class="k">if</span> err != <span class="k">nil</span> || id &lt; <span class="n">1</span> {
+            <span class="f">writeError</span>(w, http.StatusBadRequest, <span class="s">&quot;invalid task ID&quot;</span>)
+            <span class="k">return</span>
+        }
+        task, ok := store.<span class="f">complete</span>(id)
+        <span class="k">if</span> !ok {
+            <span class="f">writeError</span>(w, http.StatusNotFound, <span class="s">&quot;task not found&quot;</span>)
+            <span class="k">return</span>
+        }
+        <span class="f">writeJSON</span>(w, http.StatusOK, task)
+    })
+    <span class="k">return</span> mux
+}
+
+<span class="k">func</span> <span class="f">main</span>() {
+    server := &amp;http.Server{
+        Addr:              <span class="s">&quot;127.0.0.1:8080&quot;</span>,
+        Handler:           <span class="f">routes</span>(&amp;Store{}),
+        ReadHeaderTimeout: <span class="n">5</span> * time.Second,
+        ReadTimeout:       <span class="n">10</span> * time.Second,
+        WriteTimeout:      <span class="n">10</span> * time.Second,
+    }
+    log.<span class="f">Printf</span>(<span class="s">&quot;listening on http://%s&quot;</span>, server.Addr)
+    log.<span class="f">Fatal</span>(server.<span class="f">ListenAndServe</span>())
+}</pre></div></div>
+<p>입력은 꼼꼼하게 확인합니다.</p>
+<ul><li>본문은 4KiB까지만 받습니다.</li><li>정해 두지 않은 필드가 있으면 거절합니다.</li><li>JSON 뒤에 다른 값이 더 붙어 있어도 거절합니다.</li></ul>
+<p>데이터는 메모리에만 있으므로 서버를 껐다 켜면 사라집니다.</p>
+<h2>등록하고, 완료하고, 조회하기</h2>
+<p>첫 번째 터미널에서 서버를 켜고, 두 번째 터미널에서 요청을 보냅니다. <code>#</code> 뒤의 숫자와 JSON은 할 일이 하나도 없을 때 시작한 예상 결과입니다.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>powershell</span></div><div class="term-body"><pre><span class="c"># PowerShell 1 · 프로젝트 시작</span>
+mkdir taskapi
+cd taskapi
+go mod init example.com/taskapi
+<span class="c"># main.go를 저장한 후</span>
+go run .
+
+<span class="c"># PowerShell 2 · 등록 (201)</span>
+$base = <span class="s">'http://127.0.0.1:8080'</span>
+$body = @{ title = <span class="s">'review-pull-request'</span> } | ConvertTo-Json
+$r = Invoke-WebRequest -UseBasicParsing -Uri <span class="s">&quot;$base/tasks&quot;</span> -Method Post -ContentType <span class="s">'application/json'</span> -Body $body
+$r.StatusCode
+$r.Content
+<span class="c"># 201</span>
+<span class="c"># {&quot;id&quot;:1,&quot;title&quot;:&quot;review-pull-request&quot;,&quot;done&quot;:false}</span>
+
+<span class="c"># 완료 (200)</span>
+$r = Invoke-WebRequest -UseBasicParsing -Uri <span class="s">&quot;$base/tasks/1/done&quot;</span> -Method Patch
+$r.StatusCode
+$r.Content
+<span class="c"># 200</span>
+<span class="c"># {&quot;id&quot;:1,&quot;title&quot;:&quot;review-pull-request&quot;,&quot;done&quot;:true}</span>
+
+<span class="c"># 목록 (200)</span>
+$r = Invoke-WebRequest -UseBasicParsing -Uri <span class="s">&quot;$base/tasks&quot;</span>
+$r.StatusCode
+$r.Content
+<span class="c"># 200</span>
+<span class="c"># [{&quot;id&quot;:1,&quot;title&quot;:&quot;review-pull-request&quot;,&quot;done&quot;:true}]</span>
+
+<span class="c"># 없는 ID (404)</span>
+curl.exe -i -X PATCH <span class="s">&quot;$base/tasks/99/done&quot;</span>
+<span class="c"># HTTP/1.1 404 Not Found</span>
+<span class="c"># {&quot;error&quot;:&quot;task not found&quot;}</span></pre></div></div>
+<h2>서버를 켜지 않고 테스트하기</h2>
+<p><img src="posts/go/task-api-test.png" alt="httptest로 할 일 API를 검사하는 과정" loading="lazy"></p>
+<p><code>httptest</code>는 요청을 처리하는 함수를 직접 부릅니다. 그래서 서버를 미리 켜 둘 필요가 없습니다. 같은 폴더에 <code>main_test.go</code>로 저장하세요.</p>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>main_test.go</span></div><div class="term-body"><pre><span class="k">package</span> main
+
+<span class="k">import</span> (
+    <span class="s">&quot;encoding/json&quot;</span>
+    <span class="s">&quot;net/http&quot;</span>
+    <span class="s">&quot;net/http/httptest&quot;</span>
+    <span class="s">&quot;strings&quot;</span>
+    <span class="s">&quot;sync&quot;</span>
+    <span class="s">&quot;testing&quot;</span>
+)
+
+<span class="k">func</span> <span class="f">request</span>(h http.Handler, method, path, body <span class="k">string</span>) *httptest.ResponseRecorder {
+    w := httptest.<span class="f">NewRecorder</span>()
+    h.<span class="f">ServeHTTP</span>(w, httptest.<span class="f">NewRequest</span>(method, path, strings.<span class="f">NewReader</span>(body)))
+    <span class="k">return</span> w
+}
+
+<span class="k">func</span> <span class="f">TestConcurrentCreates</span>(t *testing.T) {
+    h := <span class="f">routes</span>(&amp;Store{})
+    <span class="k">const</span> total = <span class="n">32</span>
+    statuses := <span class="f">make</span>(<span class="k">chan</span> <span class="k">int</span>, total)
+    <span class="k">var</span> wg sync.WaitGroup
+    <span class="k">for</span> i := <span class="n">0</span>; i &lt; total; i++ {
+        wg.<span class="f">Add</span>(<span class="n">1</span>)
+        <span class="k">go</span> <span class="k">func</span>() {
+            <span class="k">defer</span> wg.<span class="f">Done</span>()
+            statuses &lt;- <span class="f">request</span>(h, <span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/tasks&quot;</span>, `{<span class="s">&quot;title&quot;</span>:<span class="s">&quot;review&quot;</span>}`).Code
+        }()
+    }
+    wg.<span class="f">Wait</span>()
+    <span class="f">close</span>(statuses)
+    <span class="k">for</span> status := <span class="k">range</span> statuses {
+        <span class="k">if</span> status != http.StatusCreated {
+            t.<span class="f">Fatalf</span>(<span class="s">&quot;POST: got %d, want 201&quot;</span>, status)
+        }
+    }
+    w := <span class="f">request</span>(h, <span class="s">&quot;GET&quot;</span>, <span class="s">&quot;/tasks&quot;</span>, <span class="s">&quot;&quot;</span>)
+    <span class="k">var</span> tasks []Task
+    <span class="k">if</span> w.Code != http.StatusOK {
+        t.<span class="f">Fatalf</span>(<span class="s">&quot;GET: got %d, want 200&quot;</span>, w.Code)
+    }
+    <span class="k">if</span> err := json.<span class="f">Unmarshal</span>(w.Body.<span class="f">Bytes</span>(), &amp;tasks); err != <span class="k">nil</span> {
+        t.<span class="f">Fatal</span>(err)
+    }
+    <span class="k">if</span> <span class="f">len</span>(tasks) != total {
+        t.<span class="f">Fatalf</span>(<span class="s">&quot;got %d tasks, want %d&quot;</span>, <span class="f">len</span>(tasks), total)
+    }
+    <span class="k">for</span> i, task := <span class="k">range</span> tasks {
+        <span class="k">if</span> task.ID != i+<span class="n">1</span> {
+            t.<span class="f">Fatalf</span>(<span class="s">&quot;index %d: got ID %d&quot;</span>, i, task.ID)
+        }
+    }
+}
+
+<span class="k">func</span> <span class="f">TestValidationAndCompletion</span>(t *testing.T) {
+    h := <span class="f">routes</span>(&amp;Store{})
+    cases := []<span class="k">struct</span> {
+        method, path, body <span class="k">string</span>
+        want <span class="k">int</span>
+    }{
+        {<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/tasks&quot;</span>, <span class="s">&quot;{&quot;</span>, <span class="n">400</span>},
+        {<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/tasks&quot;</span>, `{<span class="s">&quot;title&quot;</span>:<span class="s">&quot;   &quot;</span>}`, <span class="n">400</span>},
+        {<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/tasks&quot;</span>, `{<span class="s">&quot;title&quot;</span>:<span class="s">&quot;x&quot;</span>,<span class="s">&quot;extra&quot;</span>:<span class="n">1</span>}`, <span class="n">400</span>},
+        {<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/tasks&quot;</span>, `{<span class="s">&quot;title&quot;</span>:<span class="s">&quot;x&quot;</span>} {}`, <span class="n">400</span>},
+        {<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/tasks&quot;</span>, `{<span class="s">&quot;title&quot;</span>:<span class="s">&quot;` + strings.Repeat(&quot;</span>x<span class="s">&quot;, 5000) + `&quot;</span>}`, <span class="n">413</span>},
+        {<span class="s">&quot;PATCH&quot;</span>, <span class="s">&quot;/tasks/99/done&quot;</span>, <span class="s">&quot;&quot;</span>, <span class="n">404</span>},
+        {<span class="s">&quot;POST&quot;</span>, <span class="s">&quot;/tasks&quot;</span>, `{<span class="s">&quot;title&quot;</span>:<span class="s">&quot;review&quot;</span>}`, <span class="n">201</span>},
+        {<span class="s">&quot;PATCH&quot;</span>, <span class="s">&quot;/tasks/1/done&quot;</span>, <span class="s">&quot;&quot;</span>, <span class="n">200</span>},
+        {<span class="s">&quot;PATCH&quot;</span>, <span class="s">&quot;/tasks/1/done&quot;</span>, <span class="s">&quot;&quot;</span>, <span class="n">200</span>},
+    }
+    <span class="k">for</span> _, tc := <span class="k">range</span> cases {
+        w := <span class="f">request</span>(h, tc.method, tc.path, tc.body)
+        <span class="k">if</span> w.Code != tc.want {
+            t.<span class="f">Fatalf</span>(<span class="s">&quot;%s %s: got %d, want %d&quot;</span>, tc.method, tc.path, w.Code, tc.want)
+        }
+        <span class="k">if</span> tc.method == <span class="s">&quot;PATCH&quot;</span> &amp;&amp; tc.want == <span class="n">200</span> {
+            <span class="k">var</span> task Task
+            <span class="k">if</span> err := json.<span class="f">Unmarshal</span>(w.Body.<span class="f">Bytes</span>(), &amp;task); err != <span class="k">nil</span> {
+                t.<span class="f">Fatal</span>(err)
+            }
+            <span class="k">if</span> task.ID != <span class="n">1</span> || !task.Done {
+                t.<span class="f">Fatalf</span>(<span class="s">&quot;unexpected task: %+v&quot;</span>, task)
+            }
+        }
+    }
+}</pre></div></div>
+<p>테스트는 두 개입니다.</p>
+<ol><li><strong>동시에 등록하기</strong>: 요청 32개를 한꺼번에 보낸 뒤, 할 일이 정확히 32개인지, 번호가 1번부터 차례대로인지 확인합니다.</li><li><strong>잘못된 요청 보내기</strong>: 깨진 JSON, 빈 제목, 너무 큰 본문, 없는 번호를 보내 약속한 답이 오는지 봅니다. 완료 처리를 두 번 해도 괜찮은지도 확인합니다.</li></ol>
+<div class="term post-code"><div class="term-bar"><i></i><i></i><i></i><span>powershell</span></div><div class="term-body"><pre><span class="c"># 전체 테스트</span>
+go test -v ./...
+
+<span class="c"># 지원되는 환경에서 데이터 레이스 검사</span>
+go test -race -count=<span class="n">10</span> ./...</pre></div></div>
+<p><code>-race</code>는 여러 고루틴이 같은 데이터를 잠금 없이 건드리는지 찾아 줍니다.</p>
+<blockquote><p>연습: 완료한 일만 보여 주는 GET /tasks?done=true를 추가해 보세요. 목록을 먼저 복사하고, 고르는 일은 잠금 밖에서 합니다. done에 이상한 값이 오면 어떻게 답할지도 정해 보세요.</p></blockquote>
+<p><img src="posts/go/task-api-cover.png" alt="Go 할 일 API 실습" loading="lazy"></p></article><p class="post-back"><a href="news/#blog">← 블로그 목록</a></p></div></section>
+<section class="final"><div class="wrap"><div class="grid-bg"><h2>30분 무료수업 받아보세요</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:01022244713">010-2224-4713</a></div></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>코드<b>듀오</b></span></a><a class="tel" href="tel:01022244713">010-2224-4713</a><a href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
+<div><h4>// 과목</h4><ul><li><a href="scratch/">블록 코딩 과외</a></li><li><a href="python/">파이썬 과외</a></li><li><a href="c-language/">C언어 과외</a></li><li><a href="java/">자바 과외</a></li><li><a href="web/">웹 개발 과외</a></li><li><a href="algorithm/">알고리즘 과외</a></li><li><a href="info/">정보 내신 과외</a></li><li><a href="ai-data/">AI·데이터 과외</a></li><li><a href="adult-portfolio/">성인·포트폴리오 과외</a></li></ul></div>
+<div><h4>// 지역별 학교</h4><ul><li><a href="region/강원특별자치도/">강원특별자치도</a></li><li><a href="region/경기도/">경기도</a></li><li><a href="region/경상남도/">경상남도</a></li><li><a href="region/경상북도/">경상북도</a></li><li><a href="region/대구광역시/">대구광역시</a></li><li><a href="region/대전광역시/">대전광역시</a></li><li><a href="region/부산광역시/">부산광역시</a></li><li><a href="region/서울특별시/">서울특별시</a></li><li><a href="region/세종특별자치시/">세종특별자치시</a></li><li><a href="region/울산광역시/">울산광역시</a></li><li><a href="region/인천광역시/">인천광역시</a></li><li><a href="region/전남광주통합특별시(광주)/">전남광주통합특별시(광주)</a></li><li><a href="region/전남광주통합특별시(전남)/">전남광주통합특별시(전남)</a></li><li><a href="region/전북특별자치도/">전북특별자치도</a></li><li><a href="region/제주특별자치도/">제주특별자치도</a></li><li><a href="region/충청남도/">충청남도</a></li><li><a href="region/충청북도/">충청북도</a></li></ul></div></div>
+<p class="copy">© 2026 코드듀오 · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털 · 각 학교와 제휴 관계가 없습니다</p></div></footer>
+
+<nav class="bar" aria-label="빠른 상담">
+  <a class="btn btn-ghost" href="tel:01022244713">전화</a>
+  <button class="btn btn-pri" type="button" data-open>무료 상담 신청</button>
+</nav>
+
+<a class="kakao-fab" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)">
+  <span class="kf-tip" aria-hidden="true"><span class="kf-typing"><i></i><i></i><i></i></span><span class="kf-msg">코딩 궁금한 거,<br><b>바로 물어보세요!</b></span></span>
+  <span class="kf-body"><span class="kf-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><b>TALK</b></span><span class="kf-txt">카톡 상담<small>1:1 채팅 상담</small></span><span class="kf-dot" aria-hidden="true"></span></span>
+</a>
+
+<dialog class="dlg" id="lead" aria-labelledby="leadTitle" data-at="1">
+  <div class="term-bar"><i></i><i></i><i></i><span>~/consult — new session</span><button class="x" type="button" aria-label="닫기" data-close>×</button></div>
+  <div class="inner">
+  <div class="prog" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div data-step="1">
+    <h2 id="leadTitle">어떤 수업이 필요하세요?</h2>
+    <p class="sub">과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p>
+    <div class="subjects" data-tiles></div>
+  </div>
+  <div data-step="2">
+    <h2>상담 신청</h2>
+    <p class="sub">30분 무료수업 · 확인 후 빠르게 연락드립니다</p>
+    <div class="picked"><span data-picked></span><button type="button" data-back>과목 변경</button></div>
+    <form class="form" id="form" novalidate>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-name">이름<span class="req" aria-hidden="true">*</span></label><input type="text" id="f-name" name="name" maxlength="40" required autocomplete="name" placeholder="학생 또는 학부모"></div>
+        <div class="field"><label class="lbl" for="f-phone">연락처<span class="req" aria-hidden="true">*</span></label><input type="tel" id="f-phone" name="phone" maxlength="20" required autocomplete="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="lbl" for="f-grade">학년</label><select id="f-grade" name="grade">
+          <option value="">선택</option><option>초등 저학년</option><option>초등 고학년</option><option>중1</option><option>중2</option><option>중3</option><option>고1</option><option>고2</option><option>고3</option><option>대학생</option><option>성인</option>
+        </select></div>
+        <div class="field"><label class="lbl" for="f-area">지역</label><select id="f-area" name="address"><option value="">선택</option><option>강원특별자치도</option><option>경기도</option><option>경상남도</option><option>경상북도</option><option>대구광역시</option><option>대전광역시</option><option>부산광역시</option><option>서울특별시</option><option>세종특별자치시</option><option>울산광역시</option><option>인천광역시</option><option>전남광주통합특별시(광주)</option><option>전남광주통합특별시(전남)</option><option>전북특별자치도</option><option>제주특별자치도</option><option>충청남도</option><option>충청북도</option><option>해외</option></select></div>
+      </div>
+      <div class="field"><label class="lbl" for="f-msg">요청사항 (선택)</label><textarea id="f-msg" name="message" rows="2" maxlength="900" placeholder="학교, 코딩 경험, 목표(내신·대회·프로젝트), 원하는 요일·시간"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="agree"><input type="checkbox" name="agree"> 상담을 위한 개인정보(이름·연락처) 수집·이용에 동의합니다.</label>
+      <p class="msg" role="alert"></p>
+      <button class="btn btn-pri" type="submit">무료 상담 신청하기</button>
+    </form>
+  </div>
+  <div data-step="3" class="done" role="status">
+    <span class="big" aria-hidden="true">✓ request sent · exit 0</span>
+    <h2>상담 신청이 접수되었습니다</h2>
+    <p><span data-picked></span> 상담을 위해 곧 연락드리겠습니다.<br>급하시면 전화 주세요.</p>
+    <div class="done-cta"><a class="btn btn-pri" href="tel:01022244713">010-2224-4713</a><a class="btn btn-kakao" href="https://pf.kakao.com/_muWeX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 바로 문의</a></div>
+  </div>
+  </div>
+</dialog>
+<script>window.SITE_CFG={"api":"https://firstteacher-api.firstteacher-api.workers.dev","tracks":[["블록 코딩","스크래치·엔트리","--c:#f87171;--fill:#f87171;--on:#0b1222"],["파이썬","Python 기초~활용","--c:#fb923c;--fill:#fb923c;--on:#0b1222"],["C언어","C · 포인터 · 구조체","--c:#facc15;--fill:#facc15;--on:#0b1222"],["자바","Java · 객체지향","--c:#4ade80;--fill:#4ade80;--on:#0b1222"],["웹 개발","HTML·CSS·JS","--c:#60a5fa;--fill:#60a5fa;--on:#0b1222"],["알고리즘","정보올림피아드·코딩테스트","--c:#818cf8;--fill:#818cf8;--on:#0b1222"],["정보 내신","정보 과목·수행평가","--c:#c084fc;--fill:#c084fc;--on:#0b1222"],["AI·데이터","데이터 분석·머신러닝","--c:#f1f5f9;--fill:#f1f5f9;--on:#0b1222"],["성인·포트폴리오","취업·이직·개인 프로젝트","--c:#f472b6;--fill:#f472b6;--on:#0b1222"]],"tag":"코드듀오","tel":"010-2224-4713"};</script>
+<script src="app.js?v=d394646a" defer></script>
+</body>
+</html>
