@@ -25,6 +25,90 @@
   ],
   "tag": "보안"
  },
+ "873ca227ba": {
+  "source": "ScienceDaily",
+  "date": "2026-12-04T23:20:33.000Z",
+  "orig": "Light reveals the invisible flaws in next-generation semiconductors",
+  "it": true,
+  "en": [
+   "A new analytical technique reveals hidden flaws in ultra-thin semiconductors by using light.",
+   "This discovery helps scientists create better materials for advanced electronics and quantum technologies."
+  ],
+  "title": "빛이 차세대 반도체의 보이지 않는 결함을 드러냅니다",
+  "ko": [
+   "새로운 분석 기법이 빛을 이용하여 초박막 반도체 속 숨겨진 결함을 밝혀냅니다.",
+   "이 발견은 과학자들이 첨단 전자기기와 양자 기술을 위한 더 우수한 소재를 만드는 데 도움을 줍니다."
+  ],
+  "tag": "반도체"
+ },
+ "34d0bc498d": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-04T15:16:26.000Z",
+  "orig": "‘They Should Be Dead’: How Snow Insects Survive Freezing Temps",
+  "it": true,
+  "en": [
+   "Snow insects stay alive and active in extreme freezing temperatures that kill most other organisms.",
+   "They achieve this by using various antifreeze strategies found across the animal kingdom."
+  ],
+  "title": "눈에 사는 곤충들이 영하의 추위에서 살아남는 법",
+  "ko": [
+   "눈 곤충들은 대부분의 다른 생물을 죽이는 극심한 영하의 온도에서도 살아남아 활동합니다.",
+   "그들은 동물계 전반에서 발견되는 다양한 부동액 전략을 활용하여 이를 달성합니다."
+  ],
+  "tag": "생명과학"
+ },
+ "6fed1caa13": {
+  "source": "New Scientist",
+  "date": "2026-12-04T14:00:00.000Z",
+  "orig": "OpenAI solved a huge problem in computer science and didn’t even notice",
+  "it": true,
+  "en": [
+   "An AI-generated mathematics paper published by OpenAI contains a solution to a much more difficult problem.",
+   "This discovery shows that no one at OpenAI realized what the model had achieved."
+  ],
+  "title": "오픈AI가 컴퓨터 과학의 거대한 문제를 자신들도 모르게 해결했습니다",
+  "ko": [
+   "오픈AI가 지난주 발표한 인공지능 생성 수학 논문에는 훨씬 더 어려운 문제에 대한 해결책이 포함되어 있는 것으로 밝혀졌습니다.",
+   "이 발견은 오픈AI 내의 그 누구도 인공지능 모델이 무엇을 달성했는지 알거나 알아차리지 못했음을 시사합니다."
+  ],
+  "tag": "AI"
+ },
+ "5bd2716a43": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-04T13:10:00.000Z",
+  "orig": "The Download: Air-breathing satellites and AI’s drug industry takeover",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "f4c0202f86": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-04T10:00:00.000Z",
+  "orig": "Here’s how AI is hijacking the drug industry from the inside",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "bce34ad747": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-04T10:00:00.000Z",
+  "orig": "Air-breathing engines are in a race for the lowest Earth orbits",
+  "it": true,
+  "en": [
+   "An international race is underway to gain dominion over the very low Earth orbit close to our atmosphere.",
+   "Teams are developing a novel propulsion system that uses Earth's wispy atmosphere to keep satellites in this orbit longer."
+  ],
+  "title": "공기를 흡수하는 엔진들이 가장 낮은 지구 궤도를 차지하기 위해 경쟁합니다",
+  "ko": [
+   "지구 대기에 가까운 초저궤도를 차지하기 위한 국제적인 경쟁이 벌어지고 있습니다.",
+   "여러 팀이 지구의 희박한 대기를 포집하여 위성이 이 궤도에 더 오래 머물 수 있게 해주는 새로운 추진 시스템을 개발하고 있습니다."
+  ],
+  "tag": "우주"
+ },
  "0ae6e265fb": {
   "source": "New Scientist",
   "date": "2026-12-03T16:01:00.000Z",
