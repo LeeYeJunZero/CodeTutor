@@ -252,9 +252,13 @@ const MAIN_FAQ = [
 ];
 
 // ───── 메인 ─────
+// 네이버 서치어드바이저 기준: 제목 40자, 설명 80자 이내
+const HOME_TITLE = `${NAME} | 1:1 실시간 화상 코딩 과외, 30분 무료수업`;
+const HOME_DESC = '녹화 강의가 아닌 1:1 실시간 화상 코딩 과외. 파이썬·C언어·자바·웹·알고리즘·정보 내신, 중·고생과 성인 모두. 30분 무료수업.';
+assert.ok(HOME_TITLE.length <= 40 && HOME_DESC.length <= 80, `메인 제목 ${HOME_TITLE.length}자, 설명 ${HOME_DESC.length}자`);
 page('', {
-  TITLE: `화상 코딩 과외 · 1:1 실시간 코딩 수업 | ${NAME}, 30분 무료수업`,
-  DESC: `녹화 강의 아닌 1:1 실시간 화상 코딩 과외. ${TRACKS.map((t) => t.n).join('·')}. 화면 공유·공동 코드 에디터로 같이 짜는 수업, 전국 중·고 학사일정 안내, 30분 무료수업 ☎ ${TEL}`,
+  TITLE: HOME_TITLE,
+  DESC: HOME_DESC,
   KEYWORDS: ['코딩 과외', '화상 코딩 과외', '온라인 코딩 과외', '1:1 코딩 과외', ...TRACKS.map((t) => `${t.n} 과외`)].join(','),
   JSONLD: orgLd([faqLd(MAIN_FAQ)]),
   MAIN: [hero('1:1 실시간<br><span>화상 코딩 과외</span>', '인강처럼 보기만 하는 수업이 아닙니다. 선생님과 같은 코드를 보며 직접 짜고, 막히면 그 자리에서 같이 풉니다.'), stats,
