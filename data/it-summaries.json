@@ -25,6 +25,88 @@
   ],
   "tag": "보안"
  },
+ "8b89cad041": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-08T17:00:00.000Z",
+  "orig": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+  "it": true,
+  "en": [
+   "Niantic Spatial has introduced an artificial intelligence model named Vega that creates accurate 3D maps from photos and sensor data.",
+   "This technology helps machines navigate the real world much faster than before."
+  ],
+  "title": "포켓몬 고 개발사가 현실 세계를 그대로 반영하는 AI 모델을 만들었습니다",
+  "ko": [
+   "니아닉 스페이셜은 사진과 센서 데이터로부터 정확한 3차원 지도를 생성하는 베가라는 인공지능 모델을 도입했습니다.",
+   "이 기술은 기계들이 이전보다 훨씬 더 빠르게 현실 세계를 탐색할 수 있도록 돕습니다."
+  ],
+  "tag": "AI"
+ },
+ "cd2ee66cf3": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-08T15:54:39.000Z",
+  "orig": "Energy Systems for the Future",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "에너지"
+ },
+ "b07affc122": {
+  "source": "New Scientist",
+  "date": "2026-12-08T14:00:00.000Z",
+  "orig": "AI doomerism has gone mainstream but often overlooks the real risks",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "1e6fb62964": {
+  "source": "New Scientist",
+  "date": "2026-12-08T13:14:14.000Z",
+  "orig": "UK social media ban may force tech companies to drop infinite scrolling",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "c0c873bd3c": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-08T13:10:00.000Z",
+  "orig": "The Download: The retro tech revival and AI’s communication problem",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "AI"
+ },
+ "02d17f1b97": {
+  "source": "ScienceDaily",
+  "date": "2026-12-08T12:30:59.000Z",
+  "orig": "AI reveals a hidden weakness in the deadliest form of brain cancer",
+  "it": true,
+  "en": [
+   "Scientists have discovered hidden rules that let glioblastoma cells change their identities and avoid treatment.",
+   "Researchers made these aggressive cancer cells less dangerous by manipulating key molecular switches."
+  ],
+  "title": "AI가 가장 치명적인 형태의 뇌암에서 숨겨진 약점을 밝혀냈습니다",
+  "ko": [
+   "과학자들은 교모세포종 세포가 정체성을 바꾸고 치료를 피할 수 있게 하는 숨겨진 규칙들을 발견했습니다.",
+   "연구원들은 핵심 분자 스위치를 조작하여 이 공격적인 암세포들을 덜 위험하게 만들었습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "a8521b89eb": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-08T09:40:15.000Z",
+  "orig": "Why nostalgia and retro tech went mainstream this year",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
  "2c0989a30a": {
   "source": "MIT Technology Review",
   "date": "2026-12-07T18:28:21.000Z",
