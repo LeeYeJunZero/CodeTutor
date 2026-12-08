@@ -25,6 +25,52 @@
   ],
   "tag": "보안"
  },
+ "2c0989a30a": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-07T18:28:21.000Z",
+  "orig": "AI’s cryptography scare exposed a communication problem that isn’t going away",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "05de62c44a": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-07T15:30:54.000Z",
+  "orig": "What Can We Learn From the Absurdity of Boltzmann Brains?",
+  "it": true,
+  "en": [
+   "Statistical mechanics suggests a mind-bending idea that we could be disembodied brains existing at the end of the universe.",
+   "Exploring this strange concept provides useful theoretical insights for physics."
+  ],
+  "title": "볼츠만 뇌의 터무니없는 가상에서 무엇을 배울 수 있을까요?",
+  "ko": [
+   "통계역학은 우리가 우주 끝에 존재하는 형체 없는 뇌일 수도 있다는 놀라운 아이디어를 제시합니다.",
+   "이 이상한 개념을 탐구하는 것은 물리학을 위한 유용한 이론적 통찰을 제공합니다."
+  ],
+  "tag": "물리"
+ },
+ "ed33ec441b": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-07T13:10:00.000Z",
+  "orig": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "df339cd043": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-07T11:21:08.000Z",
+  "orig": "OpenAI’s chief scientist: “We must establish a stopping point”",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
  "7b21dbe98a": {
   "source": "ScienceDaily",
   "date": "2026-12-05T22:38:35.000Z",
