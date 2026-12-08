@@ -5,9 +5,8 @@ import assert from 'node:assert';
 import { describeSchool, studyGuide } from './school-guide.mjs';
 import { md, frontMatter } from './md.mjs';
 
-// 이름·도메인·전화는 여기만 바꾸고 다시 빌드
+// 이름·도메인은 여기만 바꾸고 다시 빌드
 const NAME = '코드듀오', NAME_HTML = '코드<b>듀오</b>', SITE = 'https://codeduo.kr/';
-const TEL = '010-2224-4713', TEL_RAW = TEL.replace(/\D/g, '');
 const KAKAO = 'https://pf.kakao.com/_muWeX/chat'; // 카카오톡 채널 1:1 채팅
 // shortcut: 상담 접수·텔레그램 알림은 퍼스트티쳐 Worker 를 같이 씀 → Worker ALLOWED_ORIGINS 에 새 도메인 추가해야 접수됨
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -122,15 +121,15 @@ const count = (list) => `중 ${list.filter((s) => s.lv === '중').length} · 고
 const tpl = fs.readFileSync('template.html', 'utf8');
 // CSS·JS 주소에 내용 해시를 붙여 바뀌면 브라우저가 새로 받게 함 (Pages 캐시 10분)
 const V = (await import('node:crypto')).createHash('md5').update(['style.css', 'app.js', 'school.js'].map((f) => fs.readFileSync(f, 'utf8')).join('')).digest('hex').slice(0, 8);
-const CFG = JSON.stringify({ tracks: TRACKS.map((t) => [t.n, t.sub, vars(t)]), tag: NAME, tel: TEL }).replace(/</g, '\\u003c');
+const CFG = JSON.stringify({ tracks: TRACKS.map((t) => [t.n, t.sub, vars(t)]), tag: NAME }).replace(/</g, '\\u003c');
 const areaOptions = [...SIDO, '해외'].map((a) => `<option>${esc(a)}</option>`).join('');
 const pages = [];
-const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a class="tel" href="tel:${TEL_RAW}">${TEL}</a><a href="${KAKAO}" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
+const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a href="${KAKAO}" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
 <div><h4>// 과목</h4><ul>${TRACKS.map((t) => `<li><a href="${t.slug}/">${t.n} 과외</a></li>`).join('')}</ul></div>
 <div><h4>// 지역별 학교</h4><ul>${SIDO.map((r) => `<li><a href="region/${r}/">${esc(r)}</a></li>`).join('')}</ul></div></div>
 <p class="copy">© ${new Date().getFullYear()} ${NAME} · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털 · 각 학교와 제휴 관계가 없습니다</p>`;
 const orgLd = (extra = []) => JSON.stringify({ '@context': 'https://schema.org', '@graph': [{
-  '@type': 'EducationalOrganization', name: NAME, url: SITE, telephone: '+82-' + TEL.slice(1),
+  '@type': 'EducationalOrganization', name: NAME, url: SITE,
   description: '1:1 실시간 화상 코딩 과외. 블록 코딩·파이썬·C언어·자바·웹·알고리즘·정보 내신·AI 데이터. 30분 무료수업.',
   areaServed: 'KR', knowsAbout: TRACKS.map((t) => t.n)
 }, ...extra] }).replace(/</g, '\\u003c');
@@ -138,7 +137,7 @@ const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({
 function page(path, v) {
   const depth = path.split('/').filter(Boolean).length;
   const all = { BASE: depth ? `<base href="${'../'.repeat(depth)}">\n` : '', PRESET: '', SCHOOL: '', EXTRA: '', AREA_OPTIONS: areaOptions, FOOT: foot,
-    URL: SITE + encodeURI(path), JSONLD: orgLd(), V, NAME, NAME_HTML, TEL, TEL_RAW, KAKAO, CFG, ...v };
+    URL: SITE + encodeURI(path), JSONLD: orgLd(), V, NAME, NAME_HTML, KAKAO, CFG, ...v };
   all.OG_TITLE ??= all.TITLE.split(' | ')[0];
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => { assert.ok(k in all, `빠진 값: ${k} (${path})`); return all[k]; });
   if (path) fs.mkdirSync(path, { recursive: true });
@@ -154,14 +153,14 @@ const hero = (h1, desc, top = '<span class="tag">LIVE · 1:1 화상 코딩 과�
     <h1 id="heroTitle">${h1}</h1>
     <p class="desc">${desc}</p>
     <ul class="facts"><li>녹화 강의 X — 선생님과 실시간 1:1</li><li>화면 공유 + 공동 코드 에디터로 같이 코딩</li><li>30분 무료수업 · 상담·매칭 무료</li></ul>
-    <div class="hero-cta"><button class="btn btn-pri" type="button" data-open>30분 무료수업 신청</button><a class="btn btn-ghost" href="tel:${TEL_RAW}">${TEL}</a></div>
+    <div class="hero-cta"><button class="btn btn-pri" type="button" data-open>30분 무료수업 신청</button></div>
   </div>
   ${picker}
 </div></section>`;
 const crumb = (items) => `<nav class="crumbs" aria-label="현재 위치">${items.map(([t, h]) => (h ? `<a href="${h}">${esc(t)}</a>` : esc(t))).join(' / ')}</nav>`;
 const sec = (cls, h2, lead, body, id = '') => `<section class="doc ${cls}"${id ? ` id="${id}"` : ''}><div class="wrap"><h2>${h2}</h2>${lead ? `<p class="lead">${lead}</p>` : ''}${body}</div></section>`;
 const head = (eyebrow, h2, p) => `<div class="sec-head"><span class="eyebrow">${eyebrow}</span><h2>${h2}</h2><p>${p}</p></div>`;
-const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div class="grid-bg"><h2>${t}</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> <a class="btn btn-ghost" href="tel:${TEL_RAW}">${TEL}</a></div></div></section>`;
+const final = (t = '30분 무료수업 받아보세요') => `<section class="final"><div class="wrap"><div class="grid-bg"><h2>${t}</h2><p>과목과 연락처만 남기면 바로 연락드립니다</p><button class="btn btn-pri" type="button" data-open>무료 상담 신청</button> </div></div></section>`;
 const faqHtml = (faq) => `<div class="faq" style="max-width:none">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 // 과목 카드 아래 '실행 결과' 애니메이션. --d 는 등장 순번(코드 줄 다음 번호부터), 9초 반복
 const D = (d, cls = '') => `class="${cls}" style="--d:${d}"`;
@@ -273,7 +272,7 @@ for (const t of TRACKS) {
   page(`${t.slug}/`, {
     PRESET: t.n,
     TITLE: `${t.n} 과외 · 화상 ${t.n} 1:1 실시간 수업 | ${NAME}`,
-    DESC: `${t.n} 과외(${t.sub}). ${t.about.split('. ')[0]}. 학년별 수업·로드맵 안내, 1:1 실시간 화상 수업, 30분 무료수업 ☎ ${TEL}`,
+    DESC: `${t.n} 과외(${t.sub}). ${t.about.split('. ')[0]}. 학년별 수업·로드맵 안내, 1:1 실시간 화상 수업, 30분 무료수업`,
     KEYWORDS: [`${t.n} 과외`, `화상 ${t.n} 과외`, `온라인 ${t.n} 과외`, `${t.sub} 과외`, '코딩 과외'].join(','),
     JSONLD: orgLd([faqLd(t.faq)]),
     MAIN: [hero(`${t.n} 과외<br><span>1:1 실시간 화상</span>`, t.about, crumb([[NAME, './'], [`${t.n} 과외`]])),
@@ -384,7 +383,7 @@ for (const r of SIDO) {
   const cities = citiesOf(r);
   page(`region/${r}/`, {
     TITLE: `${r} 중·고 학사일정 · 코딩 과외 | ${NAME}`,
-    DESC: `${r} 중학교·고등학교 학교 정보, 학사일정, 급식표. ${r} 어디서든 1:1 실시간 화상 코딩 과외, 30분 무료수업 ☎ ${TEL}`,
+    DESC: `${r} 중학교·고등학교 학교 정보, 학사일정, 급식표. ${r} 어디서든 1:1 실시간 화상 코딩 과외, 30분 무료수업`,
     KEYWORDS: [`${r} 코딩 과외`, `${r} 학사일정`, ...cities.slice(0, 15).map((c) => `${c} 코딩 과외`)].join(','),
     MAIN: [hero(`${esc(r)}<br><span>화상 코딩 과외</span>`, `${esc(r)} 어디서든 집에서 받는 1:1 실시간 코딩 수업. 학원 오가는 시간 없이 같은 수업을 받을 수 있습니다.`, crumb([[NAME, './'], ['학교 정보', 'schools/'], [r]])),
       sec('', `${esc(r)} 시·군·구`, '시·군·구를 누르면 학교 목록이 열립니다', `<div class="areas-grid">${cities.map((c) => `<a class="area-card" href="region/${r}/${c}/"><h3>${esc(c)}</h3><p>${count(SCHOOLS.filter((s) => s.region === r && s.city === c))}</p></a>`).join('')}</div>`),
@@ -394,7 +393,7 @@ for (const r of SIDO) {
     const local = SCHOOLS.filter((s) => s.region === r && s.city === c);
     page(`region/${r}/${c}/`, {
       TITLE: `${c} 코딩 과외 · 중·고 학사일정 | ${r} ${c} 1:1 화상 코딩`,
-      DESC: `${r} ${c} 중·고 ${local.length}곳 학사일정·급식표. ${local.slice(0, 6).map((s) => s.short).join('·')} 학생 1:1 실시간 화상 코딩 과외, 30분 무료수업 ☎ ${TEL}`,
+      DESC: `${r} ${c} 중·고 ${local.length}곳 학사일정·급식표. ${local.slice(0, 6).map((s) => s.short).join('·')} 학생 1:1 실시간 화상 코딩 과외, 30분 무료수업`,
       KEYWORDS: [`${c} 코딩 과외`, `${c} 파이썬 과외`, `${c} 정보 과외`, ...local.slice(0, 12).map((s) => `${s.short} 학사일정`)].join(','),
       MAIN: [hero(`${esc(c)} 코딩 과외<br><span>학교별 학사일정</span>`, `${esc(r)} ${esc(c)} 중·고 ${local.length}곳. 학교를 누르면 학사일정·급식표와 학교 정보를 볼 수 있습니다.`, crumb([[NAME, './'], [r, `region/${r}/`], [c]])),
         sec('', `${esc(c)} 학교`, '', schoolLinks(local)),
@@ -413,7 +412,7 @@ for (const s of SCHOOLS) {
   page(`school/${s.code}/`, {
     SCHOOL: esc(s.name),
     TITLE: `${s.name} 학사일정 · 급식표 · 코딩 과외 | ${s.region} ${s.city}`,
-    DESC: `${s.name}(${s.region} ${s.city}) 이번 달 학사일정, 이번 주 급식표, 학교 정보. ${s.short} 정보 내신·파이썬·알고리즘 1:1 실시간 화상 코딩 과외, 30분 무료수업 ☎ ${TEL}`,
+    DESC: `${s.name}(${s.region} ${s.city}) 이번 달 학사일정, 이번 주 급식표, 학교 정보. ${s.short} 정보 내신·파이썬·알고리즘 1:1 실시간 화상 코딩 과외, 30분 무료수업`,
     KEYWORDS: [`${s.name} 학사일정`, `${s.short} 학사일정`, `${s.short} 급식`, `${s.name} 급식표`, `${s.short} 코딩 과외`, `${s.short} 정보 내신`].map(esc).join(','),
     JSONLD: orgLd([{ '@type': s.lv === '고' ? 'HighSchool' : 'MiddleSchool', name: s.name, ...(s.year ? { foundingDate: String(s.year) } : {}), ...(s.home ? { sameAs: s.home } : {}),
       address: { '@type': 'PostalAddress', streetAddress: s.addr, addressLocality: s.city, addressRegion: s.region, addressCountry: 'KR' } }]),
