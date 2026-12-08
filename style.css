@@ -500,3 +500,7 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .post video{display:block;max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .post .post-code pre{white-space:pre;word-break:normal;overflow-x:auto}
 @media (max-width:560px){.post-card[open] summary{top:58px}.news-term .term-body{padding:18px 12px}.post-card .post{padding:20px 14px}}
+
+/* 목업 안내 */
+.mock-banner { position: relative; z-index: 1000; background: #111; color: #fff; font-size: 13px; line-height: 1.5; text-align: center; padding: 8px 16px; font-weight: 600; }
+.mock-note p { margin: 0 0 16px; line-height: 1.6; }

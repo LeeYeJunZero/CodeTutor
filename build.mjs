@@ -10,7 +10,6 @@ const NAME = '코드듀오', NAME_HTML = '코드<b>듀오</b>', SITE = 'https://
 const TEL = '010-2224-4713', TEL_RAW = TEL.replace(/\D/g, '');
 const KAKAO = 'https://pf.kakao.com/_muWeX/chat'; // 카카오톡 채널 1:1 채팅
 // shortcut: 상담 접수·텔레그램 알림은 퍼스트티쳐 Worker 를 같이 씀 → Worker ALLOWED_ORIGINS 에 새 도메인 추가해야 접수됨
-const API = 'https://firstteacher-api.firstteacher-api.workers.dev';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // ───── 코드 카드용 간단 구문 강조 ─────
@@ -123,7 +122,7 @@ const count = (list) => `중 ${list.filter((s) => s.lv === '중').length} · 고
 const tpl = fs.readFileSync('template.html', 'utf8');
 // CSS·JS 주소에 내용 해시를 붙여 바뀌면 브라우저가 새로 받게 함 (Pages 캐시 10분)
 const V = (await import('node:crypto')).createHash('md5').update(['style.css', 'app.js', 'school.js'].map((f) => fs.readFileSync(f, 'utf8')).join('')).digest('hex').slice(0, 8);
-const CFG = JSON.stringify({ api: API, tracks: TRACKS.map((t) => [t.n, t.sub, vars(t)]), tag: NAME, tel: TEL }).replace(/</g, '\\u003c');
+const CFG = JSON.stringify({ tracks: TRACKS.map((t) => [t.n, t.sub, vars(t)]), tag: NAME, tel: TEL }).replace(/</g, '\\u003c');
 const areaOptions = [...SIDO, '해외'].map((a) => `<option>${esc(a)}</option>`).join('');
 const pages = [];
 const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a class="tel" href="tel:${TEL_RAW}">${TEL}</a><a href="${KAKAO}" target="_blank" rel="noopener" data-kakao>카카오톡 채널 상담 →</a><p style="margin:0">녹화 강의가 아닌 1:1 실시간 화상 코딩 과외 · 상담 접수 후 순차 연락</p></div>
