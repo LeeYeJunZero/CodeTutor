@@ -3,6 +3,7 @@ title: 동시에 눌러도 번호가 안 겹치는 할 일 API, Go로 만들기
 date: 2026-12-04
 summary: 요청 32개가 한꺼번에 들어와도 할 일이 사라지거나 번호가 겹치지 않아야 합니다. Mutex로 저장소를 지키고 httptest로 확인합니다.
 tags: Go
+naver: 224495029909
 ---
 
 ![Go로 만드는 할 일 API](posts/go/task-api-hero.png)

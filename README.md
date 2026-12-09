@@ -63,6 +63,7 @@
 | [style.css](style.css) | 디자인과 애니메이션 전부 |
 | [app.js](app.js) | 동작 줄이기, 뉴스 탭, 번역 버튼, 블로그 펼침 |
 | [fetch-news.mjs](fetch-news.mjs) | 과학·기술 매체 RSS 수집 |
+| [fetch-blog.mjs](fetch-blog.mjs) | 네이버 블로그 RSS → `data/blog-naver.json` (빌드할 때마다, Rust·Go 자동 분류) |
 | [summarize.mjs](summarize.mjs) | 새 기사만 Gemini로 요약·번역해 저장 |
 | [md.mjs](md.mjs) | 블로그용 작은 마크다운 변환기 |
 | [.github/workflows/pages.yml](.github/workflows/pages.yml) | 푸시할 때 + 매일 아침 6시 자동 수집·번역·빌드·배포 |
@@ -173,6 +174,15 @@ document.querySelectorAll('[data-tr]').forEach((b) => b.addEventListener('click'
 - 탭 주소 `#it`·`#blog`·`#notice`로 들어오면 그 탭을 바로 엽니다(`history.replaceState`).
 
 ### 2. 마크다운 블로그
+
+**네이버 블로그 자동 가져오기** — `build.mjs`가 맨 먼저 `fetch-blog.mjs`를 불러 [네이버 블로그](https://blog.naver.com/tqtq2224) RSS를 읽고 `data/blog-naver.json`에 새 글을 더합니다. Actions가 매일 아침 6시와 푸시할 때 빌드하므로 하루 한 번 이상 자동으로 갱신됩니다. (Actions에서 받은 파일은 커밋하지 않아서, RSS 목록에서 밀려난 아주 옛 글은 로컬에서 빌드·커밋해 둔 것만 남습니다.)
+
+- 분류: 네이버 카테고리가 `Rust`·`Go`면 그대로, 아니면 제목 앞머리(`Rust …`, `Go …`, `Golang …`)로. 둘 다 아니면(게임 글 등) 개발 블로그 목록에는 넣지 않습니다.
+- 제목 `Rust 구현·설계 08 | …`에서 연재 이름과 편 번호를 읽어 카드에 `Rust 구현·설계 · 08편`처럼 붙입니다. 새 편이 올라오면 다음 빌드에 자동으로 붙고, 첫 화면 숫자(`N편 개발 블로그`)도 늘어납니다.
+- 사이트에 옮겨 둔 글(`posts/*.md`)은 머리말 `naver: 글 번호`로 네이버 글과 짝지어 두 번 나오지 않게 하고, 나머지는 네이버로 가는 카드(`네이버 ↗`, 7일 안이면 `NEW`)로 보여 줍니다.
+- 네이버에서 받아 오지 못한 날은 전에 받아 둔 글로 빌드합니다.
+
+![네이버 글 카드](docs/images/blog-naver.png)
 
 - `posts/글주소.md`에 머리말(`title`, `date`, `summary`, `tags`)과 본문을 쓰면 빌드가 `blog/글주소/` 페이지를 만들고 뉴스 페이지 목록에도 넣습니다.
 - 이름이 `_`로 시작하는 파일은 초안이라 건너뜁니다.

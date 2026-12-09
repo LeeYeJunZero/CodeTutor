@@ -3,6 +3,7 @@ title: String, &str, &mut String 중 무엇을 받아야 할까?
 date: 2026-12-02
 summary: 함수가 값을 보관하는지, 읽기만 하는지, 고치는지만 정하면 매개변수 타입이 정해집니다. 소유권을 함수 설계로 익혀 봅니다.
 tags: Rust
+naver: 224500896711
 ---
 
 ![소유권과 빌림](posts/rust/3-1.png)

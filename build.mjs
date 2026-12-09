@@ -136,15 +136,11 @@ function page(path, v) {
 
 const term = (title, body, cls = '') => `<div class="term ${cls}"><div class="term-bar"><i></i><i></i><i></i><span>${title}</span></div><div class="term-body">${body}</div></div>`;
 const tiles = TRACKS.map((t) => `<a class="subj" style="${vars(t)}" href="${t.slug}/"><span>${t.n}</span><i>${t.sub}</i></a>`).join('');
-// 네이버 블로그 최근 글 3개 (빌드할 때 RSS, 매일 아침 다시 빌드). 못 받아 오면 글 목록 없이 블로그 칸만
-// shortcut: RSS 를 정규식으로 읽음, 네이버 RSS 형식이 바뀌면 XML 파서로
+// 네이버 블로그 글: fetch-blog.mjs 가 RSS 에서 받아 data/blog-naver.json 에 더함 (못 받으면 전에 받아 둔 글로)
+await import('./fetch-blog.mjs');
 const BLOG = 'https://blog.naver.com/tqtq2224';
-const blogPosts = await fetch('https://rss.blog.naver.com/tqtq2224.xml', { signal: AbortSignal.timeout(8000) }).then((r) => r.text())
-  .then((x) => [...x.matchAll(/<item>[\s\S]*?<category><!\[CDATA\[(.*?)\]\]><\/category>[\s\S]*?<title><!\[CDATA\[(.*?)\]\]><\/title>[\s\S]*?<guid>(.*?)<\/guid>[\s\S]*?<pubDate>(.*?)<\/pubDate>/g)]
-    .filter((m) => m[3].startsWith(BLOG + '/')).slice(0, 3)
-    .map(([, cat, title, link, d]) => ({ cat, title, link, t: Date.parse(d), date: new Date(Date.parse(d) + 9 * 3600e3).toISOString().slice(5, 10).replace('-', '.') })))
-  .catch(() => []);
-if (!blogPosts.length) console.warn('블로그 RSS 를 못 받아 와서 최근 글 없이 만듭니다');
+const NAVER = fs.existsSync('data/blog-naver.json') ? JSON.parse(fs.readFileSync('data/blog-naver.json', 'utf8')) : [];
+const blogPosts = NAVER.slice(0, 3).map((p) => ({ ...p, link: `${BLOG}/${p.id}`, date: p.date.slice(5).replace('-', '.') }));
 const blogCard = `<div class="blog-card"><a class="bc-head" href="${BLOG}" target="_blank" rel="noopener"><i class="bc-n" aria-hidden="true">N</i><span><b>예준의 블로그</b><small>IT와 게임에 대해 · blog.naver.com/tqtq2224</small></span><em>블로그 가기 ↗</em></a>${blogPosts.length ? `<ul>${blogPosts.map((p, i) => `<li style="--d:${i}"><a href="${esc(p.link)}" target="_blank" rel="noopener"><code>${esc(p.cat)}</code><span>${esc(p.title)}</span>${Date.now() - p.t < 7 * 864e5 ? '<b>NEW</b>' : ''}<time>${p.date}</time></a></li>`).join('')}</ul>` : ''}</div>`;
 const picker = `<div class="picker">${term('~/leeyejunzero — skills', `<p class="prompt">leeyejunzero skills --list <span class="cursor"></span></p><h2>제가 가진 스킬이에요</h2><p>누르면 그 스킬로 만든 프로젝트를 볼 수 있어요</p><div class="subjects">${blogCard}${tiles}</div>`)}</div>`;
 const ghBtn = (label = 'GitHub 보기') => `<a class="btn btn-pri" href="${GITHUB}" target="_blank" rel="noopener">${label}</a>`;
@@ -261,15 +257,20 @@ const POSTS = (fs.existsSync('posts') ? fs.readdirSync('posts') : []).filter((f)
   const slug = f.slice(0, -3);
   assert.ok(meta.title && /^\d{4}-\d{2}-\d{2}$/.test(meta.date || ''), `posts/${f}: title·date(YYYY-MM-DD) 필요`);
   assert.ok(/^[a-z0-9-]+$/.test(slug), `posts/${f}: 파일 이름은 영문 소문자·숫자·- 만`);
-  return { ...meta, slug, tags: (meta.tags || '').split(',').map((t) => t.trim()).filter(Boolean), html: md(body, codeBlock) };
+  return { ...meta, slug, tags: (meta.tags || '').split(',').map((t) => t.trim()).filter(Boolean), html: md(body, codeBlock), nv: NAVER.find((n) => n.id === meta.naver) };
 }).sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
+// 사이트에 옮겨 둔 글이 없는 네이버 Rust·Go 글 → 네이버로 가는 카드 (새 글은 여기로 자동으로 들어옴)
+const NAVER_ONLY = NAVER.filter((n) => n.kind && !POSTS.some((p) => p.naver === n.id));
+const DEV_POSTS = POSTS.length + NAVER_ONLY.length;
+// 제목 'Rust 구현·설계 08 | …' → 연재 이름 'Rust 구현·설계', 편 '08편'
+const series = (title) => { const m = (title || '').match(/^(.+?)\s*(\d{1,3})?\s*\|/); return m ? `${m[1]}${m[2] ? ` · ${m[2]}편` : ''}` : ''; };
 
-const stats = `<div class="stats"><div class="wrap"><a href="#tracks"><b>${TRACKS.length}<em>개</em></b><span>스킬</span></a><a href="#projects"><b>${PROJECTS.length}<em>개</em></b><span>공개 프로젝트</span></a><a href="#how"><b>1<em>개</em></b><span>진행 중 프로젝트</span></a><a href="news/#blog"><b>${POSTS.length}<em>편</em></b><span>개발 블로그</span></a></div></div>`;
+const stats = `<div class="stats"><div class="wrap"><a href="#tracks"><b>${TRACKS.length}<em>개</em></b><span>스킬</span></a><a href="#projects"><b>${PROJECTS.length}<em>개</em></b><span>공개 프로젝트</span></a><a href="#how"><b>1<em>개</em></b><span>진행 중 프로젝트</span></a><a href="news/#blog"><b>${DEV_POSTS}<em>편</em></b><span>개발 블로그</span></a></div></div>`;
 const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const what = `<section><div class="wrap">${head('WHAT I DO', '이런 걸 만들어요', '게임부터 웹 사이트, 데이터 자동화까지 직접 만들고 끝까지 올립니다')}<div class="cards">
   <div class="card"><span class="ico" aria-hidden="true">${svg('<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>')}</span><h3>게임 개발</h3><p>Unreal 5와 Unity로 캐릭터 모델링·애니메이션·전투·AI를 구현합니다.</p></div>
   <div class="card"><span class="ico" aria-hidden="true">${svg('<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>')}</span><h3>웹 사이트</h3><p>프레임워크 없이 수천 쪽짜리 사이트를 만들고 도메인까지 붙여 배포합니다.</p></div>
-  <div class="card"><span class="ico" aria-hidden="true">${svg('<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/>')}</span><h3>보안 설계</h3><p>E2EE · 키 관리 · 데이터 폐기까지, 서버도 못 읽는 메신저를 설계하고 있습니다.</p></div>
+  <div class="card"><span class="ico" aria-hidden="true">${svg('<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/>')}</span><h3>서비스 기획</h3><p>기업 · 기관용 협업 플랫폼을 기획하고 있습니다. 업무 흐름 구성과 AI 자동화가 핵심입니다.</p></div>
   <div class="card"><span class="ico" aria-hidden="true">${svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>')}</span><h3>공부 기록</h3><p>Rust·Go를 공부하며 막혔던 부분을 예제와 함께 블로그에 씁니다.</p></div>
 </div></div></section>`;
 const projects = `<section id="projects" class="white"><div class="wrap">${head('PROJECTS', '프로젝트', '공개 저장소에 있는 작업입니다. 사이트는 실제로 열어 볼 수 있어요')}<div class="cards">${PROJECTS.map(projCard).join('')}</div>
@@ -348,7 +349,7 @@ ${OUTLETS.map((o) => { const list = IT_ITEMS.filter((x) => x.source === o).slice
   : '<p class="out">뉴스를 불러오는 중입니다. 잠시 후 다시 확인해 주세요.</p>';
 
 // 제목을 누르면 다른 페이지로 가지 않고 그 자리에서 글이 펼쳐짐
-const postCard = (p) => `<details class="post-card"><summary><div class="news-meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time></div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</summary><article class="post">${p.html}</article></details>`;
+const postCard = (p) => `<details class="post-card"><summary><div class="news-meta"><time datetime="${p.date}">${p.date.replace(/-/g, '.')}</time>${p.nv ? `<span class="series">${esc(series(p.nv.title))}</span>` : ''}</div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</summary><article class="post">${p.html}</article></details>`;
 for (const p of POSTS) {
   page(`blog/${p.slug}/`, {
     TITLE: `${p.title} | ${NAME} 블로그`,
@@ -362,10 +363,13 @@ for (const p of POSTS) {
 }
 
 // 블로그 하위 탭: 글 머리말 tags 에 Rust·Go 가 있으면 그 탭으로, 없으면 '기타'
+// 네이버에만 있는 글은 fetch-blog.mjs 가 정한 kind(Rust·Go)로
 const blogOf = (p) => ['Rust', 'Go'].find((b) => p.tags.some((t) => t.toLowerCase() === b.toLowerCase())) || '기타';
-const BLOGS = ['Rust', 'Go', ...(POSTS.some((p) => blogOf(p) === '기타') ? ['기타'] : [])].map((b) => [b, POSTS.filter((p) => blogOf(p) === b)]);
+const naverCard = (n) => `<a class="post-card post-link" href="${BLOG}/${esc(n.id)}" target="_blank" rel="noopener"><div class="news-meta"><time datetime="${n.date}">${n.date.replace(/-/g, '.')}</time>${series(n.title) ? `<span class="series">${esc(series(n.title))}</span>` : ''}${Date.now() - n.t < 7 * 864e5 ? '<b class="new">NEW</b>' : ''}</div><h3>${esc(n.title.replace(/^.+?\|\s*/, ''))}</h3>${n.excerpt ? `<p>${esc(n.excerpt)}…</p>` : ''}</a>`;
+const ALL_POSTS = [...POSTS.map((p) => ({ kind: blogOf(p), date: p.date, html: postCard(p) })), ...NAVER_ONLY.map((n) => ({ kind: n.kind, date: n.date, html: naverCard(n) }))].sort((a, b) => b.date.localeCompare(a.date));
+const BLOGS = ['Rust', 'Go', ...(ALL_POSTS.some((p) => p.kind === '기타') ? ['기타'] : [])].map((b) => [b, ALL_POSTS.filter((p) => p.kind === b)]);
 const blogBody = `<div class="outlet-tabs">${outletBtn('all', '전체 글')}${BLOGS.map(([b, l]) => outletBtn(b, b, l.length)).join('')}</div>
-${BLOGS.map(([b, l]) => `<div class="outlet" data-outlet="${b}" style="--oc:${oc(b)[0]}"><div class="outlet-h">${badge(b)}<div><b>${b}</b><small>${oc(b)[2]}</small></div><em>${l.length}건</em></div>${l.length ? `<div class="post-grid">${l.map(postCard).join('')}</div>` : '<p class="out">// 첫 글을 준비하고 있습니다.</p>'}</div>`).join('')}`;
+${BLOGS.map(([b, l]) => `<div class="outlet" data-outlet="${b}" style="--oc:${oc(b)[0]}"><div class="outlet-h">${badge(b)}<div><b>${b}</b><small>${oc(b)[2]}</small></div><em>${l.length}건</em></div>${l.length ? `<div class="post-grid">${l.map((p) => p.html).join('')}</div>` : '<p class="out">// 첫 글을 준비하고 있습니다.</p>'}</div>`).join('')}`;
 
 const tabBtn = (k, label, n) => `<button type="button" role="tab" data-filter="${k}"${k === 'all' ? ' aria-selected="true"' : ''}>${label}${n != null ? ` <em>${n}</em>` : ''}</button>`;
 page('news/', {
@@ -373,7 +377,7 @@ page('news/', {
   DESC: `수학 난제·과학 발견·기술 발전 뉴스 요약과 ${NAME} 블로그, 공지를 한곳에서. ${IT.items[0]?.title || NEWS[0].title}`,
   KEYWORDS: '과학 뉴스,기술 뉴스,수학 난제,AI 연구,IT 뉴스,개발 블로그,Rust,Go,LeeYeJunZero',
   MAIN: [hero('LeeYeJunZero<br><span>과학·기술 뉴스</span>', '수학 난제 해결, 과학 발견, 기술의 발전 소식을 매체별로 모아 쉬운 말로 요약합니다. 매일 갱신되고, 블로그 글과 공지도 함께 볼 수 있습니다.', crumb([[NAME, './'], ['뉴스']])),
-    `<section class="doc"><div class="wrap"><div class="news-tabs" role="tablist" aria-label="뉴스 분류">${tabBtn('all', '전체')}${tabBtn('it', '과학·기술', OUTLETS.reduce((n, o) => n + Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length), 0))}${tabBtn('blog', '블로그', POSTS.length)}${tabBtn('notice', '공지', NEWS.length)}</div>
+    `<section class="doc"><div class="wrap"><div class="news-tabs" role="tablist" aria-label="뉴스 분류">${tabBtn('all', '전체')}${tabBtn('it', '과학·기술', OUTLETS.reduce((n, o) => n + Math.min(PER_OUTLET, IT_ITEMS.filter((x) => x.source === o).length), 0))}${tabBtn('blog', '블로그', DEV_POSTS)}${tabBtn('notice', '공지', NEWS.length)}</div>
 <div class="news-group" data-group="it" id="it">${term('~/leeyejunzero — news --by-outlet', `<p class="prompt">leeyejunzero news --summarize${IT.updated ? ` <span class="out"># 업데이트 ${kst(IT.updated, { dateStyle: 'medium', timeStyle: 'short' })}</span>` : ''}</p>${itBody}`, 'news-term')}</div>
 <div class="news-group" data-group="blog" id="blog">${term('~/leeyejunzero/blog — ls -t', `<p class="prompt">ls -t blog/</p>${blogBody}`, 'news-term')}</div>
 <div class="news-group" data-group="notice" id="notice">${term('~/leeyejunzero — git log --news', `<p class="prompt">git log --news --oneline</p><div class="news-list">${NEWS.map(newsItem).join('')}</div>`, 'news-term')}</div>

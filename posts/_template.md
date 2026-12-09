@@ -3,6 +3,7 @@ title: 글 제목을 여기에
 date: 2026-12-02
 summary: 목록과 검색 결과에 보일 한두 문장 요약
 tags: Rust
+naver: 네이버 글 번호 (있으면, 블로그 주소 맨 끝 숫자 — 같은 글이 네이버 카드로 또 나오지 않게)
 ---
 
 파일 이름이 글 주소가 됩니다. 예) posts/python-start.md → codeduo.kr/blog/python-start/

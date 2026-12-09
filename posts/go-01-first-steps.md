@@ -3,6 +3,7 @@ title: Go 첫걸음, 단어 세기에서 JSON API와 고루틴까지
 date: 2026-12-04
 summary: 짧은 프로그램 세 개로 Go를 시작합니다. 단어를 세고, 내 컴퓨터에 API 서버를 열고, 기다리다 지치면 멈추는 고루틴까지 만들어 봅니다.
 tags: Go
+naver: 224491760555
 ---
 
 ![Go 기초부터 동시성까지](posts/go/go-landing.png)

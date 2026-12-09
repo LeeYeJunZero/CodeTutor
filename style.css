@@ -508,6 +508,13 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .post-card:hover,.post-card[open]{border-color:var(--oc)}
 .post-card summary{position:relative;list-style:none;cursor:pointer;padding:18px 90px 18px 20px;border-radius:12px}
 .post-card summary::-webkit-details-marker{display:none}
+/* 네이버에만 있는 글: 펼치지 않고 네이버로 */
+.post-link{display:block;position:relative;padding:18px 110px 18px 20px;text-decoration:none}
+.post-link::after{content:"네이버 ↗";position:absolute;right:18px;top:18px;font-size:13px;font-weight:700;color:#03c75a;border:1px solid color-mix(in srgb,#03c75a 45%,transparent);border-radius:8px;padding:4px 10px}
+.post-link:hover::after{background:#03c75a;color:#04140a}
+.post-link h3{margin:6px 0;font-size:20px;line-height:1.4;color:var(--ink)}.post-link p{margin:0;color:var(--sub);font-size:15px}
+.news-meta .series{font:700 12px var(--mono);color:var(--oc);border:1px solid color-mix(in srgb,var(--oc) 40%,transparent);border-radius:6px;padding:1px 7px;margin-left:8px}
+.news-meta .new{font:700 10px var(--mono);color:#04140a;background:#03c75a;border-radius:4px;padding:1px 5px;margin-left:6px}
 .post-card summary::after{content:"읽기";position:absolute;right:18px;top:18px;font-size:13px;font-weight:700;color:var(--oc);border:1px solid color-mix(in srgb,var(--oc) 45%,transparent);border-radius:8px;padding:3px 12px}
 .post-card summary h3{margin:6px 0;font-size:20px;line-height:1.4;color:var(--ink)}.post-card summary p{margin:0;color:var(--sub);font-size:15px}
 .post-card[open] summary{position:sticky;top:64px;z-index:5;background:var(--panel2);border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
