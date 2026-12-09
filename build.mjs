@@ -116,7 +116,7 @@ const V = (await import('node:crypto')).createHash('md5').update(['style.css', '
 const pages = [];
 const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a href="${GITHUB}" target="_blank" rel="noopener">GitHub →</a><p style="margin:0">게임·웹·자동화 — 직접 만들고 배포한 것들</p></div>
 <div><h4>// 스킬</h4><ul>${TRACKS.map((t) => `<li><a href="${t.slug}/">${t.n}</a></li>`).join('')}</ul></div>
-<div><h4>// 진행 중</h4><ul><li><a href="./#how">SECRET SOCIAL</a></li></ul></div></div>
+<div><h4>// 진행 중</h4><ul><li><a href="./#how">협업 플랫폼 (기획 중)</a></li></ul></div></div>
 <p class="copy">© ${new Date().getFullYear()} LeeYeJunZero</p>`;
 const orgLd = (extra = []) => JSON.stringify({ '@context': 'https://schema.org', '@graph': [{
   '@type': 'Person', name: 'LeeYeJunZero', url: SITE, sameAs: [GITHUB],
@@ -180,9 +180,9 @@ const buildCard = (t) => {
 const trackLinks = (list) => `<div class="chips-list links">${list.map((t) => `<a href="${t.slug}/">${t.n}</a>`).join('')}</div>`;
 const projCard = ([n, d, tags, r, site]) => `<div class="card proj"><h3><a href="${repo(r)}" target="_blank" rel="noopener">${esc(n)}</a></h3><p>${esc(d)}</p><div class="tags">${tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div><div class="plinks"><a href="${repo(r)}" target="_blank" rel="noopener">GitHub →</a>${site ? `<a href="${site}" target="_blank" rel="noopener">사이트 →</a>` : ''}</div></div>`;
 
-// ───── 진행 중 프로젝트: SECRET SOCIAL (보안 중심 소셜 메신저, 기획·설계 단계 — PRD v1.0) ─────
-// 아키텍처 연결도 — 내 폰(암호화) ⇄ 메인 서버(암호문만) ⇄ 상대 폰(복호화), 위로 킬스위치, 아래로 보관 서버 이전
-const CH = [['e2ee', '암호문 전달 · WebSocket', '#38bdf8', 160], ['keys', '공개키 · Prekey', '#4ade80', 205], ['media', '암호화 첨부파일', '#a78bfa', 250]];
+// ───── 진행 중 프로젝트: 기업·기관용 협업 플랫폼 (기획 단계, 2027년 1분기 MVP 목표) ─────
+// 연결도 — 팀원(업무 요청) ⇄ 협업 플랫폼 ⇄ 진행 현황·보고서, 위로 AI 자동화, 아래로 플러그인 확장
+const CH = [['flow', '회사별 업무 프로세스', '#38bdf8', 160], ['ai', '배정 · 진행 · 보고서', '#4ade80', 205], ['plugin', '시트 · 코드 저장소 연동', '#a78bfa', 250]];
 const node = (x, who, label, code, extra = '') => `<g transform="translate(${x} 110)"><rect width="230" height="170" rx="14" fill="#0b1222" stroke="#2a3a60"/><text x="16" y="28" fill="#7383a8" font-size="12">${who}</text>
 <rect x="16" y="40" width="198" height="96" rx="6" fill="#070b16" stroke="#1e2a46"/>${code}<text x="16" y="158" fill="#e6ebf7" font-size="14" font-weight="700">${label}</text>${extra}</g>`;
 // 코드 줄이 한 줄씩 타이핑되고 사이클 끝에 지워짐 (모두 같은 dur 안에서 keyTimes 로 순서를 줘서 어긋나지 않음)
@@ -191,71 +191,56 @@ const lines = (rows, dur) => rows.map(([y, w, c], i) => {
   return `<rect x="${28 + (i % 3 === 2 ? 14 : 0)}" y="${y}" width="${w}" height="6" rx="3" fill="${c}" opacity=".85"><animate attributeName="width" values="0;0;${w};${w};0" keyTimes="0;${s};${e};.92;1" dur="${dur}s" repeatCount="indefinite"/></rect>`;
 }).join('');
 const blink = (cx, cy, c, label) => `<circle cx="${cx}" cy="${cy}" r="4" fill="${c}"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="${cx + 9}" y="${cy + 4}" fill="${c}" font-size="10">${label}</text>`;
-// 자물쇠: 닫혔다(암호화) 열렸다(복호화) 반복
-const lock = (x, y, c, open) => `<g transform="translate(${x} ${y})"><rect x="0" y="8" width="16" height="12" rx="2" fill="${c}"/><path d="M3 8 V5 a5 5 0 0 1 10 0 V8" fill="none" stroke="${c}" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="${open ? '0 -4;0 0;0 0;0 -4' : '0 0;0 -4;0 -4;0 0'}" keyTimes="0;.3;.7;1" dur="3s" repeatCount="indefinite"/></path></g>`;
-const userA = blink(160, 24, '#4ade80', 'E2EE') + lock(196, 142, '#4ade80', false);
-const userB = blink(150, 24, '#38bdf8', 'DECRYPT') + lock(196, 142, '#38bdf8', true);
+// 체크 표시: 그려졌다 지워졌다 반복 (업무 완료)
+const check = (x, y, c) => `<path d="M${x} ${y} l6 6 l12 -12" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="30" stroke-dashoffset="30"><animate attributeName="stroke-dashoffset" values="30;0;0;30" keyTimes="0;.3;.8;1" dur="3s" repeatCount="indefinite"/></path>`;
 const packet = (id, c, dur, rev, begin) => `<circle r="5" fill="${c}"><animateMotion dur="${dur}s" begin="-${begin}s" repeatCount="indefinite"${rev ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ''}><mpath href="#${id}"/></animateMotion></circle>`;
-// 통로를 따라 흘러가는 암호문 글자 (서버가 보는 것은 이것뿐)
-const cipher = (id, dur, begin, t) => `<text font-size="10" fill="#fbbf24" font-family="monospace" text-anchor="middle" dy="-9">${t}<animateMotion dur="${dur}s" begin="-${begin}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></text>`;
-// 보관 서버 이전 상태: 5단계가 2초씩 차례로
-const MIG = ['PENDING · 옮길 암호문 고르기', 'COPIED · 보관 서버로 복사', 'VERIFIED · 무결성 확인', 'COMMITTED · 저장 위치 갱신', 'SOURCE_CLEANED · 원본 삭제'];
-const subBox = `<g transform="translate(300 348)"><rect width="360" height="56" rx="12" fill="#0b1222" stroke="#fbbf24" stroke-opacity=".6"/>${blink(20, 20, '#fbbf24', 'SUB')}<text x="180" y="22" fill="#fbbf24" font-size="12" text-anchor="middle">SECONDARY SERVER · 보관</text>
-${MIG.map((t, i) => { const n = MIG.length, a = (i / n).toFixed(3), b = (i / n + 0.02).toFixed(3), c = ((i + 1) / n - 0.02).toFixed(3), d = ((i + 1) / n).toFixed(3); return `<text x="180" y="42" fill="#e6ebf7" font-size="12" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${a};${b};${c};${d};1" dur="10s" repeatCount="indefinite"/>${t}</text>`; }).join('')}
-<rect x="16" y="50" height="2" rx="1" fill="#fbbf24" opacity=".7"><animate attributeName="width" values="0;328" dur="2s" repeatCount="indefinite"/></rect></g>`;
-// 킬스위치: 보조 폰 → 메인 서버로 서명된 명령, 서버 상자가 잠깐 빨갛게, Room B 키 폐기 표시
-const kill = `<g transform="translate(640 26)"><rect width="250" height="38" rx="19" fill="#1a0b12" stroke="#f87171" stroke-opacity=".7"/><circle cx="22" cy="19" r="6" fill="#f87171"><animate attributeName="r" values="6;9;6" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="38" y="24" fill="#fecaca" font-size="12" font-weight="700">SUB PHONE · KILL SWITCH</text></g>
-<path id="ch-kill" d="M700 64 C690 90 640 84 590 100" stroke="#f87171" stroke-width="2" fill="none" class="dash"/>
-<circle r="5" fill="#f87171"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.25;1" calcMode="linear"><mpath href="#ch-kill"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.25;.26;1" dur="6s" repeatCount="indefinite"/></circle>`;
-const diagram = `<div class="diagram ss-diagram"><svg viewBox="0 0 960 420" role="img" aria-labelledby="dgT dgD"><title id="dgT">SECRET SOCIAL 아키텍처</title><desc id="dgD">사용자 A의 폰에서 암호화한 메시지가 메인 서버를 암호문으로만 지나 사용자 B의 폰에서 복호화됩니다. 보조 폰의 킬스위치는 서명된 명령으로 대화방 키를 폐기하고, 암호문은 보관 서버로 단계별로 옮겨집니다.</desc>
+// 통로를 따라 흘러가는 업무 이름표
+const tag = (id, dur, begin, t) => `<text font-size="10" fill="#fbbf24" font-family="monospace" text-anchor="middle" dy="-9">${t}<animateMotion dur="${dur}s" begin="-${begin}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></text>`;
+// 아래 플러그인 상자: 연동할 기능이 2.5초씩 차례로
+const PLUG = ['Spreadsheet · 표 계산', 'Git · 소스코드 형상관리', '회사별 맞춤 기능', '직접 만든 플러그인 (PaaS)'];
+const plugBox = `<g transform="translate(300 348)"><rect width="360" height="56" rx="12" fill="#0b1222" stroke="#a78bfa" stroke-opacity=".6"/>${blink(20, 20, '#a78bfa', 'PLUGIN')}<text x="180" y="22" fill="#a78bfa" font-size="12" text-anchor="middle">확장 프로그램 · 연동</text>
+${PLUG.map((t, i) => { const n = PLUG.length, a = (i / n).toFixed(3), b = (i / n + 0.02).toFixed(3), c = ((i + 1) / n - 0.02).toFixed(3), d = ((i + 1) / n).toFixed(3); return `<text x="180" y="42" fill="#e6ebf7" font-size="12" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${a};${b};${c};${d};1" dur="10s" repeatCount="indefinite"/>${t}</text>`; }).join('')}
+<rect x="16" y="50" height="2" rx="1" fill="#a78bfa" opacity=".7"><animate attributeName="width" values="0;328" dur="2.5s" repeatCount="indefinite"/></rect></g>`;
+// AI 비서: 위에서 플랫폼으로 신호, 플랫폼 테두리가 잠깐 밝아지고 '보고서 초안 작성' 표시
+const ai = `<g transform="translate(640 26)"><rect width="250" height="38" rx="19" fill="#0b1a14" stroke="#4ade80" stroke-opacity=".7"/><circle cx="22" cy="19" r="6" fill="#4ade80"><animate attributeName="r" values="6;9;6" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="38" y="24" fill="#bbf7d0" font-size="12" font-weight="700">AI · 반복 업무 자동화</text></g>
+<path id="ch-ai-top" d="M700 64 C690 90 640 84 590 100" stroke="#4ade80" stroke-width="2" fill="none" class="dash"/>
+<circle r="5" fill="#4ade80"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.25;1" calcMode="linear"><mpath href="#ch-ai-top"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.25;.26;1" dur="6s" repeatCount="indefinite"/></circle>`;
+const diagram = `<div class="diagram ss-diagram"><svg viewBox="0 0 960 420" role="img" aria-labelledby="dgT dgD"><title id="dgT">협업 플랫폼 구상도</title><desc id="dgD">팀원의 업무 요청이 회사별로 구성한 업무 프로세스를 따라 플랫폼으로 들어가고, AI가 업무 배정·진행 상황 관리·보고서 작성을 돕습니다. 아래의 확장 프로그램으로 스프레드시트, 소스코드 형상관리 같은 기능을 연동합니다.</desc>
 ${CH.map(([id, , c, y]) => `<path id="ch-${id}" d="M260 ${y} H700" stroke="${c}" stroke-width="2" fill="none" class="dash"/>`).join('')}
-${packet('ch-e2ee', '#38bdf8', 2.6, false, 0)}${packet('ch-e2ee', '#38bdf8', 2.6, true, 1.3)}${packet('ch-keys', '#4ade80', 2.2, true, .4)}${packet('ch-media', '#a78bfa', 2.8, false, .2)}${packet('ch-media', '#a78bfa', 2.8, true, 1.6)}
-${cipher('ch-e2ee', 2.6, 0, '8fA92x…Kp71')}${cipher('ch-media', 2.8, .2, 'Zq0c…aE3b')}
-${node(30, 'PHONE A@client', '사용자 A · 암호화', lines([[54, 80, '#f472b6'], [68, 120, '#38bdf8'], [82, 96, '#fbbf24'], [96, 60, '#f472b6'], [110, 130, '#a3b0cf']], 6), userA)}
-${node(700, 'PHONE B@client', '사용자 B · 복호화', lines([[54, 110, '#4ade80'], [68, 70, '#38bdf8'], [82, 120, '#fbbf24'], [96, 90, '#a78bfa'], [110, 50, '#4ade80']], 7), userB)}
-<g transform="translate(370 90)"><rect width="220" height="210" rx="16" fill="#0f172a" stroke="#4ade80" stroke-opacity=".5"><animate attributeName="stroke" values="#4ade80;#4ade80;#f87171;#4ade80;#4ade80" keyTimes="0;.24;.3;.45;1" dur="6s" repeatCount="indefinite"/></rect>
-<circle cx="24" cy="30" r="5" fill="#4ade80"><animate attributeName="r" values="5;8;5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
-<text x="38" y="35" fill="#4ade80" font-size="13" font-weight="700">MAIN SERVER · 암호문만</text>
+${packet('ch-flow', '#38bdf8', 2.6, false, 0)}${packet('ch-flow', '#38bdf8', 2.6, true, 1.3)}${packet('ch-ai', '#4ade80', 2.2, false, .4)}${packet('ch-plugin', '#a78bfa', 2.8, false, .2)}${packet('ch-plugin', '#a78bfa', 2.8, true, 1.6)}
+${tag('ch-flow', 2.6, 0, '업무 #12')}${tag('ch-ai', 2.2, .4, '보고서 초안')}
+${node(30, 'TEAM@workspace', '팀원 · 업무 요청', lines([[54, 80, '#f472b6'], [68, 120, '#38bdf8'], [82, 96, '#fbbf24'], [96, 60, '#f472b6'], [110, 130, '#a3b0cf']], 6), blink(160, 24, '#38bdf8', 'REQUEST'))}
+${node(700, 'REPORT@ai', '진행 현황 · 보고서', lines([[54, 110, '#4ade80'], [68, 70, '#38bdf8'], [82, 120, '#fbbf24'], [96, 90, '#a78bfa'], [110, 50, '#4ade80']], 7), blink(160, 24, '#4ade80', 'AUTO') + check(190, 150, '#4ade80'))}
+<g transform="translate(370 90)"><rect width="220" height="210" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-opacity=".5"><animate attributeName="stroke" values="#38bdf8;#38bdf8;#4ade80;#38bdf8;#38bdf8" keyTimes="0;.24;.3;.45;1" dur="6s" repeatCount="indefinite"/></rect>
+<circle cx="24" cy="30" r="5" fill="#38bdf8"><animate attributeName="r" values="5;8;5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="38" y="35" fill="#38bdf8" font-size="13" font-weight="700">WORKSPACE · 협업 플랫폼</text>
 ${CH.map(([id, label, c, y]) => `<g transform="translate(14 ${y - 90 - 16})"><rect width="192" height="32" rx="8" fill="#070b16" stroke="${c}" stroke-opacity=".6"/><text x="12" y="21" fill="${c}" font-size="12">${id}</text><text x="62" y="21" fill="#e6ebf7" font-size="11">${label}</text></g>`).join('')}
-<text x="110" y="198" fill="#f87171" font-size="11" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.28;.32;.6;.66" dur="6s" repeatCount="indefinite"/>✕ Room B 키 폐기</text>
+<text x="110" y="198" fill="#4ade80" font-size="11" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.28;.32;.6;.66" dur="6s" repeatCount="indefinite"/>✓ 담당자 배정 완료</text>
 </g>
-${kill}
-<path d="M480 300 V346" stroke="#fbbf24" stroke-width="2" class="dash"/>
-<circle r="4" fill="#fbbf24"><animateMotion dur="2s" repeatCount="indefinite" path="M480 300 V346"/></circle>
-${subBox}
-</svg></div><ul class="dg-legend">${CH.map(([id, label, c]) => `<li style="--c:${c}"><b>${id}</b> ${label}</li>`).join('')}<li style="--c:#f87171"><b>kill</b> 보조 폰의 서명된 폐기 명령</li><li style="--c:#fbbf24"><b>sub</b> 보관 서버로 단계별 이전</li></ul>`;
+${ai}
+<path d="M480 300 V346" stroke="#a78bfa" stroke-width="2" class="dash"/>
+<circle r="4" fill="#a78bfa"><animateMotion dur="2s" repeatCount="indefinite" path="M480 300 V346"/></circle>
+${plugBox}
+</svg></div><ul class="dg-legend">${CH.map(([id, label, c]) => `<li style="--c:${c}"><b>${id}</b> ${label}</li>`).join('')}</ul>`;
 
-// 메시지 한 통이 지나가는 길: 화면에서만 평문, 나머지는 전부 암호문
-const FLOW = [['A 채팅 화면', '안녕하세요', 1], ['A 로컬 DB', 'SQLCipher', 0], ['보내는 데이터', 'TLS 1.3 + E2EE', 0], ['메인 서버 DB', '서버는 못 읽음', 0], ['서브 서버', '보존 기간 관리', 0], ['B 로컬 DB', 'SQLCipher', 0], ['B 채팅 화면', '안녕하세요', 1]];
-const flow = `<ol class="ss-flow">${FLOW.map(([w, d, plain], i) => `<li style="--d:${i}" class="${plain ? 'plain' : 'enc'}"><small>${w}</small><b class="${plain ? '' : 'ss-cipher'}">${plain ? d : ''}</b><span>${plain ? '평문' : `암호문 · ${d}`}</span></li>`).join('')}</ol>`;
-const KILL_STEPS = [['서브 폰에서 명령', '대상 대화방을 고르고 킬스위치 요청'], ['명령 인증', '등록된 서브 기기의 전용 서명 키로 검증 (일회성 ID · 만료로 재전송 공격 차단)'], ['폐기 이벤트 생성', '대화방 ID · 키 버전 · 요청 ID 기록'], ['기기에 전달', '온라인인 참여 기기에 폐기 이벤트, 오프라인 기기는 재접속할 때'], ['로컬 데이터 폐기', '그 대화방의 키 · 암호화 DB · 첨부파일 캐시 삭제'], ['서버 데이터 정리', '메인 · 서브 서버의 그 대화방 암호문 삭제 예약'], ['폐기 상태 확인', '기기 · 저장 영역마다 결과 기록 (완료와 부분 실패를 구분)']];
-const killSteps = `<ol class="ss-steps">${KILL_STEPS.map(([b, s], i) => `<li style="--d:${i}"><b>${b}</b><span>${s}</span></li>`).join('')}</ol>`;
-const keyTree = `<div class="ss-keys"><div class="k root"><i aria-hidden="true">🔑</i><b>Account Identity Key</b><small>계정 · 기기 신원 검증</small></div><div class="k-branch" aria-hidden="true"><span></span><span></span></div>
-<div class="k-row"><div class="k on"><b>Room Key A</b><small>대화방 A · 활성</small></div><div class="k off"><b>Room Key B</b><small>대화방 B · 폐기</small></div></div>
-<p>대화방마다 키를 나눠, 한 방을 폐기해도 다른 방과 계정은 그대로입니다. Room Key도 고정 키가 아니라 Double Ratchet으로 메시지마다 새 키를 파생합니다. 서버 DB의 <code>key_epochs</code>에는 키가 아니라 키 버전·폐기 상태만 둡니다.</p></div>`;
-const MIG_STATES = [['PENDING', '옮길 암호문 고르기'], ['COPIED', '보관 서버에 복사'], ['VERIFIED', '무결성 · 크기 확인'], ['COMMITTED', '저장 위치 메타데이터 갱신'], ['SOURCE_CLEANED', '메인 서버 원본 · 임시본 삭제']];
-const migration = `<ol class="ss-states">${MIG_STATES.map(([k, d], i) => `<li style="--d:${i}"><code>${k}</code><span>${d}</span></li>`).join('')}</ol><p class="ss-note">복사가 끝나기 전에 원본을 지우면 유실되고, 지우기 전에 장애가 나면 중복이 남습니다. 그래서 단계를 나눠 기록하고, 검증에 실패하면 원본을 그대로 둡니다.</p>`;
-const gauge = `<div class="ss-gauge" aria-hidden="true"><div class="fill"></div><i style="--at:80%"><em>80% 새 저장장치</em></i><i style="--at:90%"><em>90% 오래된 것 정리</em></i><i style="--at:95%"><em>95% 긴급</em></i></div>
-<ol class="ss-life">${[['Active Storage', '암호화 객체 저장'], ['Retention Expired', '보존 기간 · 교체 조건'], ['Cryptographic Erase', '키 폐기 · 위생화 검증'], ['Physical Disposal', '승인된 절차로 매체 폐기']].map(([b, s], i) => `<li style="--d:${i}"><b>${b}</b><span>${s}</span></li>`).join('')}</ol>`;
-const PRINCIPLES = [['Zero-Knowledge', '서버 운영자도 비공개 메시지의 평문·복호화 키를 갖지 않습니다'], ['E2EE by Default', '비공개 대화는 처음부터 종단간 암호화'], ['User-Controlled', '내가 지정한 대화방의 복호화 권한을 내가 폐기'], ['Data Minimization', '누가·언제·얼마나 같은 메타데이터도 최소로'], ['Secure Lifecycle', '저장부터 보존 기간 · 폐기까지 정책으로'], ['Privacy First', '알림에도 본문을 싣지 않고, 화면 밖에서는 가림']];
-const STACK = [['Mobile', '#f472b6', ['Kotlin (Android)', 'Swift (iOS)', 'SQLCipher', 'Android Keystore', 'Keychain · Secure Enclave', 'BiometricPrompt']],
-  ['Crypto', '#fbbf24', ['Signal Protocol', 'PQXDH', 'Double Ratchet', 'MLS (RFC 9420)', 'AES-256-GCM', 'HKDF-SHA-256', 'Ed25519', 'Argon2id']],
-  ['Main Server', '#4ade80', ['NestJS', 'PostgreSQL', 'Redis', 'NATS', 'WebSocket', 'Nginx', 'Docker', 'Prometheus · Grafana']],
-  ['Secondary', '#38bdf8', ['S3 호환 Object Storage', 'Transfer Worker', 'Retention Manager', 'Storage Monitor', 'Disposal Controller']]];
-const ROAD = [['0', '기획 · 설계', 'PRD v1.0 · 아키텍처', 'fin'], ['1', '모바일 · 인증', 'P0', 'next'], ['2', 'E2EE · 키 관리', 'P0'], ['3', '1:1 채팅', 'P0'], ['4', '그룹 채팅 · 파일', 'P1'], ['5', '킬스위치', 'P0'], ['6', '하이브리드 서버 이전', 'P1'], ['7', '보존 · 폐기 관리', 'P1'], ['8', '공개 소셜', 'P2'], ['9', '비공개 커뮤니티', 'P2'], ['10', '보안 감사 · 출시', 'P0']];
-const LIMITS = ['비밀번호 N회 오류는 데이터 폐기가 아니라 계정 잠금 · 추가 인증으로 — 남이 일부러 틀려서 내 데이터를 지우지 못하게', '상대 기기가 꺼져 있으면 다시 접속할 때 폐기 이벤트를 받고 그 대화를 막습니다', '이미 밖으로 복사된 평문 · 스크린샷은 회수할 수 없습니다', '루팅 · 변조된 기기에서는 폐기 실행을 보장할 수 없습니다'];
-const building = `<section id="how" class="grid-bg building"><div class="wrap">${head('NOW BUILDING', '현재 만들고 있는 프로젝트예요', 'SECRET SOCIAL — 서버 운영자도 내 메시지를 읽을 수 없는 보안 중심 소셜 메신저')}
-<div class="ss-top"><span class="ss-badge"><i></i>기획 · 설계 단계 · PRD v1.0</span><h3 class="ss-title" aria-label="Privacy is the Architecture.">${[...'Privacy is the Architecture.'].map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</h3>
-<p class="ss-lead">평소처럼 채팅하지만, 메시지는 <b>내 폰에서 암호화</b>되고 <b>상대 폰에서만 풀립니다.</b> 서버에는 암호문만 남습니다. 내가 고른 대화방은 <b>보조 폰의 킬스위치</b>로 복호화 권한 자체를 없앨 수 있고, 보관 서버로 옮긴 암호문에도 <b>보존 기간과 저장장치 폐기 정책</b>을 적용합니다. 공개 피드 · 채널과 초대제 비공개 커뮤니티를 한 앱에서 씁니다.</p>
-<ul class="ss-pills">${['Android · iOS', 'E2EE 기본', '대화방별 킬스위치', '메인 · 보관 서버 분리', '공개 + 비공개 소셜'].map((x, i) => `<li style="--d:${i}">${x}</li>`).join('')}</ul></div>
+const ORIGIN = [['궁금증', '카카오톡으로 보낸 사진·자료는 받은 사람을 통해 밖으로 새지 않을까?'], ['관심사', '서비스의 보안 구멍보다, 정보가 전달된 뒤 복제·재배포를 통제하는 문제'], ['처음 구상 · SNS', '일반 SNS로는 기술적으로 완전히 막기 어렵고, 기존 SNS 대신 쓸 이유도 부족'], ['방향 전환', '개인보다 정보 관리·데이터 통제가 중요한 기업·기관'], ['지금 · 협업툴', '실제 고객 요구가 아니라 개인적인 문제의식에서 출발했습니다']];
+const origin = `<ol class="ss-steps">${ORIGIN.map(([b, s], i) => `<li style="--d:${i}"><b>${b}</b><span>${s}</span></li>`).join('')}</ol>`;
+const EDGE = [['슬랙 · 노션', '기능을 똑같이 만드는 것만으로는 부족'], ['폐쇄망 · 보안', '이미 시장에 있어 이것만으로는 차별점이 안 됨'], ['프로세스 + AI', '회사마다 다른 업무 흐름을 구성하고, 반복 업무는 AI가'], ['Plugin · PaaS', '필요한 기능을 기업·개발자가 직접 만들어 붙이는 구조']];
+const edge = `<ol class="ss-states">${EDGE.map(([k, d], i) => `<li style="--d:${i}"><code>${k}</code><span>${d}</span></li>`).join('')}</ol><p class="ss-note">위 두 줄은 이미 있는 것, 아래 두 줄이 지금 구상하는 방향입니다.</p>`;
+const IDEAS = [['업무 프로세스 구성', '기업마다 다른 업무 흐름을 플랫폼 위에서 유연하게'], ['AI 업무 배정', '들어온 업무를 담당자에게 나눠 주기'], ['진행 상황 관리', '누가 무엇을 어디까지 했는지 AI가 정리'], ['보고서 작성', '반복되는 보고서는 AI가 초안을'], ['플러그인 연동', '스프레드시트, 소스코드 형상관리 등'], ['올인원 업무 환경', '여러 프로그램을 따로 쓰던 것을 한곳에서']];
+const LAYERS = [['협업 플랫폼', '#38bdf8', ['업무 공간', '프로세스 구성', '진행 상황']], ['AI 자동화', '#4ade80', ['업무 배정', '진행 관리', '보고서 초안']], ['Plugin', '#a78bfa', ['Spreadsheet', 'Git 형상관리', '외부 서비스 연동']], ['PaaS · 장기', '#fbbf24', ['직접 개발', '기능 확장', '맞춤 업무 시스템']]];
+const PLAN = [['지금', '기획 · 문제 정의', 'SNS → 협업툴로 방향 전환', 'fin'], ['~ 2027 1분기', '초기 MVP', '핵심 기능만 · 사업계획서 고도화', 'next'], ['평가', '창업지원사업', '모두의 창업 · 초기창업패키지 · 오픈이노베이션'], ['조사', '고객 요구사항', '기존 협업툴의 불편 · 기업별 요구'], ['구체화', '핵심 기능 · 방향', '개발자가 아닌 고객 관점으로'], ['실증', 'PoC', '시장성이 확인되면 실제 기업 환경에서'], ['확장', '맞춤 업무 시스템 · SI', '확보한 요구사항을 바탕으로']];
+const NOW = ['확정된 PoC 대상 기업은 아직 없습니다', '차별점은 아직 개인 구상이고, 실제 고객 수요로 검증되지 않았습니다', '기능이 많아질수록 복잡도 · 유지보수 부담이 커지고 정체성이 흐려질 수 있어, MVP는 핵심 기능에만 집중합니다', '팀원과 시장성 · 기술적 타당성을 함께 검토하며, 기능 추가 · 제거나 방향 변경에도 열려 있습니다'];
+const building = `<section id="how" class="grid-bg building"><div class="wrap">${head('NOW BUILDING', '현재 만들고 있는 프로젝트예요', '기업 · 기관을 위한 협업 플랫폼 — 회사마다 다른 업무 흐름을 구성하고, 반복 업무는 AI가 돕습니다')}
+<div class="ss-top"><span class="ss-badge"><i></i>기획 단계 · 2027년 1분기 MVP 목표</span><h3 class="ss-title" aria-label="One Workspace, Your Way.">${[...'One Workspace, Your Way.'].map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</h3>
+<p class="ss-lead">업무 목적마다 프로그램을 따로 들여와 쓰던 것을 <b>하나의 플랫폼에서 연동하고 관리</b>하는 것이 목표입니다. 기업마다 다른 <b>업무 프로세스를 직접 구성</b>하고, 업무 배정 · 진행 상황 관리 · 보고서 작성 같은 <b>반복 업무는 AI가 자동화</b>합니다. 스프레드시트, 소스코드 형상관리 같은 기능은 <b>확장 프로그램(Plugin)</b>으로 붙입니다.</p>
+<ul class="ss-pills">${['기업 · 기관용', '업무 프로세스 구성', 'AI 업무 자동화', '플러그인 확장', 'SaaS → PaaS'].map((x, i) => `<li style="--d:${i}">${x}</li>`).join('')}</ul></div>
 ${diagram}
-<h3 class="ss-h"><span>01</span>메시지 한 통이 지나가는 길</h3><p class="ss-sub">화면에 보일 때만 평문이고, 저장되거나 오가는 곳은 전부 암호문입니다.</p>${flow}
-<div class="ss-grid2"><div class="ss-card"><h3><span>02</span>킬스위치 — 대화방 하나만 끊기</h3>${killSteps}</div><div class="ss-card"><h3><span>03</span>키 구조 — 대화방마다 따로</h3>${keyTree}</div></div>
-<div class="ss-grid2"><div class="ss-card"><h3><span>04</span>보관 서버로 옮기기</h3>${migration}</div><div class="ss-card"><h3><span>05</span>저장장치 수명주기</h3>${gauge}</div></div>
-<h3 class="ss-h"><span>06</span>설계 원칙</h3><div class="ss-principles">${PRINCIPLES.map(([b, s], i) => `<div style="--d:${i}"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
-<h3 class="ss-h"><span>07</span>기술 스택</h3><div class="ss-stack">${STACK.map(([g, c, xs], gi) => `<div style="--c:${c}"><h4>${g}</h4><ul>${xs.map((x, i) => `<li style="--d:${gi * 2 + i * 0.5}">${x}</li>`).join('')}</ul></div>`).join('')}</div>
-<h3 class="ss-h"><span>08</span>개발 로드맵</h3><p class="ss-sub">지금은 설계를 마쳤고, NestJS 서버와 Android MVP부터 만듭니다. P0는 출시에 꼭 필요한 것입니다.</p><ol class="ss-road">${ROAD.map(([n, b, s, st]) => `<li class="${st || ''}"><code>Phase ${n}</code><b>${b}</b><span>${st === 'next' ? '다음 · ' : ''}${s}</span></li>`).join('')}</ol>
-<h3 class="ss-h"><span>09</span>설계에서 정한 한계</h3><ul class="ss-limits">${LIMITS.map((x) => `<li>${x}</li>`).join('')}</ul>
+<div class="ss-grid2"><div class="ss-card"><h3><span>01</span>출발점 — 개인적인 궁금증</h3>${origin}</div><div class="ss-card"><h3><span>02</span>차별점은 어디서?</h3>${edge}</div></div>
+<h3 class="ss-h"><span>03</span>구상하는 기능</h3><div class="ss-principles">${IDEAS.map(([b, s], i) => `<div style="--d:${i}"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+<h3 class="ss-h"><span>04</span>확장 구조 — SaaS에서 PaaS로</h3><p class="ss-sub">완성된 서비스를 주는 데서 끝나지 않고, 필요한 기능을 직접 만들어 붙일 수 있게 하는 것이 장기 목표입니다.</p><div class="ss-stack">${LAYERS.map(([g, c, xs], gi) => `<div style="--c:${c}"><h4>${g}</h4><ul>${xs.map((x, i) => `<li style="--d:${gi * 2 + i * 0.5}">${x}</li>`).join('')}</ul></div>`).join('')}</div>
+<h3 class="ss-h"><span>05</span>계획</h3><p class="ss-sub">처음부터 폐쇄망이나 고도화된 보안 기능을 만들기보다, MVP로 협업 플랫폼 자체의 시장성과 수요부터 확인합니다.</p><ol class="ss-road">${PLAN.map(([n, b, s, st]) => `<li class="${st || ''}"><code>${n}</code><b>${b}</b><span>${st === 'next' ? '다음 · ' : ''}${s}</span></li>`).join('')}</ol>
+<h3 class="ss-h"><span>06</span>솔직한 현재 상태</h3><ul class="ss-limits">${NOW.map((x) => `<li>${x}</li>`).join('')}</ul>
 </div></section>`;
 
 // 블로그: posts/글주소.md (앞에 _ 붙은 파일은 초안·템플릿이라 건너뜀). 머리말 title·date·summary·tags
