@@ -1,8 +1,6 @@
-// node build.mjs → template.html 틀로 메인(포트폴리오)·스킬·뉴스·블로그·학교 데모(전국 중·고) 페이지와 sitemap.xml 생성
-// 학교 데이터는 퍼스트티쳐(FirstTeacher/src/schools.json)에서 중·고만 추린 data/schools.json, 학교 설명은 school-guide.mjs
+// node build.mjs → template.html 틀로 메인(포트폴리오)·스킬·뉴스·블로그 페이지와 sitemap.xml 생성
 import fs from 'node:fs';
 import assert from 'node:assert';
-import { describeSchool } from './school-guide.mjs';
 import { md, frontMatter } from './md.mjs';
 
 // 이름·도메인은 여기만 바꾸고 다시 빌드
@@ -49,9 +47,9 @@ const TRACKS = [
   { slug: 'unity', c: '#fb923c', n: 'C# · Unity', sub: 'Unity · WinForms', file: 'Player.cs', lang: 'c',
     about: 'Unity로 게임을 만들며 C# 스크립트를 익혔고, .NET WinForms로 데이터베이스와 연결된 윈도우 프로그램을 만들었습니다.',
     code: 'public class Player : MonoBehaviour {\n    public float speed = 5;\n    void Update() {\n        float h = Input.GetAxis("Horizontal");\n        transform.Translate(h * speed * Time.deltaTime, 0, 0);\n    }\n}',
-    projects: [['Unity 개발 기록', 'Unity로 게임을 만들며 구현한 C# 소스', 'Details-of-completion-of-development'], ['.NET WinForms', '윈도우 폼 화면 구성, 버튼에 DB 기능 연결', '.NET_FramWork_WindowForm'], ['2019-2021', '고교 시절 Unity·Unreal 게임 제작', '2019-2021']],
+    projects: [['Unity 개발 기록', 'Unity로 게임을 만들며 구현한 C# 소스', 'Details-of-completion-of-development'], ['.NET WinForms', '윈도우 폼 화면 구성, 버튼에 DB 기능 연결', '.NET_FramWork_WindowForm'], ['2019-2021', '2019~2021 Unity·Unreal 게임 제작', '2019-2021']],
     courses: ['MonoBehaviour·Update 루프', '입력·이동·충돌', 'WinForms 폼 설계', 'DB 연결'],
-    road: [['2019~2021', 'Unity 입문', '고교 시절 게임 제작'], ['대학', 'Unity C#', '게임 스크립트 정리'], ['2024.08', 'WinForms', '메인 폼 구성과 버튼 기능'], ['2024.08', 'DB 연결', '폼 버튼에서 DB 읽고 쓰기']] },
+    road: [['2019~2021', 'Unity 입문', '처음 만든 게임'], ['대학', 'Unity C#', '게임 스크립트 정리'], ['2024.08', 'WinForms', '메인 폼 구성과 버튼 기능'], ['2024.08', 'DB 연결', '폼 버튼에서 DB 읽고 쓰기']] },
   { slug: 'c-language', c: '#facc15', n: 'C', sub: '텍스트 RPG · HTTP 서버', file: 'rpg.c', lang: 'c',
     about: 'C로 텍스트 RPG를 만들고 계속 고쳐 왔습니다. 구조체로 몬스터·무기·마을을 나누고, 메모리 할당·해제 실수를 직접 찾아 고쳤습니다. 캡스톤에서는 C로 HTTP 서버를 만들었습니다.',
     code: 'typedef struct { char name[20]; int hp, atk; } Monster;\nvoid attack(Monster *m, int atk) {\n    m->hp -= atk;\n    if (m->hp < 0) m->hp = 0;\n    printf("%s HP: %d\\n", m->name, m->hp);\n}',
@@ -65,17 +63,17 @@ const TRACKS = [
     courses: ['클래스·객체·상속', '배열과 탐색', 'Android 화면 구성', 'Eclipse'],
     road: [['2024', '자바 스터디', '문법·객체지향 정리'], ['2024', '미니 게임', 'PlusGame'], ['2024', 'Android', '앱 화면 만들기 공부']] },
   { slug: 'python', c: '#60a5fa', n: 'Python', sub: 'Django · 스크립트', file: 'average.py', lang: 'py',
-    about: '고등학교 때 Python·Django·MySQL로 게임 게시판을 만들었고, 대학에서 파이썬 스터디를 했습니다.',
+    about: '2019~2021년에 Python·Django·MySQL로 게임 게시판을 만들었고, 대학에서 파이썬 스터디를 했습니다.',
     code: '# 점수 평균 구하기\nscores = [88, 92, 75, 100]\navg = sum(scores) / len(scores)\nfor s in scores:\n    if s >= avg:\n        print(f"{s}점: 평균 이상")',
     projects: [['2019-2021', 'Python·Django·MySQL 게임 게시판', '2019-2021'], ['PythonStury', '파이썬 스터디 정리', 'PythonStury']],
     courses: ['기초 문법·자료구조', 'Django 웹', 'MySQL 연동'],
     road: [['2019~2021', 'Django 게시판', '게임 게시판 + MySQL'], ['대학', '파이썬 스터디', '문법·자료구조 정리']] },
   { slug: 'web', c: '#818cf8', n: 'Web', sub: 'HTML · CSS · JavaScript', file: 'site.js', lang: 'c',
-    about: '프레임워크 없이 Node 스크립트로 수천 쪽짜리 정적 사이트를 만들어 GitHub Pages에 올립니다. 공공데이터 API, 검색, 애니메이션, 검색엔진 최적화까지 직접 합니다.',
+    about: '프레임워크 없이 Node 스크립트로 정적 사이트를 만들어 GitHub Pages에 올립니다. RSS·AI 번역 연결, SVG·CSS 애니메이션, 검색엔진 최적화까지 직접 합니다.',
     code: '// 버튼을 누르면 할 일 추가\nconst list = document.querySelector("#todo");\nbutton.addEventListener("click", () => {\n  const li = document.createElement("li");\n  li.textContent = input.value;\n  list.append(li);\n});',
-    projects: [['FirstTeacher', '학교 12,700곳 검색, UI 효과 14가지', 'FirstTeacher'], ['MuanTutor', '나이스(NEIS) 급식·학사일정 실시간 조회', 'MuanTutor'], ['JapanIntl', '일본 국제학교 108쪽, 조건 맞춤 점수', 'JapanIntl'], ['이 사이트', '뉴스 자동 수집·AI 번역, 블로그', 'CodeTutor'], ['FirstMath', '수학 과외 사이트, 학교별 급식·학사일정', 'FirstMath'], ['soheejae', '수제 원목 가구 공방 사이트', 'soheejae'], ['LeeYeJunZero.github.io', '첫 웹 페이지', 'LeeYeJunZero.github.io']],
-    courses: ['Node로 정적 사이트 생성', '반응형·CSS 애니메이션·SVG', '공공데이터 API (NEIS)', 'SEO (sitemap·JSON-LD)', 'GitHub Pages·Actions 배포'],
-    road: [['시작', 'github.io', 'HTML·CSS·JS 첫 페이지'], ['FirstTeacher', '정적 사이트 생성', '학교 검색·UI 효과'], ['MuanTutor·JapanIntl', '데이터 사이트', 'NEIS 급식·학사일정, 학교 비교'], ['이 사이트', '자동화', '매일 뉴스 수집·AI 번역·배포']] },
+    projects: [['이 사이트', '포트폴리오 · 뉴스 자동 수집 · AI 번역 · 블로그', 'CodeTutor'], ['soheejae', '수제 원목 가구 공방 사이트', 'soheejae'], ['LeeYeJunZero.github.io', '첫 웹 페이지', 'LeeYeJunZero.github.io']],
+    courses: ['Node로 정적 사이트 생성', '반응형·CSS 애니메이션·SVG', 'RSS 수집·AI 번역 연결', 'SEO (sitemap·JSON-LD)', 'GitHub Pages·Actions 배포'],
+    road: [['시작', 'github.io', 'HTML·CSS·JS 첫 페이지'], ['soheejae', '소개 사이트', '공방 소개 페이지'], ['이 사이트', '정적 사이트 생성', 'Node 빌드 · SVG 애니메이션'], ['이 사이트', '자동화', '매일 뉴스 수집 · AI 번역 · 배포']] },
   { slug: 'rust', c: '#c084fc', n: 'Rust · Go', sub: '서버 공부 · 블로그', file: 'main.rs', lang: 'rust',
     about: 'Rust와 Go로 작은 서버를 만들며 공부한 내용을 블로그에 씁니다. 소유권·라이프타임·오류 처리처럼 막혔던 부분을 직접 겪은 예제로 정리합니다.',
     code: 'fn main() {\n    let jobs = vec!["build", "test", "deploy"];\n    for (i, job) in jobs.iter().enumerate() {\n        println!("job {} {} ok", i + 1, job);\n    }\n}',
@@ -91,52 +89,35 @@ const TRACKS = [
   { slug: 'deploy', c: '#f472b6', n: 'Git · 배포', sub: 'GitHub Actions · Pages', file: 'deploy.sh', lang: 'sh',
     about: '모든 작업을 Git으로 남기고, GitHub Actions로 빌드·테스트·배포를 자동으로 돌립니다. 사용자 도메인을 붙여 실제 서비스처럼 공개합니다.',
     code: '# 사이트 빌드하고 올리기\nnode build.mjs\ngit add .\ngit commit -m "새 페이지"\ngit push origin main\n# Actions가 Pages로 자동 배포',
-    projects: [['FirstTeacher', 'firstteacher.co.kr', 'FirstTeacher'], ['MuanTutor', 'muantutor.kr', 'MuanTutor'], ['JapanIntl', 'worldschool.co.kr', 'JapanIntl'], ['이 사이트', '매일 아침 Actions로 뉴스 번역·배포', 'CodeTutor']],
+    projects: [['이 사이트', '매일 아침 Actions로 뉴스 번역 · 배포', 'CodeTutor'], ['soheejae', 'GitHub Pages 배포', 'soheejae'], ['LeeYeJunZero.github.io', 'GitHub Pages 배포', 'LeeYeJunZero.github.io']],
     courses: ['Git 커밋·브랜치', 'GitHub Actions (cron·Secrets)', 'GitHub Pages·사용자 도메인', '배포 전 테스트'],
     road: [['push', '코드 올리기', 'main 에 push'], ['build', '빌드', 'Node 스크립트로 페이지 생성'], ['test', '확인', '빠진 값·중복을 assert 로'], ['deploy', '배포', 'GitHub Pages + 도메인']] }
 ];
 // 메인 '프로젝트' 카드 (공개 저장소만)
 const PROJECTS = [
-  ['FirstTeacher', '과외 연결 사이트. 학교 12,700곳 검색, 스크롤·타이핑 등 UI 효과 14가지', ['Web', 'Node'], 'FirstTeacher', 'https://firstteacher.co.kr/'],
-  ['MuanTutor', '지역 과외 사이트. 나이스(NEIS) 급식·학사일정 실시간 조회', ['Web', 'Open API'], 'MuanTutor', 'https://muantutor.kr/'],
-  ['JapanIntl', '일본 국제학교 비교 108쪽. 조건에 맞는 학교 점수 매기기', ['Web', 'Node'], 'JapanIntl', 'https://worldschool.co.kr/'],
   ['이 사이트', '매일 과학·기술 뉴스 수집 → Gemini 번역 → 자동 배포, 개발 블로그', ['Web', 'Actions', 'AI'], 'CodeTutor', SITE],
-  ['FirstMath', '중·고 수학 과외 사이트, 학교별 급식·학사일정', ['Web', 'Node'], 'FirstMath', 'https://leeyejunzero.github.io/FirstMath/'],
   ['soheejae', '수제 원목 가구 공방 소개 사이트', ['Web'], 'soheejae', 'https://leeyejunzero.github.io/soheejae/'],
   ['Old Boxer Tyranno', 'Unreal 5 3인칭 액션 게임. 티라노 모델링·컨트롤 릭·애니메이션', ['Unreal', 'C++'], 'Old-boxer-Tyranno-Where-is-his-daughter'],
   ['capstone', '팀 캡스톤: Unreal 게임, C로 만든 HTTP 서버, 소개 홈페이지', ['Unreal', 'C', 'Team'], 'capstone'],
   ['TextRpgWorld', 'C 텍스트 RPG. 전투·회복·경험치·마을·무기', ['C'], 'TextRpgWorld'],
   ['.NET WinForms', 'C# 윈도우 폼, 버튼에 DB 기능 연결', ['C#', 'DB'], '.NET_FramWork_WindowForm'],
   ['Unity 개발 기록', 'Unity로 게임을 만들며 구현한 C# 소스', ['Unity', 'C#'], 'Details-of-completion-of-development'],
-  ['2019-2021', '고교 작업물: Django·MySQL 게임 게시판, 3ds Max 모델링', ['Python', 'Django'], '2019-2021']
+  ['2019-2021', '2019~2021 작업물: Django·MySQL 게임 게시판, 3ds Max 모델링', ['Python', 'Django'], '2019-2021']
 ];
 const STUDY = [['LOYstudy', 'Java'], ['Android', 'Android'], ['PythonStury', 'Python'], ['C-study', 'C'], ['Rust', 'Rust'], ['Network', 'Network']];
 const TOOLS = ['MySQL', 'Oracle', 'PHP', 'Linux', 'Git·GitHub', 'Eclipse', '3ds Max', 'Node.js', 'GitHub Actions'];
 // 색 변수: --c 강조(글자·테두리), --fill 버튼 바탕, --on 버튼 글자, --tile 스킬 버튼 바탕
 const vars = (t) => `--c:${t.c};--fill:${t.fill || t.c};--on:${t.on || "#0b1222"}${t.tile ? ";--tile:" + t.tile : ""}`;
 
-// ───── 학교 데모 (전국 중·고, 개교 예정은 NEIS 코드가 없어 제외) ─────
-const SCHOOLS = JSON.parse(fs.readFileSync('data/schools.json', 'utf8')).filter((x) => /^\d+$/.test(x[4])).map((x) => {
-  const s = describeSchool(x);
-  return { ...s, short: s.name.replace(/고등학교$/, '고').replace(/중학교$/, '중'), lv: s.kind[0] };
-});
-assert.ok(SCHOOLS.length > 5000, '학교 수');
-assert.equal(new Set(SCHOOLS.map((s) => s.code)).size, SCHOOLS.length, '학교코드 중복');
-const SIDO = [...new Set(SCHOOLS.map((s) => s.region))].sort((a, b) => a.localeCompare(b, 'ko'));
-const citiesOf = (r) => [...new Set(SCHOOLS.filter((s) => s.region === r).map((s) => s.city))].sort((a, b) => a.localeCompare(b, 'ko'));
-const KIND_ORDER = ['고등학교', '중학교'];
-const count = (list) => `중 ${list.filter((s) => s.lv === '중').length} · 고 ${list.filter((s) => s.lv === '고').length}`;
-
 // ───── 공통 조각 ─────
 const tpl = fs.readFileSync('template.html', 'utf8');
 // CSS·JS 주소에 내용 해시를 붙여 바뀌면 브라우저가 새로 받게 함 (Pages 캐시 10분)
-const V = (await import('node:crypto')).createHash('md5').update(['style.css', 'app.js', 'school.js'].map((f) => fs.readFileSync(f, 'utf8')).join('')).digest('hex').slice(0, 8);
-const areaOptions = [...SIDO, '해외'].map((a) => `<option>${esc(a)}</option>`).join('');
+const V = (await import('node:crypto')).createHash('md5').update(['style.css', 'app.js'].map((f) => fs.readFileSync(f, 'utf8')).join('')).digest('hex').slice(0, 8);
 const pages = [];
 const foot = `<div class="cols"><div><a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>${NAME_HTML}</span></a><a href="${GITHUB}" target="_blank" rel="noopener">GitHub →</a><p style="margin:0">게임·웹·자동화 — 직접 만들고 배포한 것들</p></div>
 <div><h4>// 스킬</h4><ul>${TRACKS.map((t) => `<li><a href="${t.slug}/">${t.n}</a></li>`).join('')}</ul></div>
-<div><h4>// 학교 데모</h4><ul>${SIDO.map((r) => `<li><a href="region/${r}/">${esc(r)}</a></li>`).join('')}</ul></div></div>
-<p class="copy">© ${new Date().getFullYear()} LeeYeJunZero · 학교 정보 출처: 교육부 나이스(NEIS) 교육정보 개방 포털 · 각 학교와 관계없는 데모입니다</p>`;
+<div><h4>// 진행 중</h4><ul><li><a href="./#how">SECRET SOCIAL</a></li></ul></div></div>
+<p class="copy">© ${new Date().getFullYear()} LeeYeJunZero</p>`;
 const orgLd = (extra = []) => JSON.stringify({ '@context': 'https://schema.org', '@graph': [{
   '@type': 'Person', name: 'LeeYeJunZero', url: SITE, sameAs: [GITHUB],
   description: '게임(Unreal·Unity)·웹·자동화를 직접 만들고 배포하는 개발자 포트폴리오',
@@ -144,7 +125,7 @@ const orgLd = (extra = []) => JSON.stringify({ '@context': 'https://schema.org',
 }, ...extra] }).replace(/</g, '\\u003c');
 function page(path, v) {
   const depth = path.split('/').filter(Boolean).length;
-  const all = { BASE: depth ? `<base href="${'../'.repeat(depth)}">\n` : '', PRESET: '', SCHOOL: '', EXTRA: '', AREA_OPTIONS: areaOptions, FOOT: foot,
+  const all = { BASE: depth ? `<base href="${'../'.repeat(depth)}">\n` : '', PRESET: '', EXTRA: '', FOOT: foot,
     URL: SITE + encodeURI(path), JSONLD: orgLd(), V, NAME, NAME_HTML, GITHUB, ...v };
   all.OG_TITLE ??= all.TITLE.split(' | ')[0];
   const html = tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => { assert.ok(k in all, `빠진 값: ${k} (${path})`); return all[k]; });
@@ -188,22 +169,20 @@ assert.ok(TRACKS.every((t) => t.slug === 'deploy' || DEMOS[t.slug]), '스킬 결
 const codeLines = (t) => t.code.split('\n').map((l, i) => `<span class="ln" style="--d:${i}">${hl(l, t.lang)}</span>`).join('');
 const codeCard = (t) => t.slug === 'deploy' ? buildCard(t) : `<a class="term code-card" style="${vars(t)}" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file}</span></div><div class="term-body"><pre>${codeLines(t)}</pre></div><div class="demo" aria-hidden="true">${DEMOS[t.slug]}</div><div class="code-foot"><span><b>${t.n}</b> <small>${t.sub}</small></span></div></a>`;
 const buildCard = (t) => {
-  const out = '<span class="ln ok" style="--d:6">✓ build 완료 · 페이지 생성</span><span class="ln ok" style="--d:7">✓ 배포 완료 → https://firstteacher.co.kr</span>';
+  const out = '<span class="ln ok" style="--d:6">✓ build 완료 · 페이지 생성</span><span class="ln ok" style="--d:7">✓ 배포 완료 → https://codeduo.kr</span>';
   const site = `<div class="browser" aria-hidden="true"><div class="b-bar"><i></i><i></i><i></i><span>github.com/LeeYeJunZero</span></div><div class="b-page">
 <div class="b-nav bp" style="--d:1"><b></b><span></span><span></span><span></span></div>
 <div class="b-hero bp" style="--d:2"><em></em><div><b>LeeYeJunZero · 배포한 사이트</b><span></span><span class="short"></span></div></div>
-<div class="b-cards">${['FirstTeacher', 'MuanTutor', 'JapanIntl'].map((x, i) => `<div class="bp" style="--d:${3 + i}"><i style="--k:${['#60a5fa', '#4ade80', '#f472b6'][i]}"></i><b>${x}</b><span></span></div>`).join('')}</div>
+<div class="b-cards">${['Portfolio', 'soheejae', 'github.io'].map((x, i) => `<div class="bp" style="--d:${3 + i}"><i style="--k:${['#60a5fa', '#4ade80', '#f472b6'][i]}"></i><b>${x}</b><span></span></div>`).join('')}</div>
 <div class="b-live bp" style="--d:7">● LIVE · 배포 완료</div></div></div>`;
   return `<a class="term code-card wide" style="${vars(t)}" href="${t.slug}/"><div class="term-bar"><i></i><i></i><i></i><span>${t.file} — 만들고 직접 배포하기</span></div><div class="wide-body"><div class="term-body"><pre>${codeLines(t)}${out}</pre></div>${site}</div><div class="code-foot"><span><b>${t.n}</b> <small>${t.sub}</small></span></div></a>`;
 };
 const trackLinks = (list) => `<div class="chips-list links">${list.map((t) => `<a href="${t.slug}/">${t.n}</a>`).join('')}</div>`;
-const schoolLinks = (list) => KIND_ORDER.map((k) => list.filter((s) => s.kind === k)).filter((g) => g.length).map((g) =>
-  `<div class="group"><h3>${g[0].kind} (${g.length})</h3><div class="chips-list links">${g.map((s) => `<a href="school/${s.code}/">${esc(s.short)}</a>`).join('')}</div></div>`).join('');
-const sidoCards = `<div class="areas-grid">${SIDO.map((r) => `<a class="area-card" href="region/${r}/"><h3>${esc(r)}</h3><p>${count(SCHOOLS.filter((s) => s.region === r))}</p></a>`).join('')}</div>`;
 const projCard = ([n, d, tags, r, site]) => `<div class="card proj"><h3><a href="${repo(r)}" target="_blank" rel="noopener">${esc(n)}</a></h3><p>${esc(d)}</p><div class="tags">${tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div><div class="plinks"><a href="${repo(r)}" target="_blank" rel="noopener">GitHub →</a>${site ? `<a href="${site}" target="_blank" rel="noopener">사이트 →</a>` : ''}</div></div>`;
 
-// 작업 흐름 연결도 — 나(로컬) ⇄ CI(push·빌드·배포) ⇄ 실제 사이트, 아래로 기록
-const CH = [['push', 'git push', '#38bdf8', 160], ['build', '빌드 · 테스트', '#4ade80', 205], ['deploy', '배포 · 공개', '#a78bfa', 250]];
+// ───── 진행 중 프로젝트: SECRET SOCIAL (보안 중심 소셜 메신저, 기획·설계 단계 — PRD v1.0) ─────
+// 아키텍처 연결도 — 내 폰(암호화) ⇄ 메인 서버(암호문만) ⇄ 상대 폰(복호화), 위로 킬스위치, 아래로 보관 서버 이전
+const CH = [['e2ee', '암호문 전달 · WebSocket', '#38bdf8', 160], ['keys', '공개키 · Prekey', '#4ade80', 205], ['media', '암호화 첨부파일', '#a78bfa', 250]];
 const node = (x, who, label, code, extra = '') => `<g transform="translate(${x} 110)"><rect width="230" height="170" rx="14" fill="#0b1222" stroke="#2a3a60"/><text x="16" y="28" fill="#7383a8" font-size="12">${who}</text>
 <rect x="16" y="40" width="198" height="96" rx="6" fill="#070b16" stroke="#1e2a46"/>${code}<text x="16" y="158" fill="#e6ebf7" font-size="14" font-weight="700">${label}</text>${extra}</g>`;
 // 코드 줄이 한 줄씩 타이핑되고 사이클 끝에 지워짐 (모두 같은 dur 안에서 keyTimes 로 순서를 줘서 어긋나지 않음)
@@ -212,30 +191,72 @@ const lines = (rows, dur) => rows.map(([y, w, c], i) => {
   return `<rect x="${28 + (i % 3 === 2 ? 14 : 0)}" y="${y}" width="${w}" height="6" rx="3" fill="${c}" opacity=".85"><animate attributeName="width" values="0;0;${w};${w};0" keyTimes="0;${s};${e};.92;1" dur="${dur}s" repeatCount="indefinite"/></rect>`;
 }).join('');
 const blink = (cx, cy, c, label) => `<circle cx="${cx}" cy="${cy}" r="4" fill="${c}"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="${cx + 9}" y="${cy + 4}" fill="${c}" font-size="10">${label}</text>`;
-// 로컬: 편집 중 표시 + 입력 중 점 세 개
-const studentExtra = blink(166, 24, '#4ade80', 'EDIT') + [0, 1, 2].map((i) => `<circle cx="${190 + i * 10}" cy="154" r="3" fill="#a3b0cf"><animate attributeName="opacity" values=".2;1;.2" dur="1.2s" begin="${i * 0.2}s" repeatCount="indefinite"/></circle>`).join('');
-// 사이트: LIVE + 접속량 막대 + 화면을 훑는 빨간 점
-const tutorExtra = blink(166, 24, '#f87171', 'LIVE') + [[6, 14], [10, 4], [4, 12], [12, 6]].map(([a, b], i) => `<rect x="${182 + i * 7}" width="4" rx="2" fill="#38bdf8"><animate attributeName="height" values="${a};${b};${a}" dur="${0.6 + i * 0.15}s" repeatCount="indefinite"/><animate attributeName="y" values="${160 - a};${160 - b};${160 - a}" dur="${0.6 + i * 0.15}s" repeatCount="indefinite"/></rect>`).join('')
-  + `<circle r="9" fill="#f87171" opacity=".2"><animateMotion dur="6s" repeatCount="indefinite" path="M40 58 L150 58 L60 72 L140 86 L80 100 L120 114 L40 58"/></circle><circle r="4" fill="#f87171"><animateMotion dur="6s" repeatCount="indefinite" path="M40 58 L150 58 L60 72 L140 86 L80 100 L120 114 L40 58"/></circle>`;
-// LOG: REC 깜빡임 + 기록 문구가 진행 막대와 함께 3초씩 돌아감
-const LOGS = ['✓ 빌드 완료 · 페이지 생성', '✓ 확인 통과 · 빠진 값 0', '✓ 배포 완료 · GitHub Pages'];
-const logBox = `<g transform="translate(300 348)"><rect width="360" height="56" rx="12" fill="#0b1222" stroke="#fbbf24" stroke-opacity=".6"/>${blink(20, 20, '#f87171', 'REC')}<text x="180" y="24" fill="#fbbf24" font-size="12" text-anchor="middle">LOG</text>
-${LOGS.map((t, i) => { const a = (i / 3).toFixed(3), b = (i / 3 + 0.03).toFixed(3), c = ((i + 1) / 3 - 0.03).toFixed(3), d = ((i + 1) / 3).toFixed(3); return `<text x="180" y="43" fill="#e6ebf7" font-size="13" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${a};${b};${c};${d};1" dur="9s" repeatCount="indefinite"/>${t}</text>`; }).join('')}
-<rect x="16" y="50" height="2" rx="1" fill="#fbbf24" opacity=".7"><animate attributeName="width" values="0;328" dur="3s" repeatCount="indefinite"/></rect></g>`;
+// 자물쇠: 닫혔다(암호화) 열렸다(복호화) 반복
+const lock = (x, y, c, open) => `<g transform="translate(${x} ${y})"><rect x="0" y="8" width="16" height="12" rx="2" fill="${c}"/><path d="M3 8 V5 a5 5 0 0 1 10 0 V8" fill="none" stroke="${c}" stroke-width="2"><animateTransform attributeName="transform" type="translate" values="${open ? '0 -4;0 0;0 0;0 -4' : '0 0;0 -4;0 -4;0 0'}" keyTimes="0;.3;.7;1" dur="3s" repeatCount="indefinite"/></path></g>`;
+const userA = blink(160, 24, '#4ade80', 'E2EE') + lock(196, 142, '#4ade80', false);
+const userB = blink(150, 24, '#38bdf8', 'DECRYPT') + lock(196, 142, '#38bdf8', true);
 const packet = (id, c, dur, rev, begin) => `<circle r="5" fill="${c}"><animateMotion dur="${dur}s" begin="-${begin}s" repeatCount="indefinite"${rev ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ''}><mpath href="#${id}"/></animateMotion></circle>`;
-const diagram = `<div class="diagram"><svg viewBox="0 0 960 420" role="img" aria-labelledby="dgT dgD"><title id="dgT">만들고 배포하는 흐름</title><desc id="dgD">로컬에서 짠 코드가 push, 빌드·테스트, 배포 세 단계를 거쳐 실제 사이트로 올라가고, 기록이 남습니다.</desc>
+// 통로를 따라 흘러가는 암호문 글자 (서버가 보는 것은 이것뿐)
+const cipher = (id, dur, begin, t) => `<text font-size="10" fill="#fbbf24" font-family="monospace" text-anchor="middle" dy="-9">${t}<animateMotion dur="${dur}s" begin="-${begin}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></text>`;
+// 보관 서버 이전 상태: 5단계가 2초씩 차례로
+const MIG = ['PENDING · 옮길 암호문 고르기', 'COPIED · 보관 서버로 복사', 'VERIFIED · 무결성 확인', 'COMMITTED · 저장 위치 갱신', 'SOURCE_CLEANED · 원본 삭제'];
+const subBox = `<g transform="translate(300 348)"><rect width="360" height="56" rx="12" fill="#0b1222" stroke="#fbbf24" stroke-opacity=".6"/>${blink(20, 20, '#fbbf24', 'SUB')}<text x="180" y="22" fill="#fbbf24" font-size="12" text-anchor="middle">SECONDARY SERVER · 보관</text>
+${MIG.map((t, i) => { const n = MIG.length, a = (i / n).toFixed(3), b = (i / n + 0.02).toFixed(3), c = ((i + 1) / n - 0.02).toFixed(3), d = ((i + 1) / n).toFixed(3); return `<text x="180" y="42" fill="#e6ebf7" font-size="12" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;${a};${b};${c};${d};1" dur="10s" repeatCount="indefinite"/>${t}</text>`; }).join('')}
+<rect x="16" y="50" height="2" rx="1" fill="#fbbf24" opacity=".7"><animate attributeName="width" values="0;328" dur="2s" repeatCount="indefinite"/></rect></g>`;
+// 킬스위치: 보조 폰 → 메인 서버로 서명된 명령, 서버 상자가 잠깐 빨갛게, Room B 키 폐기 표시
+const kill = `<g transform="translate(640 26)"><rect width="250" height="38" rx="19" fill="#1a0b12" stroke="#f87171" stroke-opacity=".7"/><circle cx="22" cy="19" r="6" fill="#f87171"><animate attributeName="r" values="6;9;6" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/></circle><text x="38" y="24" fill="#fecaca" font-size="12" font-weight="700">SUB PHONE · KILL SWITCH</text></g>
+<path id="ch-kill" d="M700 64 C690 90 640 84 590 100" stroke="#f87171" stroke-width="2" fill="none" class="dash"/>
+<circle r="5" fill="#f87171"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.25;1" calcMode="linear"><mpath href="#ch-kill"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.25;.26;1" dur="6s" repeatCount="indefinite"/></circle>`;
+const diagram = `<div class="diagram ss-diagram"><svg viewBox="0 0 960 420" role="img" aria-labelledby="dgT dgD"><title id="dgT">SECRET SOCIAL 아키텍처</title><desc id="dgD">사용자 A의 폰에서 암호화한 메시지가 메인 서버를 암호문으로만 지나 사용자 B의 폰에서 복호화됩니다. 보조 폰의 킬스위치는 서명된 명령으로 대화방 키를 폐기하고, 암호문은 보관 서버로 단계별로 옮겨집니다.</desc>
 ${CH.map(([id, , c, y]) => `<path id="ch-${id}" d="M260 ${y} H700" stroke="${c}" stroke-width="2" fill="none" class="dash"/>`).join('')}
-${packet('ch-push', '#38bdf8', 2.6, false, 0)}${packet('ch-push', '#38bdf8', 2.6, true, 1.3)}${packet('ch-build', '#4ade80', 2.2, true, .4)}${packet('ch-deploy', '#a78bfa', 2.8, false, .2)}${packet('ch-deploy', '#a78bfa', 2.8, true, 1.6)}
-${node(30, 'DEV@local', '나 · 로컬에서 개발', lines([[54, 80, '#f472b6'], [68, 120, '#38bdf8'], [82, 96, '#fbbf24'], [96, 60, '#f472b6'], [110, 130, '#a3b0cf']], 6), studentExtra)}
-${node(700, 'SITE@live', '사이트 · 실제 서비스', lines([[54, 110, '#4ade80'], [68, 70, '#38bdf8'], [82, 120, '#fbbf24'], [96, 90, '#a78bfa'], [110, 50, '#4ade80']], 7), tutorExtra)}
-<g transform="translate(370 90)"><rect width="220" height="210" rx="16" fill="#0f172a" stroke="#4ade80" stroke-opacity=".5"/>
+${packet('ch-e2ee', '#38bdf8', 2.6, false, 0)}${packet('ch-e2ee', '#38bdf8', 2.6, true, 1.3)}${packet('ch-keys', '#4ade80', 2.2, true, .4)}${packet('ch-media', '#a78bfa', 2.8, false, .2)}${packet('ch-media', '#a78bfa', 2.8, true, 1.6)}
+${cipher('ch-e2ee', 2.6, 0, '8fA92x…Kp71')}${cipher('ch-media', 2.8, .2, 'Zq0c…aE3b')}
+${node(30, 'PHONE A@client', '사용자 A · 암호화', lines([[54, 80, '#f472b6'], [68, 120, '#38bdf8'], [82, 96, '#fbbf24'], [96, 60, '#f472b6'], [110, 130, '#a3b0cf']], 6), userA)}
+${node(700, 'PHONE B@client', '사용자 B · 복호화', lines([[54, 110, '#4ade80'], [68, 70, '#38bdf8'], [82, 120, '#fbbf24'], [96, 90, '#a78bfa'], [110, 50, '#4ade80']], 7), userB)}
+<g transform="translate(370 90)"><rect width="220" height="210" rx="16" fill="#0f172a" stroke="#4ade80" stroke-opacity=".5"><animate attributeName="stroke" values="#4ade80;#4ade80;#f87171;#4ade80;#4ade80" keyTimes="0;.24;.3;.45;1" dur="6s" repeatCount="indefinite"/></rect>
 <circle cx="24" cy="30" r="5" fill="#4ade80"><animate attributeName="r" values="5;8;5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>
-<text x="38" y="35" fill="#4ade80" font-size="13" font-weight="700">GITHUB ACTIONS</text>
-${CH.map(([id, label, c, y]) => `<g transform="translate(14 ${y - 90 - 16})"><rect width="192" height="32" rx="8" fill="#070b16" stroke="${c}" stroke-opacity=".6"/><text x="12" y="21" fill="${c}" font-size="12">${id}</text><text x="70" y="21" fill="#e6ebf7" font-size="12">${label}</text></g>`).join('')}
+<text x="38" y="35" fill="#4ade80" font-size="13" font-weight="700">MAIN SERVER · 암호문만</text>
+${CH.map(([id, label, c, y]) => `<g transform="translate(14 ${y - 90 - 16})"><rect width="192" height="32" rx="8" fill="#070b16" stroke="${c}" stroke-opacity=".6"/><text x="12" y="21" fill="${c}" font-size="12">${id}</text><text x="62" y="21" fill="#e6ebf7" font-size="11">${label}</text></g>`).join('')}
+<text x="110" y="198" fill="#f87171" font-size="11" text-anchor="middle" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.28;.32;.6;.66" dur="6s" repeatCount="indefinite"/>✕ Room B 키 폐기</text>
 </g>
+${kill}
 <path d="M480 300 V346" stroke="#fbbf24" stroke-width="2" class="dash"/>
-${logBox}
-</svg></div><ul class="dg-legend">${CH.map(([id, label, c]) => `<li style="--c:${c}"><b>${id}</b> ${label}</li>`).join('')}<li style="--c:#fbbf24"><b>log</b> 커밋·배포 기록</li></ul>`;
+<circle r="4" fill="#fbbf24"><animateMotion dur="2s" repeatCount="indefinite" path="M480 300 V346"/></circle>
+${subBox}
+</svg></div><ul class="dg-legend">${CH.map(([id, label, c]) => `<li style="--c:${c}"><b>${id}</b> ${label}</li>`).join('')}<li style="--c:#f87171"><b>kill</b> 보조 폰의 서명된 폐기 명령</li><li style="--c:#fbbf24"><b>sub</b> 보관 서버로 단계별 이전</li></ul>`;
+
+// 메시지 한 통이 지나가는 길: 화면에서만 평문, 나머지는 전부 암호문
+const FLOW = [['A 채팅 화면', '안녕하세요', 1], ['A 로컬 DB', 'SQLCipher', 0], ['보내는 데이터', 'TLS 1.3 + E2EE', 0], ['메인 서버 DB', '서버는 못 읽음', 0], ['서브 서버', '보존 기간 관리', 0], ['B 로컬 DB', 'SQLCipher', 0], ['B 채팅 화면', '안녕하세요', 1]];
+const flow = `<ol class="ss-flow">${FLOW.map(([w, d, plain], i) => `<li style="--d:${i}" class="${plain ? 'plain' : 'enc'}"><small>${w}</small><b class="${plain ? '' : 'ss-cipher'}">${plain ? d : ''}</b><span>${plain ? '평문' : `암호문 · ${d}`}</span></li>`).join('')}</ol>`;
+const KILL_STEPS = [['서브 폰에서 명령', '대상 대화방을 고르고 킬스위치 요청'], ['명령 인증', '등록된 서브 기기의 전용 서명 키로 검증 (일회성 ID · 만료로 재전송 공격 차단)'], ['폐기 이벤트 생성', '대화방 ID · 키 버전 · 요청 ID 기록'], ['기기에 전달', '온라인인 참여 기기에 폐기 이벤트, 오프라인 기기는 재접속할 때'], ['로컬 데이터 폐기', '그 대화방의 키 · 암호화 DB · 첨부파일 캐시 삭제'], ['서버 데이터 정리', '메인 · 서브 서버의 그 대화방 암호문 삭제 예약'], ['폐기 상태 확인', '기기 · 저장 영역마다 결과 기록 (완료와 부분 실패를 구분)']];
+const killSteps = `<ol class="ss-steps">${KILL_STEPS.map(([b, s], i) => `<li style="--d:${i}"><b>${b}</b><span>${s}</span></li>`).join('')}</ol>`;
+const keyTree = `<div class="ss-keys"><div class="k root"><i aria-hidden="true">🔑</i><b>Account Identity Key</b><small>계정 · 기기 신원 검증</small></div><div class="k-branch" aria-hidden="true"><span></span><span></span></div>
+<div class="k-row"><div class="k on"><b>Room Key A</b><small>대화방 A · 활성</small></div><div class="k off"><b>Room Key B</b><small>대화방 B · 폐기</small></div></div>
+<p>대화방마다 키를 나눠, 한 방을 폐기해도 다른 방과 계정은 그대로입니다. Room Key도 고정 키가 아니라 Double Ratchet으로 메시지마다 새 키를 파생합니다. 서버 DB의 <code>key_epochs</code>에는 키가 아니라 키 버전·폐기 상태만 둡니다.</p></div>`;
+const MIG_STATES = [['PENDING', '옮길 암호문 고르기'], ['COPIED', '보관 서버에 복사'], ['VERIFIED', '무결성 · 크기 확인'], ['COMMITTED', '저장 위치 메타데이터 갱신'], ['SOURCE_CLEANED', '메인 서버 원본 · 임시본 삭제']];
+const migration = `<ol class="ss-states">${MIG_STATES.map(([k, d], i) => `<li style="--d:${i}"><code>${k}</code><span>${d}</span></li>`).join('')}</ol><p class="ss-note">복사가 끝나기 전에 원본을 지우면 유실되고, 지우기 전에 장애가 나면 중복이 남습니다. 그래서 단계를 나눠 기록하고, 검증에 실패하면 원본을 그대로 둡니다.</p>`;
+const gauge = `<div class="ss-gauge" aria-hidden="true"><div class="fill"></div><i style="--at:80%"><em>80% 새 저장장치</em></i><i style="--at:90%"><em>90% 오래된 것 정리</em></i><i style="--at:95%"><em>95% 긴급</em></i></div>
+<ol class="ss-life">${[['Active Storage', '암호화 객체 저장'], ['Retention Expired', '보존 기간 · 교체 조건'], ['Cryptographic Erase', '키 폐기 · 위생화 검증'], ['Physical Disposal', '승인된 절차로 매체 폐기']].map(([b, s], i) => `<li style="--d:${i}"><b>${b}</b><span>${s}</span></li>`).join('')}</ol>`;
+const PRINCIPLES = [['Zero-Knowledge', '서버 운영자도 비공개 메시지의 평문·복호화 키를 갖지 않습니다'], ['E2EE by Default', '비공개 대화는 처음부터 종단간 암호화'], ['User-Controlled', '내가 지정한 대화방의 복호화 권한을 내가 폐기'], ['Data Minimization', '누가·언제·얼마나 같은 메타데이터도 최소로'], ['Secure Lifecycle', '저장부터 보존 기간 · 폐기까지 정책으로'], ['Privacy First', '알림에도 본문을 싣지 않고, 화면 밖에서는 가림']];
+const STACK = [['Mobile', '#f472b6', ['Kotlin (Android)', 'Swift (iOS)', 'SQLCipher', 'Android Keystore', 'Keychain · Secure Enclave', 'BiometricPrompt']],
+  ['Crypto', '#fbbf24', ['Signal Protocol', 'PQXDH', 'Double Ratchet', 'MLS (RFC 9420)', 'AES-256-GCM', 'HKDF-SHA-256', 'Ed25519', 'Argon2id']],
+  ['Main Server', '#4ade80', ['NestJS', 'PostgreSQL', 'Redis', 'NATS', 'WebSocket', 'Nginx', 'Docker', 'Prometheus · Grafana']],
+  ['Secondary', '#38bdf8', ['S3 호환 Object Storage', 'Transfer Worker', 'Retention Manager', 'Storage Monitor', 'Disposal Controller']]];
+const ROAD = [['0', '기획 · 설계', 'PRD v1.0 · 아키텍처', 'fin'], ['1', '모바일 · 인증', 'P0', 'next'], ['2', 'E2EE · 키 관리', 'P0'], ['3', '1:1 채팅', 'P0'], ['4', '그룹 채팅 · 파일', 'P1'], ['5', '킬스위치', 'P0'], ['6', '하이브리드 서버 이전', 'P1'], ['7', '보존 · 폐기 관리', 'P1'], ['8', '공개 소셜', 'P2'], ['9', '비공개 커뮤니티', 'P2'], ['10', '보안 감사 · 출시', 'P0']];
+const LIMITS = ['비밀번호 N회 오류는 데이터 폐기가 아니라 계정 잠금 · 추가 인증으로 — 남이 일부러 틀려서 내 데이터를 지우지 못하게', '상대 기기가 꺼져 있으면 다시 접속할 때 폐기 이벤트를 받고 그 대화를 막습니다', '이미 밖으로 복사된 평문 · 스크린샷은 회수할 수 없습니다', '루팅 · 변조된 기기에서는 폐기 실행을 보장할 수 없습니다'];
+const building = `<section id="how" class="grid-bg building"><div class="wrap">${head('NOW BUILDING', '현재 만들고 있는 프로젝트예요', 'SECRET SOCIAL — 서버 운영자도 내 메시지를 읽을 수 없는 보안 중심 소셜 메신저')}
+<div class="ss-top"><span class="ss-badge"><i></i>기획 · 설계 단계 · PRD v1.0</span><h3 class="ss-title" aria-label="Privacy is the Architecture.">${[...'Privacy is the Architecture.'].map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</h3>
+<p class="ss-lead">평소처럼 채팅하지만, 메시지는 <b>내 폰에서 암호화</b>되고 <b>상대 폰에서만 풀립니다.</b> 서버에는 암호문만 남습니다. 내가 고른 대화방은 <b>보조 폰의 킬스위치</b>로 복호화 권한 자체를 없앨 수 있고, 보관 서버로 옮긴 암호문에도 <b>보존 기간과 저장장치 폐기 정책</b>을 적용합니다. 공개 피드 · 채널과 초대제 비공개 커뮤니티를 한 앱에서 씁니다.</p>
+<ul class="ss-pills">${['Android · iOS', 'E2EE 기본', '대화방별 킬스위치', '메인 · 보관 서버 분리', '공개 + 비공개 소셜'].map((x, i) => `<li style="--d:${i}">${x}</li>`).join('')}</ul></div>
+${diagram}
+<h3 class="ss-h"><span>01</span>메시지 한 통이 지나가는 길</h3><p class="ss-sub">화면에 보일 때만 평문이고, 저장되거나 오가는 곳은 전부 암호문입니다.</p>${flow}
+<div class="ss-grid2"><div class="ss-card"><h3><span>02</span>킬스위치 — 대화방 하나만 끊기</h3>${killSteps}</div><div class="ss-card"><h3><span>03</span>키 구조 — 대화방마다 따로</h3>${keyTree}</div></div>
+<div class="ss-grid2"><div class="ss-card"><h3><span>04</span>보관 서버로 옮기기</h3>${migration}</div><div class="ss-card"><h3><span>05</span>저장장치 수명주기</h3>${gauge}</div></div>
+<h3 class="ss-h"><span>06</span>설계 원칙</h3><div class="ss-principles">${PRINCIPLES.map(([b, s], i) => `<div style="--d:${i}"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+<h3 class="ss-h"><span>07</span>기술 스택</h3><div class="ss-stack">${STACK.map(([g, c, xs], gi) => `<div style="--c:${c}"><h4>${g}</h4><ul>${xs.map((x, i) => `<li style="--d:${gi * 2 + i * 0.5}">${x}</li>`).join('')}</ul></div>`).join('')}</div>
+<h3 class="ss-h"><span>08</span>개발 로드맵</h3><p class="ss-sub">지금은 설계를 마쳤고, NestJS 서버와 Android MVP부터 만듭니다. P0는 출시에 꼭 필요한 것입니다.</p><ol class="ss-road">${ROAD.map(([n, b, s, st]) => `<li class="${st || ''}"><code>Phase ${n}</code><b>${b}</b><span>${st === 'next' ? '다음 · ' : ''}${s}</span></li>`).join('')}</ol>
+<h3 class="ss-h"><span>09</span>설계에서 정한 한계</h3><ul class="ss-limits">${LIMITS.map((x) => `<li>${x}</li>`).join('')}</ul>
+</div></section>`;
 
 // 블로그: posts/글주소.md (앞에 _ 붙은 파일은 초안·템플릿이라 건너뜀). 머리말 title·date·summary·tags
 // ```rust src/main.rs 처럼 언어 뒤에 파일 이름을 적으면 창 제목이 됨
@@ -248,12 +269,12 @@ const POSTS = (fs.existsSync('posts') ? fs.readdirSync('posts') : []).filter((f)
   return { ...meta, slug, tags: (meta.tags || '').split(',').map((t) => t.trim()).filter(Boolean), html: md(body, codeBlock) };
 }).sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
 
-const stats = `<div class="stats"><div class="wrap"><a href="#tracks"><b>${TRACKS.length}<em>개</em></b><span>스킬</span></a><a href="#projects"><b>${PROJECTS.length}<em>개</em></b><span>공개 프로젝트</span></a><a href="schools/"><b>${SCHOOLS.length.toLocaleString()}<em>곳</em></b><span>학교 페이지 데모</span></a><a href="news/#blog"><b>${POSTS.length}<em>편</em></b><span>개발 블로그</span></a></div></div>`;
+const stats = `<div class="stats"><div class="wrap"><a href="#tracks"><b>${TRACKS.length}<em>개</em></b><span>스킬</span></a><a href="#projects"><b>${PROJECTS.length}<em>개</em></b><span>공개 프로젝트</span></a><a href="#how"><b>1<em>개</em></b><span>진행 중 프로젝트</span></a><a href="news/#blog"><b>${POSTS.length}<em>편</em></b><span>개발 블로그</span></a></div></div>`;
 const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const what = `<section><div class="wrap">${head('WHAT I DO', '이런 걸 만들어요', '게임부터 웹 사이트, 데이터 자동화까지 직접 만들고 끝까지 올립니다')}<div class="cards">
   <div class="card"><span class="ico" aria-hidden="true">${svg('<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>')}</span><h3>게임 개발</h3><p>Unreal 5와 Unity로 캐릭터 모델링·애니메이션·전투·AI를 구현합니다.</p></div>
   <div class="card"><span class="ico" aria-hidden="true">${svg('<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>')}</span><h3>웹 사이트</h3><p>프레임워크 없이 수천 쪽짜리 사이트를 만들고 도메인까지 붙여 배포합니다.</p></div>
-  <div class="card"><span class="ico" aria-hidden="true">${svg('<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/>')}</span><h3>데이터 연결</h3><p>나이스(NEIS) 공개 API, RSS 뉴스, AI 번역을 붙여 매일 저절로 갱신되게 합니다.</p></div>
+  <div class="card"><span class="ico" aria-hidden="true">${svg('<path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/>')}</span><h3>보안 설계</h3><p>E2EE · 키 관리 · 데이터 폐기까지, 서버도 못 읽는 메신저를 설계하고 있습니다.</p></div>
   <div class="card"><span class="ico" aria-hidden="true">${svg('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>')}</span><h3>공부 기록</h3><p>Rust·Go를 공부하며 막혔던 부분을 예제와 함께 블로그에 씁니다.</p></div>
 </div></div></section>`;
 const projects = `<section id="projects" class="white"><div class="wrap">${head('PROJECTS', '프로젝트', '공개 저장소에 있는 작업입니다. 사이트는 실제로 열어 볼 수 있어요')}<div class="cards">${PROJECTS.map(projCard).join('')}</div>
@@ -269,11 +290,9 @@ page('', {
   TITLE: HOME_TITLE,
   DESC: HOME_DESC,
   KEYWORDS: ['LeeYeJunZero', '포트폴리오', '개발자 포트폴리오', '게임 개발', '웹 개발', ...TRACKS.map((t) => t.n)].join(','),
-  MAIN: [hero('LeeYeJunZero<br><span>Portfolio</span>', '게임, 웹 사이트, 데이터 자동화까지 직접 만들고 배포해 온 것들을 모았습니다. 스킬을 누르면 그 스킬로 만든 프로젝트를 볼 수 있어요.'), stats,
+  MAIN: [hero('LeeYeJunZero<br><span>Portfolio</span>', '게임, 웹 사이트, 데이터 자동화까지 직접 만들고 배포해 온 것들을 모았습니다. 스킬을 누르면 그 스킬로 만든 프로젝트를 볼 수 있어요.'), stats, building,
     `<section id="tracks"><div class="wrap">${head('SKILLS', '스킬', '카드를 누르면 프로젝트, 다룬 것, 타임라인을 볼 수 있습니다')}<div class="code-grid">${TRACKS.map(codeCard).join('')}</div></div></section>`,
     projects, what,
-    `<section id="how" class="grid-bg"><div class="wrap">${head('HOW I BUILD', '만들고 배포하는 흐름', '코드를 올리면 빌드·확인·배포가 저절로 이어지고, 기록이 남습니다')}${diagram}</div></section>`,
-    sec('white', '프로젝트 데모 · 전국 중·고 학사일정', '나이스(NEIS) 공개 API로 학교별 학사일정·급식표를 실시간으로 불러옵니다. 시·도를 골라 보세요', sidoCards, 'schools'),
     final()].join('\n')
 });
 
@@ -366,65 +385,6 @@ page('news/', {
 </div></section>`,
     final()].join('\n')
 });
-
-// ───── 지역 ─────
-page('schools/', {
-  TITLE: `전국 중·고 학교 정보 · 학사일정 · 급식표 | ${NAME}`,
-  DESC: `전국 중학교·고등학교 ${SCHOOLS.length.toLocaleString()}곳의 학교 정보와 학사일정, 급식표를 시·도별로 확인하세요.`,
-  KEYWORDS: '학교 학사일정,학교 급식표,중학교 학사일정,고등학교 학사일정,NEIS API 데모',
-  MAIN: [hero('전국 중·고<br><span>학사일정 · 급식표</span>', '시·도를 고르면 시·군·구별 학교 목록이 열립니다. 학교를 누르면 학사일정과 급식표를 실시간으로 볼 수 있습니다.', crumb([[NAME, './'], ['학교 데모']])),
-    sec('', '시·도 선택', '', sidoCards), final()].join('\n')
-});
-for (const r of SIDO) {
-  const cities = citiesOf(r);
-  page(`region/${r}/`, {
-    TITLE: `${r} 중·고 학사일정 · 급식표 | ${NAME}`,
-    DESC: `${r} 중학교·고등학교 학교 정보, 학사일정, 급식표 (NEIS 공개 API 데모)`,
-    KEYWORDS: [`${r} 학사일정`, `${r} 급식표`, ...cities.slice(0, 15).map((c) => `${c} 학사일정`)].join(','),
-    MAIN: [hero(`${esc(r)}<br><span>중·고 학사일정</span>`, `${esc(r)} 중·고 학교 목록입니다. 학교를 누르면 학사일정·급식표를 나이스(NEIS)에서 실시간으로 불러옵니다.`, crumb([[NAME, './'], ['학교 데모', 'schools/'], [r]])),
-      sec('', `${esc(r)} 시·군·구`, '시·군·구를 누르면 학교 목록이 열립니다', `<div class="areas-grid">${cities.map((c) => `<a class="area-card" href="region/${r}/${c}/"><h3>${esc(c)}</h3><p>${count(SCHOOLS.filter((s) => s.region === r && s.city === c))}</p></a>`).join('')}</div>`),
-      final()].join('\n')
-  });
-  for (const c of cities) {
-    const local = SCHOOLS.filter((s) => s.region === r && s.city === c);
-    page(`region/${r}/${c}/`, {
-      TITLE: `${c} 중·고 학사일정 · 급식표 | ${r} ${c}`,
-      DESC: `${r} ${c} 중·고 ${local.length}곳 학사일정·급식표. ${local.slice(0, 6).map((s) => s.short).join('·')}`,
-      KEYWORDS: [`${c} 학사일정`, `${c} 급식표`, ...local.slice(0, 12).map((s) => `${s.short} 학사일정`)].join(','),
-      MAIN: [hero(`${esc(c)}<br><span>학교별 학사일정</span>`, `${esc(r)} ${esc(c)} 중·고 ${local.length}곳. 학교를 누르면 학사일정·급식표와 학교 정보를 볼 수 있습니다.`, crumb([[NAME, './'], [r, `region/${r}/`], [c]])),
-        sec('', `${esc(c)} 학교`, '', schoolLinks(local)),
-        final()].join('\n')
-    });
-  }
-}
-
-// ───── 학교 ─────
-for (const s of SCHOOLS) {
-  const rows = [...s.facts.map(([k, v]) => [k, esc(v)]), ...(s.majors.length ? [['학과·과정', esc(s.majors.join(', '))]] : []),
-    ...(s.home ? [['홈페이지', `<a href="${esc(/^https?:/.test(s.home) ? s.home : 'http://' + s.home)}" target="_blank" rel="nofollow noopener">${esc(s.home)}</a>`]] : [])];
-  const others = SCHOOLS.filter((x) => x !== s && x.region === s.region && x.city === s.city && x.kind === s.kind);
-  page(`school/${s.code}/`, {
-    SCHOOL: esc(s.name),
-    TITLE: `${s.name} 학사일정 · 급식표 | ${s.region} ${s.city}`,
-    DESC: `${s.name}(${s.region} ${s.city}) 이번 달 학사일정, 이번 주 급식표, 학교 정보 (NEIS 공개 API 데모)`,
-    KEYWORDS: [`${s.name} 학사일정`, `${s.short} 학사일정`, `${s.short} 급식`, `${s.name} 급식표`].map(esc).join(','),
-    JSONLD: orgLd([{ '@type': s.lv === '고' ? 'HighSchool' : 'MiddleSchool', name: s.name, ...(s.year ? { foundingDate: String(s.year) } : {}), ...(s.home ? { sameAs: s.home } : {}),
-      address: { '@type': 'PostalAddress', streetAddress: s.addr, addressLocality: s.city, addressRegion: s.region, addressCountry: 'KR' } }]),
-    EXTRA: `<script src="school.js?v=${V}" defer></script>`,
-    MAIN: [hero(`${esc(s.name)}<br><span>학사일정 · 급식표</span>`, esc(s.intro), crumb([[NAME, './'], [s.region, `region/${s.region}/`], [s.city, `region/${s.region}/${s.city}/`], [s.short]])),
-      `<section class="doc white" data-neis data-code="${s.code}"><div class="wrap">
-  <h2>${esc(s.short)} 학사일정</h2><p class="lead">시험·방학·행사 일정 (나이스 실시간 조회)</p>
-  <div class="nav-row"><button type="button" data-month="-1">‹ 이전 달</button><b id="monthLabel"></b><button type="button" data-month="1">다음 달 ›</button></div>
-  <ul class="events" id="events"></ul>
-  <h2 style="margin-top:48px">${esc(s.short)} 급식표</h2><p class="lead">${esc(s.name)} 주간 급식 식단 (나이스 실시간 조회)</p>
-  <div class="nav-row"><button type="button" data-week="-1">‹ 지난주</button><b id="weekLabel"></b><button type="button" data-week="1">다음 주 ›</button></div>
-  <div class="meals" id="meals">불러오는 중…</div>
-</div></section>`,
-      sec('', `${esc(s.short)} 학교 정보`, '자료: 교육부 나이스(NEIS) 교육정보 개방 포털', `<table class="info"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`),
-      others.length ? sec('', `${esc(s.city)} 다른 ${s.kind}`, '', `<div class="chips-list links">${others.map((x) => `<a href="school/${x.code}/">${esc(x.short)}</a>`).join('')}</div>`) : '',
-      final()].join('\n')
-  });
-}
 
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
