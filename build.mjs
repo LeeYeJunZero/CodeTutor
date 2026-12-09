@@ -136,7 +136,17 @@ function page(path, v) {
 
 const term = (title, body, cls = '') => `<div class="term ${cls}"><div class="term-bar"><i></i><i></i><i></i><span>${title}</span></div><div class="term-body">${body}</div></div>`;
 const tiles = TRACKS.map((t) => `<a class="subj" style="${vars(t)}" href="${t.slug}/"><span>${t.n}</span><i>${t.sub}</i></a>`).join('');
-const picker = `<div class="picker">${term('~/leeyejunzero — skills', `<p class="prompt">leeyejunzero skills --list <span class="cursor"></span></p><h2>제가 가진 스킬이에요</h2><p>누르면 그 스킬로 만든 프로젝트를 볼 수 있어요</p><div class="subjects">${tiles}<a class="subj blog" style="--c:#03c75a" href="https://blog.naver.com/tqtq2224" target="_blank" rel="noopener"><span>블로그</span><i>blog.naver.com/tqtq2224</i></a></div>`)}</div>`;
+// 네이버 블로그 최근 글 3개 (빌드할 때 RSS, 매일 아침 다시 빌드). 못 받아 오면 글 목록 없이 블로그 칸만
+// shortcut: RSS 를 정규식으로 읽음, 네이버 RSS 형식이 바뀌면 XML 파서로
+const BLOG = 'https://blog.naver.com/tqtq2224';
+const blogPosts = await fetch('https://rss.blog.naver.com/tqtq2224.xml', { signal: AbortSignal.timeout(8000) }).then((r) => r.text())
+  .then((x) => [...x.matchAll(/<item>[\s\S]*?<category><!\[CDATA\[(.*?)\]\]><\/category>[\s\S]*?<title><!\[CDATA\[(.*?)\]\]><\/title>[\s\S]*?<guid>(.*?)<\/guid>[\s\S]*?<pubDate>(.*?)<\/pubDate>/g)]
+    .filter((m) => m[3].startsWith(BLOG + '/')).slice(0, 3)
+    .map(([, cat, title, link, d]) => ({ cat, title, link, t: Date.parse(d), date: new Date(Date.parse(d) + 9 * 3600e3).toISOString().slice(5, 10).replace('-', '.') })))
+  .catch(() => []);
+if (!blogPosts.length) console.warn('블로그 RSS 를 못 받아 와서 최근 글 없이 만듭니다');
+const blogCard = `<div class="blog-card"><a class="bc-head" href="${BLOG}" target="_blank" rel="noopener"><i class="bc-n" aria-hidden="true">N</i><span><b>예준의 블로그</b><small>IT와 게임에 대해 · blog.naver.com/tqtq2224</small></span><em>블로그 가기 ↗</em></a>${blogPosts.length ? `<ul>${blogPosts.map((p, i) => `<li style="--d:${i}"><a href="${esc(p.link)}" target="_blank" rel="noopener"><code>${esc(p.cat)}</code><span>${esc(p.title)}</span>${Date.now() - p.t < 7 * 864e5 ? '<b>NEW</b>' : ''}<time>${p.date}</time></a></li>`).join('')}</ul>` : ''}</div>`;
+const picker = `<div class="picker">${term('~/leeyejunzero — skills', `<p class="prompt">leeyejunzero skills --list <span class="cursor"></span></p><h2>제가 가진 스킬이에요</h2><p>누르면 그 스킬로 만든 프로젝트를 볼 수 있어요</p><div class="subjects">${blogCard}${tiles}</div>`)}</div>`;
 const ghBtn = (label = 'GitHub 보기') => `<a class="btn btn-pri" href="${GITHUB}" target="_blank" rel="noopener">${label}</a>`;
 const hero = (h1, desc, top = '<span class="tag">PORTFOLIO · LeeYeJunZero</span>') => `<section class="hero" aria-labelledby="heroTitle"><div class="wrap">
   <div>

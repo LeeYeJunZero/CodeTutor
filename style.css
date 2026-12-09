@@ -252,7 +252,23 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--grn);box-sh
 .subjects .subj span{color:color-mix(in srgb,var(--c,var(--grn)) 55%,#fff)}
 .subjects .subj:hover{border-color:var(--c,var(--grn));background:color-mix(in srgb,var(--c,var(--grn)) 14%,var(--bg2));box-shadow:inset 3px 0 0 var(--c,var(--grn)),0 6px 18px color-mix(in srgb,var(--c,var(--grn)) 18%,transparent)}
 .subjects .subj i{color:#8e9cc0}
-.subjects .blog{grid-column:1/-1}
+/* 스킬 목록 맨 위 블로그 칸: 최근 글 3개가 차례로 들어옴 */
+.blog-card{grid-column:1/-1;border:1px solid color-mix(in srgb,#03c75a 40%,var(--line));border-radius:10px;background:linear-gradient(135deg,color-mix(in srgb,#03c75a 13%,var(--bg2)),var(--bg2) 65%);box-shadow:inset 3px 0 0 #03c75a;overflow:hidden}
+.bc-head{display:flex;align-items:center;gap:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.bc-n{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:8px;background:#03c75a;color:#fff;font:900 18px/1 var(--mono);font-style:normal;animation:bcGlow 2.4s ease-in-out infinite}
+@keyframes bcGlow{50%{box-shadow:0 0 0 6px rgba(3,199,90,.2)}}
+.bc-head span{flex:1;min-width:0}.bc-head b{display:block;font-size:15px}
+.bc-head small{display:block;color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-head em{flex:none;font-style:normal;font-size:12px;color:#03c75a;border:1px solid color-mix(in srgb,#03c75a 50%,transparent);border-radius:6px;padding:4px 9px;transition:background .2s,color .2s}
+.bc-head:hover em{background:#03c75a;color:#04140a}
+.blog-card ul{list-style:none;margin:0;padding:4px 14px 8px;border-top:1px dashed var(--line2)}
+.blog-card li a{display:flex;align-items:center;gap:8px;padding:6px 0;color:var(--sub);text-decoration:none;font-size:13px;animation:bcIn .5s both;animation-delay:calc(var(--d)*.15s + .3s)}
+.blog-card li a:hover{color:var(--ink)}.blog-card li a:hover span{text-decoration:underline}
+.blog-card li code{flex:none;font-size:11px;color:#03c75a;border:1px solid color-mix(in srgb,#03c75a 45%,transparent);border-radius:4px;padding:0 5px}
+.blog-card li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blog-card li b{flex:none;font:700 10px var(--mono);color:#04140a;background:#03c75a;border-radius:4px;padding:1px 5px}
+.blog-card li time{flex:none;font:11px var(--mono);color:var(--mute)}
+@keyframes bcIn{from{opacity:0;transform:translateX(-10px)}}
 /* 상담 팝업: 고른 과목 색으로 칩·진행 막대·입력칸·신청 버튼 맞춤 (과목 전엔 기본 초록) */
 .dlg .picked{color:var(--c,var(--grn));border-color:color-mix(in srgb,var(--c,var(--grn)) 45%,transparent);background:color-mix(in srgb,var(--c,var(--grn)) 8%,transparent)}
 .dlg[data-at="1"] .prog span:nth-child(1),.dlg[data-at="2"] .prog span:nth-child(-n+2),.dlg[data-at="3"] .prog span{background:var(--c,var(--grn))}
