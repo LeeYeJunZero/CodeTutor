@@ -505,3 +505,12 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .mock-banner { position: relative; z-index: 1000; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; padding: 10px 16px; background: linear-gradient(90deg, #0f172a, #1e293b 50%, #0f172a); color: #e2e8f0; font-size: 13px; font-weight: 500; line-height: 1.5; text-align: center; letter-spacing: -.01em; border-bottom: 1px solid rgba(255,255,255,.08); }
 .mock-badge { flex: none; padding: 2px 9px; border-radius: 999px; background: #fbbf24; color: #111; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
 .mock-note p { margin: 0 0 16px; line-height: 1.6; }
+/* 포트폴리오: 프로젝트 카드·스터디 목록 */
+.card.proj{display:flex;flex-direction:column}
+.card.proj h3 a{color:var(--ink);text-decoration:none}.card.proj h3 a:hover{color:var(--grn)}
+.card.proj p{flex:1}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.card .tags span{font-family:var(--mono);font-size:12px;padding:2px 8px;border:1px solid var(--line2);border-radius:6px;color:var(--sub)}
+.card .plinks{display:flex;gap:14px;margin-top:14px;font-size:14px;font-weight:600}.card .plinks a{color:var(--grn);text-decoration:none}.card .plinks a:hover{text-decoration:underline}
+.study-h{margin:36px 0 12px;font-size:17px}
+.level-card>a{display:inline-block;margin-top:10px;color:var(--grn);font-weight:600;text-decoration:none}

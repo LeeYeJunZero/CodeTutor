@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://codeduo.kr/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://codeduo.kr/scratch/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://codeduo.kr/python/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://codeduo.kr/unreal/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://codeduo.kr/unity/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://codeduo.kr/c-language/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://codeduo.kr/java/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://codeduo.kr/python/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://codeduo.kr/web/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://codeduo.kr/algorithm/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://codeduo.kr/info/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://codeduo.kr/ai-data/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://codeduo.kr/adult-portfolio/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://codeduo.kr/rust/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://codeduo.kr/database/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://codeduo.kr/deploy/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://codeduo.kr/blog/rust-07-result/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://codeduo.kr/blog/rust-06-order-state/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://codeduo.kr/blog/rust-05-lifetimes/</loc><lastmod>2026-12-09</lastmod></url>

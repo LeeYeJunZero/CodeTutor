@@ -1,11 +1,10 @@
-# 코드듀오 (CodeTutor) — 1:1 실시간 화상 코딩 과외 사이트 (목업)
+# LeeYeJunZeroPortfolio (CodeTutor) — 개인 포트폴리오 사이트
 
-> 포트폴리오용 목업 사이트입니다. 실제 운영하지 않으며, 상담 신청·개인정보 수집 기능은 없습니다.
-> 모든 페이지 맨 위에 "PORTFOLIO" 안내 띠가 표시됩니다.
+> LeeYeJunZero의 개인 포트폴리오입니다. 예전 코딩 과외 목업(코드듀오)의 화면 구성을 그대로 살려 내용만 포트폴리오로 바꿨습니다. 상담·개인정보 수집 기능은 없습니다.
 
 - 주소: https://codeduo.kr (GitHub Pages 정적 사이트)
-- 코딩 과목 9개, 전국 중·고 5,729곳의 학교 페이지, 매일 자동으로 갱신되는 **과학·기술 뉴스(AI 요약·번역)**, 마크다운으로 쓰는 **개발 블로그**(Rust·Go)가 있습니다.
-- 화면은 개발자 터미널 느낌으로 만들었습니다. 과목 카드마다 **코드가 타이핑되고 실행 결과가 그려지는 애니메이션**이 돕니다.
+- [github.com/LeeYeJunZero](https://github.com/LeeYeJunZero)의 공개 저장소·프로필 기준 **스킬 9개**, **공개 프로젝트 12개**, 스터디 저장소, 개발 블로그(Rust·Go), 매일 자동 갱신되는 **과학·기술 뉴스(AI 요약·번역)**, 나이스(NEIS) API를 쓰는 **전국 중·고 5,729곳 학교 데모**가 있습니다.
+- 화면은 개발자 터미널 느낌입니다. 스킬 카드마다 **코드가 타이핑되고 실행 결과가 그려지는 애니메이션**이 돕니다.
 
 ![첫 화면](docs/images/home.png)
 
@@ -15,49 +14,77 @@
 
 | 페이지 | 주소 | 내용 |
 |---|---|---|
-| 메인 | `/` | 터미널 모양 과목 선택, 숫자 띠, **과목 카드 9개(코드 → 실행 결과 애니메이션)**, **1:1 수업 연결도(SVG 애니메이션)**, 수업 과정, FAQ |
-| 과목 | `/python/`, `/c-language/` … 9개 | 학년별 수업, 로드맵, 한 번의 수업 흐름 |
+| 메인 | `/` | 터미널 창 **"제가 가진 스킬이에요"**(스킬 9개 버튼), 숫자 띠, **스킬 카드 9개(코드 → 실행 결과 애니메이션)**, **프로젝트 카드 12개**(GitHub·사이트 링크), 스터디 저장소·도구, 하는 일 4가지, **작업 흐름 연결도(SVG 애니메이션)**, 학교 데모 |
+| 스킬 | `/unreal/`, `/unity/`, `/c-language/`, `/java/`, `/python/`, `/web/`, `/rust/`, `/database/`, `/deploy/` | 그 스킬로 만든 프로젝트, 예시 코드와 다룬 것, 저장소 기록 기준 타임라인 |
 | 뉴스 | `/news/` | 탭: 전체 / 과학·기술 / 블로그 / 공지. 과학·기술은 매체별 하위 탭과 **번역 ↔ 원문** 버튼 |
 | 블로그 | `/blog/<글>/` | `posts/*.md`로 쓴 글. 뉴스 페이지에서는 제목을 누르면 그 자리에서 펼쳐짐 |
-| 학교 | `/school/<학교코드>/` 5,729곳 | 학교 정보, **학사일정(월간)·급식표(주간) 실시간 조회**(나이스) |
+| 학교 데모 | `/school/<학교코드>/` 5,729곳 | 학교 정보, **학사일정(월간)·급식표(주간) 실시간 조회**(나이스) |
 | 지역 | `/region/<시·도>/` | 시·도별 중·고 목록 |
-| 상담 팝업 | 모든 페이지 | 과목 고르기 → 상담 신청 2단계. 팝업 강조색이 고른 과목 색으로 바뀝니다. 목업이라 입력 폼은 없습니다 |
-| 카톡 상담 버튼 | 모든 페이지 | 오른쪽 아래 떠 있는 버튼. 카카오톡 채널 링크로만 이동합니다 |
 
-| 과목 카드 — 코드 실행 애니메이션 | 1:1 수업 연결도 (SVG) |
+| 스킬 카드 — 코드 실행 애니메이션 | 프로젝트 카드 |
 |---|---|
-| ![과목 카드](docs/images/code-cards.png) | ![연결도](docs/images/diagram.png) |
+| ![스킬 카드](docs/images/skills.png) | ![프로젝트](docs/images/projects.png) |
 
-| 성인·포트폴리오 와이드 카드 (빌드·배포 애니메이션) | 상담 팝업 (과목 색 반영) |
+| Git·배포 와이드 카드 (빌드·배포 애니메이션) | 작업 흐름 연결도 (SVG) |
 |---|---|
-| ![와이드 카드](docs/images/portfolio-card.png) | ![상담 팝업](docs/images/lead.png) |
+| ![와이드 카드](docs/images/deploy-card.png) | ![연결도](docs/images/diagram.png) |
+
+| 스킬 페이지 (C++ · Unreal) | 스킬 페이지 — 타임라인 |
+|---|---|
+| ![스킬 페이지](docs/images/skill-page.png) | ![타임라인](docs/images/skill-timeline.png) |
 
 | 과학·기술 뉴스 — 번역/원문 전환 | 블로그 글 펼침 — 코드 창 |
 |---|---|
 | ![뉴스](docs/images/news-translated.png) | ![블로그](docs/images/blog-code.png) |
 
-| 학교 — 학사일정 실시간 조회 | 모바일 첫 화면 |
+| 학교 데모 — 학사일정 실시간 조회 | 모바일 첫 화면 |
 |---|---|
 | ![학교](docs/images/school.png) | <img src="docs/images/mobile.png" width="260" alt="모바일"> |
 
-더 보기: [과목 페이지](docs/images/subject.png) · [뉴스 탭](docs/images/news.png) · [블로그 목록](docs/images/blog.png)
+더 보기: [뉴스 탭](docs/images/news.png) · [블로그 목록](docs/images/blog.png)
 
 ## 구조
 
-| 파일 | 줄 수 | 하는 일 |
-|---|---|---|
-| [build.mjs](build.mjs) | 443 | 모든 페이지·sitemap·robots 만들기, 구문 강조, 과목 카드·연결도 SVG 생성 |
-| [template.html](template.html) | 76 | 공통 틀 (`{{MAIN}}` 등 자리 채우기) |
-| [style.css](style.css) | 507 | 디자인과 애니메이션 전부 |
-| [app.js](app.js) | 59 | 상담 팝업, 뉴스 탭, 번역 버튼, 블로그 펼침 |
-| [school.js](school.js) | 99 | 학교 페이지 급식·학사일정 (나이스 실시간) |
-| [fetch-news.mjs](fetch-news.mjs) | 48 | 과학·기술 매체 RSS 수집 |
-| [summarize.mjs](summarize.mjs) | 60 | 새 기사만 Gemini로 요약·번역해 저장 |
-| [md.mjs](md.mjs) | 52 | 블로그용 작은 마크다운 변환기 |
-| [school-guide.mjs](school-guide.mjs) | 107 | 학교급별 안내 문구 |
-| [.github/workflows/pages.yml](.github/workflows/pages.yml) | | 푸시할 때 + 매일 아침 6시 자동 수집·번역·빌드·배포 |
+| 파일 | 하는 일 |
+|---|---|
+| [build.mjs](build.mjs) | 모든 페이지·sitemap·robots 만들기, 구문 강조, 스킬·프로젝트 데이터, 스킬 카드·연결도 SVG 생성 |
+| [template.html](template.html) | 공통 틀 (`{{MAIN}}` 등 자리 채우기) |
+| [style.css](style.css) | 디자인과 애니메이션 전부 |
+| [app.js](app.js) | 동작 줄이기, 뉴스 탭, 번역 버튼, 블로그 펼침 |
+| [school.js](school.js) | 학교 페이지 급식·학사일정 (나이스 실시간) |
+| [fetch-news.mjs](fetch-news.mjs) | 과학·기술 매체 RSS 수집 |
+| [summarize.mjs](summarize.mjs) | 새 기사만 Gemini로 요약·번역해 저장 |
+| [md.mjs](md.mjs) | 블로그용 작은 마크다운 변환기 |
+| [school-guide.mjs](school-guide.mjs) | 학교 소개 문구 |
+| [.github/workflows/pages.yml](.github/workflows/pages.yml) | 푸시할 때 + 매일 아침 6시 자동 수집·번역·빌드·배포 |
 
-`build.mjs`는 MuanTutor와 같은 구조입니다. `template.html`의 `{{이름}}` 자리를 채우고, 빠진 값이 있으면 빌드를 멈춥니다. 결과 HTML은 저장소에 함께 커밋합니다.
+`build.mjs`는 `template.html`의 `{{이름}}` 자리를 채우고, 빠진 값이 있으면 빌드를 멈춥니다. 결과 HTML은 저장소에 함께 커밋합니다.
+
+### 스킬·프로젝트 데이터
+
+스킬과 프로젝트는 `build.mjs` 맨 위의 배열 두 개로 정합니다. 바꾸고 `node build.mjs`를 다시 돌리면 메인의 스킬 버튼·카드·프로젝트 카드·스킬 페이지가 모두 바뀝니다.
+
+```js
+// build.mjs
+const TRACKS = [ // 스킬: 카드 색, 이름, 예시 코드, 프로젝트, 다룬 것, 타임라인
+  { slug: 'unreal', c: '#f87171', n: 'C++ · Unreal', sub: 'Unreal Engine 5 게임', file: 'Tyranno.cpp', lang: 'c',
+    code: 'void ATyranno::Attack() { … }',
+    projects: [['Old Boxer Tyranno', 'Unreal 5 3인칭 액션 게임 …', 'Old-boxer-Tyranno-Where-is-his-daughter'], …],
+    courses: ['Enhanced Input (키보드·게임패드)', …],
+    road: [['2024.04', '개발 시작', '이동·점프, 향상된 입력으로 게임패드 지원'], …] },
+  …
+];
+const PROJECTS = [ // [이름, 설명, 태그, 저장소, 사이트]
+  ['FirstTeacher', '과외 연결 사이트. 학교 12,700곳 검색 …', ['Web', 'Node'], 'FirstTeacher', 'https://firstteacher.co.kr/'],
+  …
+];
+```
+
+첫 화면의 스킬 버튼은 예전처럼 JS로 그리지 않고, 빌드할 때 스킬 페이지로 가는 링크로 만듭니다.
+
+```js
+const tiles = TRACKS.map((t) => `<a class="subj" style="${vars(t)}" href="${t.slug}/"><span>${t.n}</span><i>${t.sub}</i></a>`).join('');
+```
 
 ## 구현 상세
 
@@ -190,7 +217,7 @@ const V = createHash('md5').update(['style.css', 'app.js', 'school.js'].map((f) 
 
 ## 화면(UI) 효과
 
-### 과목 카드 — 코드 타이핑 → 실행 결과 (9초 반복)
+### 스킬 카드 — 코드 타이핑 → 실행 결과 (9초 반복)
 
 카드 하나는 **코드 창**과 **실행 결과**로 나뉩니다.
 
@@ -198,17 +225,17 @@ const V = createHash('md5').update(['style.css', 'app.js', 'school.js'].map((f) 
 - 실행 결과의 요소들은 코드가 다 나온 뒤의 순번을 받아 이어서 나타납니다.
 - 모든 애니메이션의 주기를 9초로 맞췄습니다. 그래서 서로 어긋나지 않고, 끝에서 함께 사라졌다가 다시 시작합니다.
 
-| 과목 | 실행 결과 연출 |
+| 스킬 | 실행 결과 연출 |
 |---|---|
-| 블록 코딩 | 무대 위 캐릭터가 걷고 점프하면서 점수 별이 하나씩 켜짐 (`walk`) |
-| 파이썬 | 점수 막대 그래프가 자라고 평균선이 그어진 뒤, 평균 이상 학생이 출력됨 (`grow`) |
-| C언어 | 1부터 10까지 칸이 차례로 채워지고 `sum = 55` |
-| 자바 | 클래스 상자 → `new →` → 객체 상자 (UML 그림) |
-| 웹 개발 | 미니 브라우저의 할 일 목록에 항목이 추가됨 |
-| 알고리즘 | 그래프 노드를 DFS 순서로 방문하며 색이 바뀜 (`visit`) |
-| 정보 내신 | 배열을 순차 탐색하며 ✗ ✗ ✓ |
-| AI·데이터 | 월별 막대 그래프, 가장 큰 달 강조 |
-| 성인·포트폴리오 | 와이드 카드: `git push` → 빌드 → 포트폴리오 사이트가 조각조각 그려지고 `● LIVE` |
+| C++ · Unreal | 무대 위 캐릭터가 걷고 점프하면서 Score 별이 하나씩 켜짐 (`walk`) |
+| C# · Unity | `Player` 클래스 상자 → `Play →` → 객체 상자 (UML 그림) |
+| C | `./rpg` 실행, 슬라임 HP가 줄어 0이 되고 경험치 +12 |
+| Java | 배열을 순차 탐색하며 ✗ ✗ ✓, `find(nums, 8) → 2` |
+| Python | 점수 막대 그래프가 자라고 평균선이 그어진 뒤, 평균 이상 출력 (`grow`) |
+| Web | 미니 브라우저의 할 일 목록에 항목이 추가됨 |
+| Rust · Go | `cargo run` 뒤 작업 3개가 차례로 `ok` |
+| DB | `GROUP BY` 결과가 월별 막대로, 가장 큰 달 강조 |
+| Git · 배포 | 와이드 카드: `git push` → 빌드 → 배포한 사이트(FirstTeacher·MuanTutor·JapanIntl)가 조각조각 그려지고 `● LIVE` |
 
 ```js
 // build.mjs — 코드 줄과 결과 요소에 순번
@@ -224,15 +251,22 @@ const D = (d, cls = '') => `class="${cls}" style="--d:${d}"`;   // 결과 요소
 @keyframes grow{0%{transform:scaleY(0)}5%,88%{transform:none}…}
 ```
 
-### 1:1 수업 연결도 — SVG + SMIL 애니메이션
+구문 강조기 `hl()`은 언어별 예약어 목록만 바꿔 씁니다. SQL(`--` 주석)과 셸(`#` 주석)을 더했고, 빌드할 때 `assert`로 확인합니다.
+
+```js
+const cm = lang === 'py' || lang === 'sh' ? '#[^\\n]*' : lang === 'sql' ? '--[^\\n]*' : '\\/\\/[^\\n]*';
+assert.equal(hl('SELECT n -- c', 'sql'), '<span class="k">SELECT</span> n <span class="c">-- c</span>');
+```
+
+### 작업 흐름 연결도 — SVG + SMIL 애니메이션
 
 `build.mjs`가 SVG를 직접 만듭니다. 연결도는 다음 요소로 이루어져 있습니다.
 
-- **학생·선생님 화면**: 코드 줄이 차례로 타이핑되고 지워집니다. 줄마다 `keyTimes`를 다르게 주되 주기(`dur`)는 같게 해서 서로 어긋나지 않습니다.
-- **가운데 세션과 세 통로**(화상·화면 공유·코드 에디터): 점선이 흐르고(`stroke-dashoffset`), 데이터 점(패킷)이 양방향으로 오갑니다(`<animateMotion>` + `<mpath>`).
-- **학생 쪽**: CAM 표시가 깜빡이고, 입력 중인 점 세 개가 움직입니다.
-- **선생님 쪽**: MIC 표시가 깜빡이고, 음성 파형 막대 4개가 움직이고, 빨간 포인터가 코드 줄을 짚으며 지나갑니다.
-- **아래쪽 LOG 상자**: REC가 깜빡이고, 수업 기록 문구 3개가 진행 막대와 함께 3초씩 바뀝니다.
+- **로컬(DEV@local)·사이트(SITE@live) 화면**: 코드 줄이 차례로 타이핑되고 지워집니다. 줄마다 `keyTimes`를 다르게 주되 주기(`dur`)는 같게 해서 서로 어긋나지 않습니다.
+- **가운데 GITHUB ACTIONS와 세 통로**(push·빌드·배포): 점선이 흐르고(`stroke-dashoffset`), 데이터 점이 양방향으로 오갑니다(`<animateMotion>` + `<mpath>`).
+- **로컬 쪽**: EDIT 표시가 깜빡이고, 입력 중인 점 세 개가 움직입니다.
+- **사이트 쪽**: LIVE 표시가 깜빡이고, 접속량 막대 4개가 움직이고, 빨간 점이 화면을 훑고 지나갑니다.
+- **아래쪽 LOG 상자**: REC가 깜빡이고, 빌드·확인·배포 기록 3개가 진행 막대와 함께 3초씩 바뀝니다.
 
 ```js
 // build.mjs — 코드 줄 타이핑 (모두 같은 dur 안에서 keyTimes 로 순서를 줘서 어긋나지 않음)
@@ -251,28 +285,14 @@ SVG 안의 SMIL 애니메이션은 CSS로 멈출 수 없습니다. 그래서 **�
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach((s) => { s.setCurrentTime?.(4.5); s.pauseAnimations?.(); });
 ```
 
-### 카톡 상담 버튼
-
-오른쪽 아래 버튼에 여러 연출을 겹쳐 시선을 끕니다.
-
-| 연출 | keyframes |
-|---|---|
-| 처음에 아래에서 튀어 오르며 등장 | `kfIn` |
-| 버튼 둘레로 퍼지는 파동 | `kfPing` |
-| 표면을 지나가는 빛 | `kfShine` |
-| 아이콘이 가끔 흔들림 | `kfWiggle` |
-| 온라인 점이 번짐 | `kfDot` |
-| 말풍선: "입력 중…" 점 세 개 → 메시지("코딩 궁금한 거, 바로 물어보세요!")로 바뀜 | `kfBounce` → `kfType` / `kfMsg` |
-
 ### 그 밖의 효과
 
-- **터미널 스타일**: 메뉴 `./과목`, 섹션 머리 `// TRACKS`, 창 위 신호등 점 세 개, 고정폭 글꼴
-- **깜빡임**: 첫 화면 `LIVE` 점과 터미널 커서 `▋`가 깜빡입니다(`blink`).
-- **수업 과정 화살표**: 단계 사이의 점선 화살표가 오른쪽으로 흐릅니다(`flow`).
-- **과목 색**: 과목마다 빨주노초파남보 색을 줍니다(`--c`, `--fill`, `--on` 변수). 과목 버튼, 카드 테두리, 상담 팝업 강조색이 고른 과목 색을 따라갑니다.
-- **상담 팝업**: `popIn`으로 나타나고, 위쪽 진행 막대 3칸으로 단계를 보여 줍니다.
+- **터미널 스타일**: 메뉴 `./스킬`, 섹션 머리 `// SKILLS`, 창 위 신호등 점 세 개, 고정폭 글꼴, 첫 화면 `leeyejunzero skills --list` 프롬프트
+- **깜빡임**: 터미널 커서 `▋`가 깜빡입니다(`blink`).
+- **스킬 색**: 스킬마다 다른 색을 줍니다(`--c`, `--fill`, `--on` 변수). 스킬 버튼 왼쪽 띠, 카드 테두리, 스킬 페이지 강조색이 같은 색을 따라갑니다.
+- **스킬 버튼에 마우스**: 2px 떠오르고 테두리가 초록으로 바뀝니다.
+- **프로젝트·하는 일 카드에 마우스**: 카드가 3px 떠오르고 테두리가 밝아집니다.
 - **뉴스 기사**: 기사에 마우스를 올리면 타임라인 점이 매체 색으로 커지며 번집니다(`dotPing`). 매체 머리말 아래 빛줄기가 흐릅니다(`obar`).
-- **카드에 마우스**: 카드가 3px 떠오르고 테두리가 과목 색으로 바뀝니다.
 
 ## 빌드·배포
 

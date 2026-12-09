@@ -20,18 +20,17 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="{{NAME}}">
 <meta property="og:title" content="{{OG_TITLE}}">
-<meta property="og:description" content="녹화 강의 아닌 1:1 실시간 화상 코딩 과외. 화면 공유·공동 코드 에디터로 같이 짜는 수업, 30분 무료수업">
+<meta property="og:description" content="{{DESC}}">
 <meta property="og:url" content="{{URL}}">
 <script type="application/ld+json">{{JSONLD}}</script>
 </head>
 <body data-preset="{{PRESET}}" data-school="{{SCHOOL}}">
-<div class="mock-banner" role="note"><span class="mock-badge">PORTFOLIO</span><span>해당 사이트는 운영하지 않습니다. 해당 사이트는 목업 및 개인 포트폴리오 입니다. 상담 진행은 하지 않으며 수집되는 개인정보는 없습니다.</span></div>
+<div class="mock-banner" role="note"><span class="mock-badge">PORTFOLIO</span><span>LeeYeJunZero의 개인 포트폴리오 사이트입니다. 수집하는 개인정보는 없습니다.</span></div>
 <header><div class="wrap">
-  <a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>{{NAME_HTML}}<small>1:1 live coding class</small></span></a>
-  <nav class="gnb" aria-label="주요 메뉴"><a href="./#how">./수업방식</a><a href="./#tracks">./과목</a><a href="./#schools">./학교·학사일정</a><a href="./#faq">./FAQ</a><a href="news/">./뉴스</a></nav>
+  <a class="logo" href="./"><span class="mark" aria-hidden="true">&gt;_</span><span>{{NAME_HTML}}<small>games · web · tools</small></span></a>
+  <nav class="gnb" aria-label="주요 메뉴"><a href="./#tracks">./스킬</a><a href="./#projects">./프로젝트</a><a href="./#how">./작업방식</a><a href="./#schools">./학교 데모</a><a href="news/">./뉴스·블로그</a></nav>
   <div class="head-cta">
-    <button class="btn btn-pri" type="button" data-open>무료 상담</button>
-    <a class="nav-kakao" href="{{KAKAO}}" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg></i><span>카톡 상담</span></a>
+    <a class="btn btn-pri" href="{{GITHUB}}" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></header>
 
@@ -41,36 +40,10 @@
 
 <footer class="site"><div class="wrap">{{FOOT}}</div></footer>
 
-<nav class="bar" aria-label="빠른 상담">
-  <button class="btn btn-pri" type="button" data-open>무료 상담 신청</button>
+<nav class="bar" aria-label="GitHub">
+  <a class="btn btn-pri" href="{{GITHUB}}" target="_blank" rel="noopener">GitHub 보기</a>
 </nav>
 
-<a class="kakao-fab" href="{{KAKAO}}" target="_blank" rel="noopener" data-kakao aria-label="카카오톡 채널로 상담하기 (새 창)">
-  <span class="kf-tip" aria-hidden="true"><span class="kf-typing"><i></i><i></i><i></i></span><span class="kf-msg">코딩 궁금한 거,<br><b>바로 물어보세요!</b></span></span>
-  <span class="kf-body"><span class="kf-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.3-2.8c.5.1.9.1 1.4.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><b>TALK</b></span><span class="kf-txt">카톡 상담<small>1:1 채팅 상담</small></span><span class="kf-dot" aria-hidden="true"></span></span>
-</a>
-
-<dialog class="dlg" id="lead" aria-labelledby="leadTitle" data-at="1">
-  <div class="term-bar"><i></i><i></i><i></i><span>~/consult — new session</span><button class="x" type="button" aria-label="닫기" data-close>×</button></div>
-  <div class="inner">
-  <div class="prog" aria-hidden="true"><span></span><span></span><span></span></div>
-  <div data-step="1">
-    <h2 id="leadTitle">어떤 수업이 필요하세요?</h2>
-    <p class="sub">과목만 고르시면 맞는 선생님을 찾아 연락드립니다</p>
-    <div class="subjects" data-tiles></div>
-  </div>
-  <div data-step="2">
-    <h2>상담 신청</h2>
-    <p class="sub">30분 무료수업 · 확인 후 빠르게 연락드립니다</p>
-    <div class="picked"><span data-picked></span><button type="button" data-back>과목 변경</button></div>
-    <div class="mock-note">
-      <p><b>온라인 신청 기능은 운영하지 않습니다.</b><br>해당 사이트는 운영하지 않습니다. 해당 사이트는 목업 및 개인 포트폴리오 입니다. 상담 진행은 하지 않으며 수집되는 개인정보는 없습니다.</p>
-      <div class="done-cta"><a class="btn btn-kakao" href="{{KAKAO}}" target="_blank" rel="noopener">카톡으로 문의</a></div>
-    </div>
-  </div>
-  </div>
-</dialog>
-<script>window.SITE_CFG={{CFG}};</script>
 <script src="app.js?v={{V}}" defer></script>
 {{EXTRA}}</body>
 </html>

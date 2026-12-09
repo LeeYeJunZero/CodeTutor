@@ -1,9 +1,5 @@
-// 상담 안내 팝업 (목업: 입력·전송 없음) (MuanTutor template.html 스크립트와 같은 흐름). 과목·연락처 설정은 build.mjs 가 window.SITE_CFG 로 넣음
+// 화면 동작: 움직임 줄이기, 뉴스·블로그 탭, 번역 버튼 (스킬 버튼은 build.mjs 가 링크로 만듦)
 (() => {
-  const { tracks: TRACKS } = window.SITE_CFG;
-  const tiles = TRACKS.map(([n, sub, v]) => `<button type="button" class="subj" style="${v}" data-subject="${n}"><span>${n}</span><i>${sub}</i></button>`).join('');
-  document.querySelectorAll('[data-tiles]').forEach((el) => { el.innerHTML = tiles; });
-
   // 움직임 줄이기 설정이면 SVG(SMIL) 애니메이션 정지 — CSS 로는 못 멈춤
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('svg').forEach((s) => { s.setCurrentTime?.(4.5); s.pauseAnimations?.(); }); // 4.5초 = 코드 줄·LOG 문구가 다 보이는 시점
 
@@ -31,29 +27,5 @@
     ko.hidden = !ko.hidden; en.hidden = !ko.hidden;
     b.textContent = ko.hidden ? '번역' : '원문';
   }));
-
-  const dlg = document.getElementById('lead');
-  const preset = document.body.dataset.preset;
-  const go = (step) => { dlg.dataset.at = step; };
-  const pick = (s) => {
-    dlg.setAttribute('style', TRACKS.find(([n]) => n === s)?.[2] || ''); // 팝업 강조색 = 고른 과목 색
-    dlg.querySelectorAll('[data-picked]').forEach((el) => { el.textContent = s + ' 과외'; });
-  };
-  const open = (s) => {
-    if (s) pick(s);
-    go(s ? 2 : 1);
-    if (!dlg.open) { dlg.showModal(); document.body.classList.add('lock'); }
-  };
-  dlg.addEventListener('close', () => { document.body.classList.remove('lock'); });
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
-  dlg.querySelector('[data-back]').addEventListener('click', () => go(1));
-
-  document.addEventListener('click', (e) => {
-    const el = e.target.closest('button[data-subject], [data-open]');
-    if (!el) return;
-    if (el.dataset.subject) open(el.dataset.subject);
-    else if (el.hasAttribute('data-open')) open(preset || '');
-  });
 
 })();
