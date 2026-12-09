@@ -237,7 +237,8 @@ const building = `<section id="how" class="grid-bg building"><div class="wrap">$
 <ul class="ss-pills">${['기업 · 기관용', '업무 프로세스 구성', 'AI 업무 자동화', '플러그인 확장', 'SaaS → PaaS'].map((x, i) => `<li style="--d:${i}">${x}</li>`).join('')}</ul></div>
 ${diagram}
 <div class="ss-grid2"><div class="ss-card"><h3><span>01</span>출발점 — 개인적인 궁금증</h3>${origin}</div><div class="ss-card"><h3><span>02</span>차별점은 어디서?</h3>${edge}</div></div>
-<h3 class="ss-h"><span>03</span>구상하는 기능</h3><div class="ss-principles">${IDEAS.map(([b, s], i) => `<div style="--d:${i}"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+<h3 class="ss-h"><span>03</span>구상하는 기능</h3><p class="ss-sub">기능마다 게이지가 0%에서 100%까지 차례로 차오르고, 여섯 개가 다 차면 COMPLETE가 뜹니다.</p>
+<div class="ss-ideas"><div class="ss-total" aria-hidden="true"><span>BUILD</span><i><s></s></i><b>0%</b></div><div class="ss-principles">${IDEAS.map(([b, s], i) => `<div class="idea" style="--d:${i}"><code>${String(i + 1).padStart(2, '0')}</code><b>${b}</b><span>${s}</span><i class="gauge" aria-hidden="true"><s></s></i><small class="pct" aria-hidden="true">0%</small></div>`).join('')}</div><div class="ss-done" aria-hidden="true">✓ COMPLETE</div></div>
 <h3 class="ss-h"><span>04</span>확장 구조 — SaaS에서 PaaS로</h3><p class="ss-sub">완성된 서비스를 주는 데서 끝나지 않고, 필요한 기능을 직접 만들어 붙일 수 있게 하는 것이 장기 목표입니다.</p><div class="ss-stack">${LAYERS.map(([g, c, xs], gi) => `<div style="--c:${c}"><h4>${g}</h4><ul>${xs.map((x, i) => `<li style="--d:${gi * 2 + i * 0.5}">${x}</li>`).join('')}</ul></div>`).join('')}</div>
 <h3 class="ss-h"><span>05</span>계획</h3><p class="ss-sub">처음부터 폐쇄망이나 고도화된 보안 기능을 만들기보다, MVP로 협업 플랫폼 자체의 시장성과 수요부터 확인합니다.</p><ol class="ss-road">${PLAN.map(([n, b, s, st]) => `<li class="${st || ''}"><code>${n}</code><b>${b}</b><span>${st === 'next' ? '다음 · ' : ''}${s}</span></li>`).join('')}</ol>
 <h3 class="ss-h"><span>06</span>솔직한 현재 상태</h3><ul class="ss-limits">${NOW.map((x) => `<li>${x}</li>`).join('')}</ul>

@@ -578,4 +578,26 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .ss-limits{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ss-limits li{padding:12px 14px 12px 40px;position:relative;border:1px dashed var(--line2);border-radius:10px;font-size:14px;color:var(--sub)}
 .ss-limits li::before{content:"!";position:absolute;left:14px;top:12px;width:18px;height:18px;border-radius:50%;background:#fbbf24;color:#0b1222;font:800 12px/18px var(--mono);text-align:center}
-@media (max-width:1000px){@media (max-width:720px){.ss-grid2,.ss-limits,.ss-principles,.ss-stack{grid-template-columns:1fr}@media (prefers-reduced-motion:reduce){.building *,.building *::before,.building *::after{animation:none!important}.ss-steps::after{transform:none}
+/* 03 게이지: app.js 가 --p(카드)·--t(전체)와 run·full·done 클래스를 바꿈 */
+.ss-ideas{position:relative}
+.ss-ideas .idea{--p:0%}
+.ss-ideas .idea code{position:absolute;top:14px;right:14px;font-size:11px;color:var(--mute)}
+.ss-ideas .gauge{display:block;height:6px;margin-top:14px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.ss-ideas .gauge s,.ss-total s{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#38bdf8,#4ade80);border-radius:inherit}
+.ss-ideas .pct{display:block;margin-top:6px;text-align:right;font:700 12px var(--mono);color:var(--mute)}
+.ss-ideas .idea.run{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18);transform:translateY(-4px)}
+.ss-ideas .idea.run .pct{color:#38bdf8}
+.ss-ideas .idea.full{border-color:color-mix(in srgb,var(--grn) 60%,var(--line))}
+.ss-ideas .idea.full .pct{color:var(--grn)}.ss-ideas .idea.full .pct::after{content:" ✓"}
+.ss-total{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:700 13px var(--mono);color:var(--sub)}
+.ss-total i{flex:1;height:10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden}
+.ss-total s{width:var(--t,0%)}
+.ss-total b{min-width:48px;text-align:right;color:var(--ink)}
+.ss-done{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;padding:14px 30px;border:2px solid var(--grn);border-radius:14px;background:rgba(7,11,22,.9);color:var(--grn);font:800 clamp(26px,5vw,52px)/1 var(--mono);letter-spacing:.08em;text-shadow:0 0 24px rgba(74,222,128,.6);box-shadow:0 0 40px rgba(74,222,128,.25)}
+.ss-ideas.all-done .ss-done{animation:ssDone .55s cubic-bezier(.2,.9,.3,1.4) forwards}
+.ss-ideas.all-done .idea{border-color:var(--grn);animation:ssFlash .8s ease-out}
+@keyframes ssDone{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes ssFlash{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 14px transparent}}
+@media (max-width:1000px){.ss-stack{grid-template-columns:1fr 1fr}.ss-principles{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.ss-grid2,.ss-limits,.ss-principles,.ss-stack{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.building *,.building *::before,.building *::after{animation:none!important}.ss-steps::after{transform:none}

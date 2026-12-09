@@ -28,4 +28,23 @@
     b.textContent = ko.hidden ? '번역' : '원문';
   }));
 
+  // 메인 '구상하는 기능': 카드 게이지가 차례로 1→100%, 여섯 개가 다 차면 COMPLETE 3초 뒤 처음부터 (화면에 보일 때만)
+  const ideas = document.querySelector('.ss-ideas');
+  if (ideas) {
+    const cards = [...ideas.querySelectorAll('.idea')], total = ideas.querySelector('.ss-total');
+    const set = (c, p) => { c.style.setProperty('--p', p + '%'); c.querySelector('.pct').textContent = p + '%'; c.classList.toggle('full', p === 100); };
+    const sum = (v) => { total.style.setProperty('--t', v + '%'); total.querySelector('b').textContent = v + '%'; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cards.forEach((c) => set(c, 100)); sum(100); }
+    else {
+      let seen = false, i = 0, p = 0, wait = 0;
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(ideas);
+      setInterval(() => {
+        if (!seen) return;
+        if (wait) { if (--wait === 0) { cards.forEach((c) => set(c, 0)); sum(0); ideas.classList.remove('all-done'); i = 0; } return; }
+        cards[i].classList.add('run'); set(cards[i], ++p);
+        sum(Math.round((i * 100 + p) / cards.length));
+        if (p === 100) { cards[i].classList.remove('run'); p = 0; if (++i === cards.length) { ideas.classList.add('all-done'); wait = 200; } } // 200 × 15ms = 3초
+      }, 15);
+    }
+  }
 })();
