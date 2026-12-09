@@ -252,6 +252,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--grn);box-sh
 .subjects .subj span{color:color-mix(in srgb,var(--c,var(--grn)) 55%,#fff)}
 .subjects .subj:hover{border-color:var(--c,var(--grn));background:color-mix(in srgb,var(--c,var(--grn)) 14%,var(--bg2));box-shadow:inset 3px 0 0 var(--c,var(--grn)),0 6px 18px color-mix(in srgb,var(--c,var(--grn)) 18%,transparent)}
 .subjects .subj i{color:#8e9cc0}
+.subjects .blog{grid-column:1/-1}
 /* 상담 팝업: 고른 과목 색으로 칩·진행 막대·입력칸·신청 버튼 맞춤 (과목 전엔 기본 초록) */
 .dlg .picked{color:var(--c,var(--grn));border-color:color-mix(in srgb,var(--c,var(--grn)) 45%,transparent);background:color-mix(in srgb,var(--c,var(--grn)) 8%,transparent)}
 .dlg[data-at="1"] .prog span:nth-child(1),.dlg[data-at="2"] .prog span:nth-child(-n+2),.dlg[data-at="3"] .prog span{background:var(--c,var(--grn))}
@@ -580,24 +581,40 @@ footer.site a[data-kakao]{display:inline-block;color:#FEE500;font-weight:700;mar
 .ss-limits li::before{content:"!";position:absolute;left:14px;top:12px;width:18px;height:18px;border-radius:50%;background:#fbbf24;color:#0b1222;font:800 12px/18px var(--mono);text-align:center}
 /* 03 게이지: app.js 가 --p(카드)·--t(전체)와 run·full·done 클래스를 바꿈 */
 .ss-ideas{position:relative}
-.ss-ideas .idea{--p:0%}
+.ss-ideas .ss-principles{gap:46px 56px}
+.ss-ideas .idea{--p:0%;z-index:1;border-color:color-mix(in srgb,var(--c) 30%,var(--line));box-shadow:inset 0 3px 0 var(--c)}
+.ss-ideas .idea b{color:var(--c)}
+/* 카드를 ㄹ자로 배치해서 파이프가 1→2→3↓4←5←6 으로 이어짐 */
+@media (min-width:1001px){.ss-ideas .idea:nth-child(4){grid-area:2/3}.ss-ideas .idea:nth-child(5){grid-area:2/2}.ss-ideas .idea:nth-child(6){grid-area:2/1}}
+@media (min-width:721px) and (max-width:1000px){.ss-ideas .idea:nth-child(3){grid-area:2/2}.ss-ideas .idea:nth-child(4){grid-area:2/1}.ss-ideas .idea:nth-child(5){grid-area:3/1}.ss-ideas .idea:nth-child(6){grid-area:3/2}}
+/* 파이프: 늘 흐르는 점선, 앞 카드가 다 차면 그 색으로 선이 그려지고 화살촉·흐르는 점이 켜짐 */
+.ss-pipe{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.ss-pipe .base{fill:none;stroke:var(--line2);stroke-width:2;stroke-dasharray:4 6;animation:ssPipe 1s linear infinite}
+.ss-pipe .fill{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease-out;filter:drop-shadow(0 0 5px currentColor)}
+.ss-pipe .head,.ss-pipe .dot{fill:currentColor;opacity:0;transition:opacity .2s .35s}
+.ss-pipe .on .fill{stroke-dashoffset:0}.ss-pipe .on .head,.ss-pipe .on .dot{opacity:1}
+@keyframes ssPipe{to{stroke-dashoffset:-20}}
 .ss-ideas .idea code{position:absolute;top:14px;right:14px;font-size:11px;color:var(--mute)}
 .ss-ideas .gauge{display:block;height:6px;margin-top:14px;border-radius:99px;background:var(--bg2);overflow:hidden}
-.ss-ideas .gauge s,.ss-total s{display:block;height:100%;width:var(--p);background:linear-gradient(90deg,#38bdf8,#4ade80);border-radius:inherit}
+.ss-ideas .gauge s,.ss-total s{display:block;height:100%;width:var(--p);background:var(--c);box-shadow:0 0 10px var(--c);border-radius:inherit}
 .ss-ideas .pct{display:block;margin-top:6px;text-align:right;font:700 12px var(--mono);color:var(--mute)}
-.ss-ideas .idea.run{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18);transform:translateY(-4px)}
-.ss-ideas .idea.run .pct{color:#38bdf8}
-.ss-ideas .idea.full{border-color:color-mix(in srgb,var(--grn) 60%,var(--line))}
-.ss-ideas .idea.full .pct{color:var(--grn)}.ss-ideas .idea.full .pct::after{content:" ✓"}
+.ss-ideas .idea.run{border-color:var(--c);box-shadow:inset 0 3px 0 var(--c),0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent),0 10px 30px color-mix(in srgb,var(--c) 20%,transparent);transform:translateY(-4px)}
+.ss-ideas .idea.run .pct{color:var(--c)}
+/* 게이지 하나가 다 차면: 카드가 그 색으로 번쩍 + 고리가 퍼짐 + 숫자가 튀어오름 */
+.ss-ideas .idea.full{border-color:var(--c);animation:ssBurst .8s ease-out}
+@keyframes ssBurst{0%{transform:none;box-shadow:inset 0 3px 0 var(--c),inset 0 0 0 999px color-mix(in srgb,var(--c) 22%,transparent),0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}30%{transform:scale(1.04)}100%{transform:none;box-shadow:inset 0 3px 0 var(--c),inset 0 0 0 999px transparent,0 0 0 24px transparent}}
+.ss-ideas .idea.full .pct{transform-origin:right;animation:ssPct .5s cubic-bezier(.2,.9,.3,1.6)}
+@keyframes ssPct{0%{transform:scale(1.9)}100%{transform:none}}
+.ss-ideas .idea.full .pct{color:var(--c)}.ss-ideas .idea.full .pct::after{content:" ✓"}
 .ss-total{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:700 13px var(--mono);color:var(--sub)}
 .ss-total i{flex:1;height:10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden}
-.ss-total s{width:var(--t,0%)}
+.ss-total s{width:var(--t,0%);background:linear-gradient(90deg,#38bdf8,#4ade80,#fbbf24,#f472b6,#a78bfa,#fb923c);box-shadow:none}
 .ss-total b{min-width:48px;text-align:right;color:var(--ink)}
-.ss-done{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;padding:14px 30px;border:2px solid var(--grn);border-radius:14px;background:rgba(7,11,22,.9);color:var(--grn);font:800 clamp(26px,5vw,52px)/1 var(--mono);letter-spacing:.08em;text-shadow:0 0 24px rgba(74,222,128,.6);box-shadow:0 0 40px rgba(74,222,128,.25)}
+.ss-done{position:absolute;z-index:2;left:50%;top:55%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;padding:14px 30px;border:2px solid var(--grn);border-radius:14px;background:rgba(7,11,22,.9);color:var(--grn);font:800 clamp(26px,5vw,52px)/1 var(--mono);letter-spacing:.08em;text-shadow:0 0 24px rgba(74,222,128,.6);box-shadow:0 0 40px rgba(74,222,128,.25)}
 .ss-ideas.all-done .ss-done{animation:ssDone .55s cubic-bezier(.2,.9,.3,1.4) forwards}
-.ss-ideas.all-done .idea{border-color:var(--grn);animation:ssFlash .8s ease-out}
+.ss-ideas.all-done .idea{animation:ssFlash .8s ease-out}
 @keyframes ssDone{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-@keyframes ssFlash{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}100%{box-shadow:0 0 0 14px transparent}}
+@keyframes ssFlash{0%{box-shadow:inset 0 3px 0 var(--c),0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}100%{box-shadow:inset 0 3px 0 var(--c),0 0 0 14px transparent}}
 @media (max-width:1000px){.ss-stack{grid-template-columns:1fr 1fr}.ss-principles{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.ss-grid2,.ss-limits,.ss-principles,.ss-stack{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.building *,.building *::before,.building *::after{animation:none!important}.ss-steps::after{transform:none}
