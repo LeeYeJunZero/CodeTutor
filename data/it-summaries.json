@@ -25,6 +25,84 @@
   ],
   "tag": "보안"
  },
+ "977af34178": {
+  "source": "New Scientist",
+  "date": "2026-12-09T18:00:00.000Z",
+  "orig": "AI companies aren’t to blame for the issues with encryption",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "1f1bb75568": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-09T17:05:25.000Z",
+  "orig": "AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem",
+  "it": true,
+  "en": [
+   "Artificial intelligence has recently helped achieve dramatic breakthroughs in quantum field theory.",
+   "Researchers are now reinventing their methods as they work to partially solve the Yang-Mills millennium problem."
+  ],
+  "title": "양 밀스 난제를 부분적으로 해결한 인공지능과 양자장론",
+  "ko": [
+   "인공지능이 최근 양자장론 분야에서 극적인 돌파구를 마련하는 데 도움을 주었습니다.",
+   "연구원들은 양 밀스 밀레니엄 난제를 부분적으로 해결하기 위해 작업하면서 자신들의 연구 방법을 새롭게 혁신하고 있습니다."
+  ],
+  "tag": "물리"
+ },
+ "8bffa89bb4": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-09T14:54:05.000Z",
+  "orig": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "0d1f4d294a": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-09T14:22:13.000Z",
+  "orig": "Fraud prevention as a catalyst for growth",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "d59558e8fe": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-09T13:10:00.000Z",
+  "orig": "The Download: AI maps the world, and reverse game theory",
+  "it": true,
+  "en": [
+   "The creator of Pokémon Go has unveiled an AI model that maps the real world using photos and sensor data.",
+   "This new technology turns visual information into a digital model that mirrors the actual environment."
+  ],
+  "title": "세상을 지도화하는 인공지능과 역게임이론",
+  "ko": [
+   "포켓몬 고의 제작사가 사진과 센서 데이터를 사용하여 실제 세계를 지도화하는 인공지능 모델을 공개했습니다.",
+   "이 신기술은 시각 정보를 실제 환경을 반영하는 디지털 모델로 변환합니다."
+  ],
+  "tag": "AI"
+ },
+ "09f94a1958": {
+  "source": "ScienceDaily",
+  "date": "2026-12-09T12:04:16.000Z",
+  "orig": "A tiny chip creates new colors of light and cracks a longstanding physics problem",
+  "it": true,
+  "en": [
+   "Researchers have developed a tiny chip that transforms a single laser color into three new colors.",
+   "This microscopic ring design solves a long-standing physics challenge without needing extra heating or tuning."
+  ],
+  "title": "새로운 빛의 색을 만들고 오랜 물리학 난제를 해결한 초소형 칩",
+  "ko": [
+   "연구원들은 단일 레이저 색상을 세 가지 새로운 색상으로 변환하는 초소형 칩을 개발했습니다.",
+   "이 미세한 고리 구조는 추가적인 가열이나 조율 없이도 오랜 물리학 난제를 해결합니다."
+  ],
+  "tag": "물리"
+ },
  "8b89cad041": {
   "source": "MIT Technology Review",
   "date": "2026-12-08T17:00:00.000Z",
