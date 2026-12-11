@@ -25,6 +25,110 @@
   ],
   "tag": "보안"
  },
+ "6dd9438910": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-11T10:00:00.000Z",
+  "orig": "Four not-quite-breakthroughs that will shape 2027",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "752b5aac0e": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-11T10:00:00.000Z",
+  "orig": "AI is infiltrating IVF. We don’t know if it’s actually helping.",
+  "it": true,
+  "en": [
+   "Artificial intelligence is rapidly entering the medical field and IVF processes.",
+   "Scientists and doctors are exploring automation to screen sperm, analyze eggs, and help people have babies."
+  ],
+  "title": "인공지능이 체외수정(IVF)에 스며들고 있지만 실제로 도움이 되는지는 아직 알 수 없습니다",
+  "ko": [
+   "인공지능이 빠르게 의료 분야와 체외수정 과정에 침투하고 있습니다.",
+   "과학자들과 의사들은 정자를 선별하고 난자를 분석하며 사람들이 아기를 갖도록 돕기 위해 자동화를 탐구하고 있습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "999d324ea4": {
+  "source": "New Scientist",
+  "date": "2026-12-10T16:37:57.000Z",
+  "orig": "Could open AI models be made illegal due to the risks to cryptography?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "98d7fe7a6f": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-10T13:10:00.000Z",
+  "orig": "The Download: An AI doomsday forecast and the end of gas stations",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "1385b8c1e9": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-10T11:00:00.000Z",
+  "orig": "The EV transition is coming. What happens to gas stations?",
+  "it": true,
+  "en": [
+   "Researchers studied what will happen to gas stations as drivers transition to electric vehicles.",
+   "They found that future cities will not need all the currently operating gas stations."
+  ],
+  "title": "전기차 전환이 다가오고 있으며 주유소는 어떻게 될까요?",
+  "ko": [
+   "연구원들은 운전자들이 전기차로 전환함에 따라 주유소에 어떤 일이 일어날지 연구했습니다.",
+   "그들은 미래의 도시가 현재 운영되는 모든 주유소를 필요로 하지 않을 것이라는 점을 발견했습니다."
+  ],
+  "tag": "에너지"
+ },
+ "0f5a079cb6": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-10T10:00:00.000Z",
+  "orig": "Roundtables: What’s Working, What’s Changing, What’s Next in 2027",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "a8f458ff05": {
+  "source": "ScienceDaily",
+  "date": "2026-12-10T04:49:17.000Z",
+  "orig": "The next big weight-loss drug is already raising unexpected safety questions",
+  "it": true,
+  "en": [
+   "Researchers analyzed social media posts using artificial intelligence to study an experimental weight-loss drug.",
+   "They found surprising symptom patterns that differ from clinical trial results."
+  ],
+  "title": "차세대 체외 체중감량제가 예상치 못한 안전성 문제를 제기하고 있습니다",
+  "ko": [
+   "연구원들은 실험용 체중감량제를 연구하기 위해 인공지능을 사용하여 소셜 미디어 게시물을 분석했습니다.",
+   "그들은 임상 시험 결과와는 다른 놀라운 증상 패턴을 발견했습니다."
+  ],
+  "tag": "생명과학"
+ },
+ "617806ab8b": {
+  "source": "ScienceDaily",
+  "date": "2026-12-10T01:15:44.000Z",
+  "orig": "AI uncovers hidden Ozempic side effects in 400,000 Reddit posts",
+  "it": true,
+  "en": [
+   "Scientists used artificial intelligence to analyze hundreds of thousands of social media posts about weight-loss and diabetes drugs.",
+   "The analysis revealed potentially overlooked symptoms and unexpected fatigue reported by patients."
+  ],
+  "title": "인공지능이 40만 건의 레딧 게시물에서 숨겨진 오젬픽 부작용을 밝혔습니다",
+  "ko": [
+   "과학자들은 체중 감량 및 당뇨병 약물에 관한 수십만 건의 소셜 미디어 게시물을 분석하기 위해 인공지능을 사용했습니다.",
+   "분석 결과 환자들이 보고한 간과되었을 수 있는 증상과 예상치 못한 피로감이 드러났습니다."
+  ],
+  "tag": "AI"
+ },
  "977af34178": {
   "source": "New Scientist",
   "date": "2026-12-09T18:00:00.000Z",
