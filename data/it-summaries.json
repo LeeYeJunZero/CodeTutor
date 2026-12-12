@@ -25,6 +25,80 @@
   ],
   "tag": "보안"
  },
+ "6337ac7037": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-11T18:23:07.000Z",
+  "orig": "Why dim software factories are the way forward",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "983d670b87": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-11T16:15:03.000Z",
+  "orig": "The AI Avalanche Continues to Sweep Over Math",
+  "it": true,
+  "en": [
+   "Artificial intelligence models have successfully solved major open questions across multiple mathematical fields.",
+   "These breakthroughs include advancements in analysis, topology, algebraic geometry, and number theory."
+  ],
+  "title": "수학계를 계속해서 휩쓸고 있는 인공지능의 눈부신 성과",
+  "ko": [
+   "인공지능 모델들이 여러 수학 분야에 걸쳐 주요 난제들을 성공적으로 해결했습니다.",
+   "이러한 돌파구에는 해석학, 위상수학, 대수기하학, 정수론에서의 진전이 포함됩니다."
+  ],
+  "tag": "수학"
+ },
+ "2f6290b253": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-11T13:10:00.000Z",
+  "orig": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
+  "it": true,
+  "en": [
+   "Artificial intelligence is rapidly infiltrating the medical field, including fertility treatments.",
+   "However, it remains unclear whether AI is actually helping with IVF procedures."
+  ],
+  "title": "체외수정(IVF)에 도전하는 인공지능과 엔비디아의 반밀수 계획",
+  "ko": [
+   "인공지능이 난임 치료를 포함한 의료 분야에 빠르게 스며들고 있습니다.",
+   "하지만 인공지능이 실제로 체외수정 절차에 도움을 주고 있는지는 아직 불분명합니다."
+  ],
+  "tag": "생명과학"
+ },
+ "8c05950d44": {
+  "source": "ScienceDaily",
+  "date": "2026-12-11T12:54:29.000Z",
+  "orig": "AI beats humans at creative writing but has one surprising weakness",
+  "it": true,
+  "en": [
+   "Scientists found that humans and artificial intelligence have complementary strengths in creative tasks.",
+   "Artificial intelligence boosts imagination while humans help preserve diversity when working together."
+  ],
+  "title": "창의적 글쓰기에서 인간을 앞선 AI, 그리고 놀라운 약점 하나",
+  "ko": [
+   "과학자들이 인간과 인공지능이 창의적인 작업에서 상호 보완적인 강점을 가지고 있음을 발견했습니다.",
+   "함께 일할 때 인공지능은 상상력을 북돋우고 인간은 다양성을 유지하는 데 도움을 줍니다."
+  ],
+  "tag": "AI"
+ },
+ "467ee1a63d": {
+  "source": "ScienceDaily",
+  "date": "2026-12-11T11:50:52.000Z",
+  "orig": "This metal normally needs 1,800°F to restructure. Researchers did it at room temperature",
+  "it": true,
+  "en": [
+   "Researchers discovered a method to restructure a heat-resistant metal at room temperature using a diamond tip.",
+   "This accidental breakthrough could help advance the development of next-generation microchips and material repair."
+  ],
+  "title": "원래 1800도가 필요한 금속 구조 변경을 상온에서 해낸 연구진",
+  "ko": [
+   "연구진이 다이아몬드 팁을 사용하여 상온에서 내열성 금속의 구조를 바꿀 수 있는 방법을 발견했습니다.",
+   "이 우연한 돌파구는 차세대 마이크로칩 개발과 소재 수리를 진전시키는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "소재"
+ },
  "6dd9438910": {
   "source": "MIT Technology Review",
   "date": "2026-12-11T10:00:00.000Z",
@@ -138,6 +212,22 @@
   "title": "",
   "ko": [],
   "tag": "기타"
+ },
+ "40e1919eb1": {
+  "source": "New Scientist",
+  "date": "2026-12-09T18:00:00.000Z",
+  "orig": "This spacecraft will fly past six asteroids and send a probe down to a seventh",
+  "it": true,
+  "en": [
+   "The MBR Explorer spacecraft will visit six asteroids and send a probe to a seventh.",
+   "This mission aims to explore how water and organic matter spread across the solar system."
+  ],
+  "title": "소행성 6개를 지나쳐 7번째 소행성에 탐사선을 내려보낼 우주선",
+  "ko": [
+   "MBR 익스플로러 우주선이 6개의 소행성을 비행하며 지나쳐 7번째 소행성에 탐사선을 보낼 예정입니다.",
+   "이 임무는 물과 유기물이 태양계 전역에 어떻게 퍼졌는지 밝혀내는 것을 목표로 합니다."
+  ],
+  "tag": "우주"
  },
  "1f1bb75568": {
   "source": "Quanta Magazine",
@@ -919,6 +1009,16 @@
   "source": "New Scientist",
   "date": "2026-11-26T09:00:00.000Z",
   "orig": "AI solved the hardest problem in maths – is there anything it can’t do?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "ce4c33e6a2": {
+  "source": "New Scientist",
+  "date": "2026-11-26T06:27:00.000Z",
+  "orig": "The defence tech revolution is changing how we innovate",
   "it": false,
   "en": [],
   "title": "",
