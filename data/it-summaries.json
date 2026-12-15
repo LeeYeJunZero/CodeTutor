@@ -25,6 +25,146 @@
   ],
   "tag": "보안"
  },
+ "f19d1ddd5f": {
+  "source": "ScienceDaily",
+  "date": "2026-12-15T13:24:02.000Z",
+  "orig": "AI could help prevent rheumatoid arthritis before the pain begins",
+  "it": true,
+  "en": [
+   "Researchers are using artificial intelligence to detect early hidden signs of rheumatoid arthritis years before pain begins.",
+   "The goal is to predict who will develop the disease and intervene early to prevent it."
+  ],
+  "title": "인공지능이 통증이 시작되기 전에 류머티즘 관절염을 예방하는 데 도움을 줄 수 있습니다",
+  "ko": [
+   "연구원들은 통증이 시작되기 수년 전에 류머티즘 관절염의 숨겨진 초기 징후를 감지하기 위해 인공지능을 사용하고 있습니다.",
+   "목표는 어떤 사람이 이 질병에 걸릴지 예측하고 조기에 개입하여 이를 예방하는 것입니다."
+  ],
+  "tag": "AI"
+ },
+ "fb02ff7a79": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-15T13:10:00.000Z",
+  "orig": "The Download: Teaching robots to move and the AI clone economy",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "6faa9e42b8": {
+  "source": "ScienceDaily",
+  "date": "2026-12-15T12:17:26.000Z",
+  "orig": "Scientists give robots glowing skin that lights up with every move",
+  "it": true,
+  "en": [
+   "Scientists have developed flexible fibers that make soft robots glow during movement without batteries or complex electronics.",
+   "This breakthrough could transform wearable technology, artificial skin, and medical robots."
+  ],
+  "title": "과학자들이 움직일 때마다 빛나는 발광 피부를 로봇에게 부여했습니다",
+  "ko": [
+   "과학자들은 배터리나 복잡한 전자장치 없이도 움직이는 동안 부드러운 로봇이 빛나게 만드는 유연한 섬유를 개발했습니다.",
+   "이 획기적인 발전은 웨어러블 기술, 인공 피부, 그리고 의료용 로봇을 변화시킬 수 있습니다."
+  ],
+  "tag": "로봇"
+ },
+ "3a2d72ea4c": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-15T08:24:23.000Z",
+  "orig": "AI taught robots to think. Now they need to learn to move.",
+  "it": true,
+  "en": [
+   "Modern robots excel at planning but struggle to execute these plans quickly and reliably.",
+   "Researchers find that internet data or watching humans is not enough, and robots must practice tasks using their own bodies."
+  ],
+  "title": "인공지능이 로봇에게 생각하는 법을 가르쳤고, 이제 로봇은 움직이는 법을 배워야 합니다",
+  "ko": [
+   "현대 로봇들은 계획을 세우는 데는 뛰어나지만 이러한 계획을 빠르고 신뢰성 있게 실행하는 데는 어려움을 겪습니다.",
+   "연구자들은 인터넷 데이터나 인간을 관찰하는 것만으로는 충분하지 않으며 로봇이 자신의 신체를 사용하여 작업을 연습해야 한다는 것을 발견했습니다."
+  ],
+  "tag": "로봇"
+ },
+ "0ba0e2e4f3": {
+  "source": "New Scientist",
+  "date": "2026-12-15T07:00:00.000Z",
+  "orig": "Quantum computers are now closer than ever to being useful – and dangerous",
+  "it": true,
+  "en": [
+   "Quantum computers are now closer to becoming useful and powerful through hardware improvements and error-correction methods.",
+   "Experts note that 2026 has been an astonishing year for advancements in quantum computing technology."
+  ],
+  "title": "양자 컴퓨터가 이제 그 어느 때보다 유용하고 위험해지는 것에 가까워졌습니다",
+  "ko": [
+   "양자 컴퓨터는 하드웨어 개선과 오류 수정 방법을 통해 이제 유용하고 강력해지는 것에 더 가까워졌습니다.",
+   "전문가들은 2026년이 양자 컴퓨팅 기술의 발전에 있어서 놀라운 해였다고 언급합니다."
+  ],
+  "tag": "양자"
+ },
+ "462d659d4d": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-14T18:07:49.000Z",
+  "orig": "We might be easier to clone than we think",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "42a3dff677": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-14T14:50:19.000Z",
+  "orig": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "38762b8952": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-14T13:10:00.000Z",
+  "orig": "The Download: AI clones of doctors and not-quite-breakthroughs",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "129ae837ba": {
+  "source": "ScienceDaily",
+  "date": "2026-12-14T11:31:17.000Z",
+  "orig": "Tiny wires that outperform copper could revolutionize computer chips",
+  "it": true,
+  "en": [
+   "Stanford researchers discovered that niobium phosphide conducts electricity better as it shrinks.",
+   "This discovery defies the limitations of traditional copper wiring and could lead to smaller, more energy-efficient computer chips."
+  ],
+  "title": "구리를 능가하는 초소형 전선이 컴퓨터 칩에 혁명을 일으킬 수 있습니다",
+  "ko": [
+   "스탠퍼드 연구원들은 인화나이오븀이 작아질수록 전기를 더 잘 전도한다는 사실을 발견했습니다.",
+   "이 발견은 전통적인 구리 배선의 한계를 거부하며 더 작고 에너지 효율적인 컴퓨터 칩으로 이어질 수 있습니다."
+  ],
+  "tag": "반도체"
+ },
+ "f90d812a84": {
+  "source": "New Scientist",
+  "date": "2026-12-14T11:11:04.000Z",
+  "orig": "Australia’s week of cyber chaos is a taste of things to come",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "1b9ca41ad2": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-14T10:00:00.000Z",
+  "orig": "Doctors are getting paid $500 an hour to create AI clones of themselves",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
  "6337ac7037": {
   "source": "MIT Technology Review",
   "date": "2026-12-11T18:23:07.000Z",
