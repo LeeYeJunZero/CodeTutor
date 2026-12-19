@@ -25,6 +25,88 @@
   ],
   "tag": "보안"
  },
+ "2703596bf8": {
+  "source": "New Scientist",
+  "date": "2026-12-18T17:14:36.000Z",
+  "orig": "Claude conjectures have nothing to do with the big problems in biology",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "f9822ab9c5": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-18T14:37:27.000Z",
+  "orig": "Why Does Nature Rhyme?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "746b6662d6": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-18T13:10:00.000Z",
+  "orig": "The Download: Changing Hollywood’s longevity narrative",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "2ec72432a9": {
+  "source": "ScienceDaily",
+  "date": "2026-12-18T12:53:19.000Z",
+  "orig": "AI could spot early signs of Alzheimer’s in under a minute",
+  "it": true,
+  "en": [
+   "Scientists are developing an artificial intelligence screening tool to detect signs of dementia and Alzheimers disease.",
+   "The technology analyzes how people speak to identify cognitive changes in less than a minute."
+  ],
+  "title": "인공지능은 1분 안에 알츠하이머의 조기 징후를 포착할 수 있습니다",
+  "ko": [
+   "과학자들은 치매와 알츠하이머병의 징후를 감지하기 위한 인공지능 선별 도구를 개발하고 있습니다.",
+   "이 기술은 사람들이 말하는 방식을 분석하여 1분 이내에 인지적 변화를 찾아냅니다."
+  ],
+  "tag": "AI"
+ },
+ "a9a9470a5b": {
+  "source": "ScienceDaily",
+  "date": "2026-12-18T10:47:39.000Z",
+  "orig": "Your voice may reveal how fast your brain and body are aging",
+  "it": true,
+  "en": [
+   "Researchers created an artificial intelligence speech clock that uncovers clues about biological aging and brain health.",
+   "By analyzing the speech patterns of nearly 3,000 people, the tool showed that voice characteristics can reflect accelerated aging and cognitive function."
+  ],
+  "title": "당신의 목소리는 뇌와 신체가 얼마나 빨리 늙어가고 있는지 보여줄지도 모릅니다",
+  "ko": [
+   "연구원들은 생물학적 노화와 뇌 건강에 대한 단서를 밝혀내는 인공지능 음성 시계를 만들었습니다.",
+   "거의 3,000명의 말하기 패턴을 분석함으로써, 이 도구는 목소리 특성이 가속화된 노화와 인지 기능을 반영할 수 있음을 보여주었습니다."
+  ],
+  "tag": "AI"
+ },
+ "b30a1dcf6f": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-18T10:00:00.000Z",
+  "orig": "Why people aren’t always on board with longevity research",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "e6e7798541": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-18T10:00:00.000Z",
+  "orig": "The shocking methane math of the data center boom",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
  "661040b549": {
   "source": "MIT Technology Review",
   "date": "2026-12-17T18:30:17.000Z",
