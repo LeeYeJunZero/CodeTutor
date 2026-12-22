@@ -25,6 +25,138 @@
   ],
   "tag": "보안"
  },
+ "7b0d00980a": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-21T19:26:41.000Z",
+  "orig": "Why biologists sense an AI reckoning ahead",
+  "it": true,
+  "en": [
+   "Anthropic has generated over 250 scientific conjectures using its AI model Claude to analyze genomic data.",
+   "These unproven hypotheses cover various topics ranging from shark genes to autoimmune diseases."
+  ],
+  "title": "생물학자들이 인공지능이 가져올 변화를 예감하는 이유",
+  "ko": [
+   "앤스로픽은 유전체 데이터를 분석하기 위해 인공지능 모델 클로드를 사용하여 250개 이상의 과학적 가설을 생성했습니다.",
+   "이러한 입증되지 않은 가설들은 상어 유전자부터 자가면역 질환에 이르기까지 다양한 주제를 다룹니다."
+  ],
+  "tag": "생명과학"
+ },
+ "129e378211": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-21T16:25:56.000Z",
+  "orig": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+  "it": true,
+  "en": [
+   "Computer scientists have disproved a flagship hypothesis related to the famous P versus NP problem.",
+   "This result has completely upended core assumptions about the difficulty of computational problems."
+  ],
+  "title": "핵심 가설의 반증으로 충격에 빠진 컴퓨터 과학자들",
+  "ko": [
+   "컴퓨터 과학자들은 유명한 P 대 NP 문제와 관련된 핵심 가설을 반증했습니다.",
+   "이 결과는 계산 문제의 난이도에 대한 기존의 핵심 가정들을 완전히 뒤집었습니다."
+  ],
+  "tag": "컴퓨터과학"
+ },
+ "9fc0873632": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-21T13:10:00.000Z",
+  "orig": "The Download: AI’s hidden methane problem and our hunt for young innovators",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "e8207155be": {
+  "source": "New Scientist",
+  "date": "2026-12-21T10:30:00.000Z",
+  "orig": "A 70-year-old idea may make cold fusion possible within the next decade",
+  "it": true,
+  "en": [
+   "A 70-year-old idea has been revived to potentially make cold fusion possible within the next decade.",
+   "This old speculation could finally enable the generation of cheap and abundant energy."
+  ],
+  "title": "70년 된 아이디어가 향후 10년 내에 상온핵융합을 가능하게 할 수 있습니다",
+  "ko": [
+   "향후 10년 내에 상온핵융합을 가능하게 할 잠재력을 가진 70년 된 아이디어가 부활했습니다.",
+   "이 오래된 가설은 마침내 저렴하고 풍부한 에너지 생산을 가능하게 할 수 있습니다."
+  ],
+  "tag": "에너지"
+ },
+ "3077fc1097": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-21T10:00:00.000Z",
+  "orig": "The six worst technologies of 2026",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "ca7d0eb5df": {
+  "source": "ScienceDaily",
+  "date": "2026-12-20T02:44:26.000Z",
+  "orig": "A stunning breakthrough could transform video calls into lifelike 3D holograms",
+  "it": true,
+  "en": [
+   "Scientists have developed a real-time holographic communication system that captures and reproduces actual light waves.",
+   "This breakthrough could enable lifelike holographic video calls and remote interactions."
+  ],
+  "title": "영상 통화를 생생한 3D 홀로그램으로 바꿀 수 있는 놀라운 돌파구",
+  "ko": [
+   "과학자들이 실제 광파를 포착하고 재현하는 실시간 홀로그램 통신 시스템을 개발했습니다.",
+   "이번 돌파구는 생생한 홀로그램 영상 통화와 원격 상호작용을 가능하게 할 수 있습니다."
+  ],
+  "tag": "기타"
+ },
+ "7c09449b6c": {
+  "source": "ScienceDaily",
+  "date": "2026-12-19T14:54:13.000Z",
+  "orig": "Just three simple food swaps could make your meals healthier and up to 34% cheaper",
+  "it": true,
+  "en": [
+   "Researchers have developed an AI system that makes everyday meals healthier and more affordable by swapping ingredients.",
+   "Computational tests showed these simple changes improved nutritional quality while significantly reducing meal costs."
+  ],
+  "title": "단 세 가지 간단한 식품 교체로 식단을 더 건강하고 최대 34% 더 저렴하게 만들 수 있습니다",
+  "ko": [
+   "연구진들은 재료를 교체하여 일상적인 식사를 더 건강하고 저렴하게 만드는 인공지능 시스템을 개발했습니다.",
+   "컴퓨팅 테스트 결과 이러한 간단한 변화는 영양 품질을 향상시키면서 식사 비용을 크게 줄이는 것으로 나타났습니다."
+  ],
+  "tag": "AI"
+ },
+ "c20bc03590": {
+  "source": "ScienceDaily",
+  "date": "2026-12-19T14:42:02.000Z",
+  "orig": "AI can predict your risk of death from just one photo of your face",
+  "it": true,
+  "en": [
+   "Artificial intelligence can predict a patient's risk of death using a single facial photograph.",
+   "This method proved more accurate than conventional emergency department assessments and opens new ways to study biological aging."
+  ],
+  "title": "인공지능은 단 한 장의 얼굴 사진으로 사망 위험을 예측할 수 있습니다",
+  "ko": [
+   "인공지능은 단 한 장의 얼굴 사진을 사용하여 환자의 사망 위험을 예측할 수 있습니다.",
+   "이 방법은 기존 응급실 평가보다 더 정확한 것으로 입증되었으며 생물학적 노화를 연구하는 새로운 길을 엽니다."
+  ],
+  "tag": "AI"
+ },
+ "441151340c": {
+  "source": "ScienceDaily",
+  "date": "2026-12-19T14:11:11.000Z",
+  "orig": "A 72-year-old invention could unlock more powerful quantum computers",
+  "it": true,
+  "en": [
+   "Scientists have developed a diamond-based microwave amplifier using a 72-year-old technology.",
+   "The device boosts faint signals significantly while overcoming limitations to make quantum computers more reliable."
+  ],
+  "title": "72년 된 발명품이 더 강력한 양자 컴퓨터의 길을 열 수 있습니다",
+  "ko": [
+   "과학자들이 72년 된 기술을 활용해 다이아몬드 기반 초단파 증폭기를 개발했습니다.",
+   "이 장치는 한계를 극복하고 양자 컴퓨터를 더 신뢰할 수 있게 만들면서 미세한 신호를 크게 증폭시킵니다."
+  ],
+  "tag": "양자"
+ },
  "2703596bf8": {
   "source": "New Scientist",
   "date": "2026-12-18T17:14:36.000Z",
