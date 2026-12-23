@@ -25,6 +25,84 @@
   ],
   "tag": "보안"
  },
+ "af24c03328": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-22T13:10:00.000Z",
+  "orig": "The Download: The year’s worst tech and biology’s AI reckoning",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "bee654405a": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-22T10:00:00.000Z",
+  "orig": "AI in science: 5 existential questions, answered",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "8a67411694": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-22T10:00:00.000Z",
+  "orig": "MIT Technology Review’s most popular stories of 2026",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "555fe03f79": {
+  "source": "New Scientist",
+  "date": "2026-12-22T06:00:00.000Z",
+  "orig": "Data centre regulations fail to capture the most annoying hum",
+  "it": true,
+  "en": [
+   "Current data centre noise regulations focus on specific frequency bands.",
+   "However, many sites generate much louder noises in frequencies that these rules do not measure."
+  ],
+  "title": "데이터 센터 규제는 가장 거슬리는 소음을 잡아내지 못합니다",
+  "ko": [
+   "현재 데이터 센터 소음 규제는 특정 주파수 대역에 집중되어 있습니다.",
+   "하지만 많은 시설들이 이러한 규제가 측정하지 않는 주파수 대역에서 훨씬 더 큰 소음을 발생시킵니다."
+  ],
+  "tag": "기타"
+ },
+ "728a0e22cd": {
+  "source": "New Scientist",
+  "date": "2026-12-22T06:00:00.000Z",
+  "orig": "A flurry of new quantum computer designs has entered the race to usefulness",
+  "it": true,
+  "en": [
+   "A variety of new quantum computer designs have recently emerged.",
+   "These completely fresh approaches are now competing to achieve practical usefulness."
+  ],
+  "title": "유용성을 향한 경쟁에 뛰어든 새로운 양자 컴퓨터 설계들",
+  "ko": [
+   "최근 다양한 새로운 양자 컴퓨터 설계들이 등장했습니다.",
+   "이 완전히 새로운 접근법들은 이제 실용적인 유용성을 달성하기 위해 경쟁하고 있습니다."
+  ],
+  "tag": "양자"
+ },
+ "014d22d91b": {
+  "source": "ScienceDaily",
+  "date": "2026-12-22T03:47:23.000Z",
+  "orig": "This bacteria-powered computer gets more powerful as it grows",
+  "it": true,
+  "en": [
+   "Scientists have developed a living computer powered by multiplying bacteria.",
+   "This system explores countless mathematical problems simultaneously while using fewer resources than standard computers."
+  ],
+  "title": "성장할수록 더 강력해지는 박테리아 기반 컴퓨터",
+  "ko": [
+   "과학자들이 증식하는 박테리아로 구동되는 살아있는 컴퓨터를 개발했습니다.",
+   "이 시스템은 일반 컴퓨터보다 적은 자원을 사용하면서 수많은 수학적 문제를 동시에 탐색합니다."
+  ],
+  "tag": "컴퓨터과학"
+ },
  "7b0d00980a": {
   "source": "MIT Technology Review",
   "date": "2026-12-21T19:26:41.000Z",
