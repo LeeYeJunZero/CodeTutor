@@ -25,6 +25,100 @@
   ],
   "tag": "보안"
  },
+ "bd454c7bc9": {
+  "source": "New Scientist",
+  "date": "2026-12-23T18:00:00.000Z",
+  "orig": "Marcus Du Sautoy: AI is rewriting what it means to be a mathematician",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "9cd15b369f": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-23T17:00:00.000Z",
+  "orig": "The problem with crop-based jet fuel",
+  "it": true,
+  "en": [
+   "Sustainable aviation fuels can be made from crops like corn and soybeans.",
+   "However, these crop-based alternatives face several challenges regarding their use."
+  ],
+  "title": "농작물 기반 제트 연료의 문제점",
+  "ko": [
+   "지속 가능한 항공유는 옥수수와 콩 같은 농작물로 만들어질 수 있습니다.",
+   "하지만 이러한 농작물 기반 대체 연료들은 사용과 관련해 여러 가지 문제에 직면해 있습니다."
+  ],
+  "tag": "에너지"
+ },
+ "76c7210eec": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-23T17:00:00.000Z",
+  "orig": "See the data behind our investigation of deaths at the border",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "1a35c62096": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-23T17:00:00.000Z",
+  "orig": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "dce9500f24": {
+  "source": "Quanta Magazine",
+  "date": "2026-12-23T15:18:59.000Z",
+  "orig": "The Year Mathematics Changed Forever",
+  "it": true,
+  "en": [
+   "Artificial intelligence has driven a massive wave of groundbreaking mathematical proofs.",
+   "This rapid progress marks a historic turning point for the field of mathematics."
+  ],
+  "title": "수학이 영원히 바뀐 해",
+  "ko": [
+   "인공지능은 획기적인 수학적 증거들의 거대한 물결을 이끌었습니다.",
+   "이러한 빠른 발전은 수학 분야에 역사적인 전환점을 나타냅니다."
+  ],
+  "tag": "수학"
+ },
+ "1d44d2bbf8": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-23T13:10:00.000Z",
+  "orig": "The Download: Science’s existential AI crisis and the right to know",
+  "it": true,
+  "en": [
+   "Artificial intelligence has swept across various scientific fields to log new discoveries.",
+   "At the same time, this rapid technological growth is sparking worry among some researchers."
+  ],
+  "title": "다운로드: 과학의 실존적 인공지능 위기와 알 권리",
+  "ko": [
+   "인공지능은 새로운 발견을 기록하기 위해 다양한 과학 분야를 휩쓸었습니다.",
+   "동시에 이러한 급격한 기술 성장은 일부 연구자들 사이에서 우려를 불러일으키고 있습니다."
+  ],
+  "tag": "AI"
+ },
+ "76fdafa87b": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-23T10:00:00.000Z",
+  "orig": "This astrophysicist’s techniques could reveal the very first stars",
+  "it": true,
+  "en": [
+   "An astrophysicist has developed new techniques to observe the universe.",
+   "These methods could help researchers discover the very first stars."
+  ],
+  "title": "이 천체물리학자의 기법은 최초의 별들을 드러낼 수 있습니다",
+  "ko": [
+   "한 천체물리학자가 우주를 관측하기 위한 새로운 기법을 개발했습니다.",
+   "이러한 방법들은 연구자들이 최초의 별들을 발견하는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "우주"
+ },
  "af24c03328": {
   "source": "MIT Technology Review",
   "date": "2026-12-22T13:10:00.000Z",
