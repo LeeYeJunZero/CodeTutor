@@ -25,6 +25,32 @@
   ],
   "tag": "보안"
  },
+ "ccf84956bb": {
+  "source": "ScienceDaily",
+  "date": "2026-12-24T11:11:57.000Z",
+  "orig": "Just 5 minutes with AI changed nearly 1 in 3 people’s minds",
+  "it": true,
+  "en": [
+   "A short chat with an artificial intelligence chatbot successfully convinced nearly one-third of participants to give up their false beliefs.",
+   "The chatbot showed the highest persuasiveness when users mistakenly believed they were talking to a human expert."
+  ],
+  "title": "단 5분의 AI 대화가 약 3명 중 1명의 생각을 바꿨습니다",
+  "ko": [
+   "인공지능 챗봇과의 짧은 대화는 참가자 거의 3명 중 1명이 잘못된 믿음을 버리도록 성공적으로 설득했습니다.",
+   "챗봇은 사용자가 인간 전문가와 대화하고 있다고 오해할 때 가장 높은 설득력을 보였습니다."
+  ],
+  "tag": "AI"
+ },
+ "c8385a7f4c": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-24T10:00:00.000Z",
+  "orig": "AI is giving people an extreme case of future shock",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
  "bd454c7bc9": {
   "source": "New Scientist",
   "date": "2026-12-23T18:00:00.000Z",
