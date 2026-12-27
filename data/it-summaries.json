@@ -25,6 +25,24 @@
   ],
   "tag": "보안"
  },
+ "be0822366d": {
+  "source": "ScienceDaily",
+  "date": "2026-12-26T17:47:54.000Z",
+  "orig": "AI may have solved one of math’s greatest mysteries, but no human understands the proof",
+  "it": true,
+  "en": [
+   "A mathematician used artificial intelligence to create a proof for a famous math problem.",
+   "The massive proof consists of over 17 million lines of code.",
+   "Experts think the proof is likely correct, though humans cannot fully understand it yet."
+  ],
+  "title": "AI가 수학의 가장 큰 난제 중 하나를 풀었을지 모르지만, 그 증명을 이해하는 사람은 없습니다",
+  "ko": [
+   "한 수학자가 인공지능을 사용하여 유명한 수학 문제의 증명을 만들어 냈습니다.",
+   "이 거대한 증명은 1700만 줄이 넘는 코드로 이루어져 있습니다.",
+   "전문가들은 비록 인간이 아직 완전히 이해할 수는 없지만 그 증명이 맞을 가능성이 높다고 생각합니다."
+  ],
+  "tag": "수학"
+ },
  "e084949335": {
   "source": "MIT Technology Review",
   "date": "2026-12-25T10:00:00.000Z",
