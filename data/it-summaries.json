@@ -25,6 +25,22 @@
   ],
   "tag": "보안"
  },
+ "8e894eb3af": {
+  "source": "New Scientist",
+  "date": "2026-12-27T06:00:00.000Z",
+  "orig": "AI vs encryption – will our data be safe in 2027?",
+  "it": true,
+  "en": [
+   "Artificial intelligence has made massive strides in cracking internet security encryption.",
+   "This development raises important questions about whether our data will remain safe in the future."
+  ],
+  "title": "AI 대 암호화 – 2027년 우리의 데이터는 안전할까?",
+  "ko": [
+   "인공지능은 인터넷 보안 암호를 해독하는 데 있어서 엄청난 진전을 이루었습니다.",
+   "이러한 발전은 우리의 데이터가 미래에도 안전할 것인지에 대한 중요한 질문을 제기합니다."
+  ],
+  "tag": "AI"
+ },
  "be0822366d": {
   "source": "ScienceDaily",
   "date": "2026-12-26T17:47:54.000Z",
