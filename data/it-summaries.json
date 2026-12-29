@@ -25,6 +25,48 @@
   ],
   "tag": "보안"
  },
+ "138f3850db": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-28T10:00:00.000Z",
+  "orig": "This invisible light could make indoor air safer",
+  "it": true,
+  "en": [
+   "Researchers are studying a new type of invisible ultraviolet lamp to eliminate airborne influenza viruses.",
+   "This technology aims to neutralize pathogens in indoor air before people can breathe them in."
+  ],
+  "title": "이 보이지 않는 빛이 실내 공기를 더 안전하게 만들 수 있습니다",
+  "ko": [
+   "연구원들은 공기 중의 인플루엔자 바이러스를 없애기 위한 새로운 유형의 보이지 않는 자외선 램프를 연구하고 있습니다.",
+   "이 기술은 사람들이 들이쉬기 전에 실내 공기 중의 병원체를 무력화하는 것을 목표로 합니다."
+  ],
+  "tag": "물리"
+ },
+ "8f1a811440": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-28T10:00:00.000Z",
+  "orig": "What’s next in space for 2027",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "eefc450888": {
+  "source": "ScienceDaily",
+  "date": "2026-12-28T01:38:02.000Z",
+  "orig": "Scientists discover a strange form of magnetism that exists in just one dimension",
+  "it": true,
+  "en": [
+   "Scientists have discovered a strange form of quantum magnetism in sodium superoxide that operates in one dimension.",
+   "When cooled to very low temperatures, the material enters an unusual state as electron spins pair up."
+  ],
+  "title": "과학자들이 단 한 차원에만 존재하는 이상한 형태의 자성을 발견했습니다",
+  "ko": [
+   "과학자들은 소듐 수퍼옥사이드에서 1차원으로 작동하는 이상한 형태의 양자 자성을 발견했습니다.",
+   "매우 낮은 온도로 냉각되면, 이 물질은 전자 스핀이 짝을 이루면서 특이한 상태로 들어갑니다."
+  ],
+  "tag": "물리"
+ },
  "8e894eb3af": {
   "source": "New Scientist",
   "date": "2026-12-27T06:00:00.000Z",
