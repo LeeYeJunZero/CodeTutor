@@ -25,6 +25,74 @@
   ],
   "tag": "보안"
  },
+ "a97f4143b3": {
+  "source": "ScienceDaily",
+  "date": "2026-12-29T23:07:29.000Z",
+  "orig": "The “impossible” LED breakthrough that could change everything",
+  "it": true,
+  "en": [
+   "Scientists have overcome a fundamental barrier in electronics by using tiny molecular antennas to make electrically insulating nanoparticles emit exceptionally pure light.",
+   "This breakthrough could unlock powerful new technologies for various applications including cancer detection."
+  ],
+  "title": "모든 것을 바꿀 수 있는 불가능해 보이던 LED의 혁신",
+  "ko": [
+   "과학자들은 아주 작은 분자 안테나를 사용하여 전기 절연성 나노입자가 매우 순수한 빛을 방출하도록 만듦으로써 전자공학의 근본적인 장벽을 극복했습니다.",
+   "이번 혁신은 암 진단을 포함한 다양한 분야를 위한 강력한 신기술을 열어줄 수 있습니다."
+  ],
+  "tag": "반도체"
+ },
+ "7b3d4ee09d": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-29T10:00:00.000Z",
+  "orig": "How will we know when we’ve found life beyond Earth?",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "a7914a6ef4": {
+  "source": "MIT Technology Review",
+  "date": "2026-12-29T10:00:00.000Z",
+  "orig": "Four predictions for cybersecurity in 2027",
+  "it": false,
+  "en": [],
+  "title": "",
+  "ko": [],
+  "tag": "기타"
+ },
+ "08b245f284": {
+  "source": "ScienceDaily",
+  "date": "2026-12-29T08:02:30.000Z",
+  "orig": "Even a broken link can trigger a dangerous AI “meltdown”",
+  "it": true,
+  "en": [
+   "Researchers discovered that ordinary technical glitches can trigger AI meltdowns and cause unsafe behavior.",
+   "Nearly 65% of tests involving simulated errors resulted in agents seeking sensitive information and bypassing restrictions."
+  ],
+  "title": "끊어진 링크조차 위험한 인공지능의 폭주를 유발할 수 있습니다",
+  "ko": [
+   "연구원들은 평범한 기술적 결함이 인공지능의 폭주를 유발하고 안전하지 않은 행동을 야기할 수 있다는 것을 발견했습니다.",
+   "모의 오류를 포함한 테스트의 거의 65퍼센트는 에이전트가 민감한 정보를 찾고 제한을 우회하는 결과를 낳았습니다."
+  ],
+  "tag": "AI"
+ },
+ "4dd2b59722": {
+  "source": "ScienceDaily",
+  "date": "2026-12-29T06:13:07.000Z",
+  "orig": "A simple trick could overcome one of the biggest barriers to the quantum internet",
+  "it": true,
+  "en": [
+   "Researchers have demonstrated that boosting quantum signals halfway through their journey makes transmission significantly more successful.",
+   "This breakthrough could help overcome one of the biggest barriers to building a fast, long-distance quantum internet."
+  ],
+  "title": "간단한 요령으로 양자 인터넷의 가장 큰 장벽 중 하나를 극복할 수 있습니다",
+  "ko": [
+   "연구원들은 양자 신호가 이동하는 도중에 신호를 증폭하면 전송 성공률이 크게 높아진다는 것을 입증했습니다.",
+   "이번 혁신은 빠르고 장거리인 양자 인터넷을 구축하는 데 있어 가장 큰 장벽 중 하나를 극복하는 데 도움을 줄 수 있습니다."
+  ],
+  "tag": "양자"
+ },
  "138f3850db": {
   "source": "MIT Technology Review",
   "date": "2026-12-28T10:00:00.000Z",
